@@ -12,5 +12,9 @@
 - Audit confirmed the implementation uses the official Fast-FoundationStereo checkpoint and forward pass, not a surrogate.
 - Added stale-output cleanup and a full-scale evaluation guard before resubmitting the core-claim run.
 
+### [2026-05-28 00:00] - method_runs
+- Full-scale inference started and failed inside cuDNN `grid_sample` rather than in the reproduction logic.
+- Disabled cuDNN in the method wrapper to preserve the official forward computation via PyTorch's native sampling kernel.
+
 ## Stop Justification
 - Not stopped; continuing toward `core_claim`.

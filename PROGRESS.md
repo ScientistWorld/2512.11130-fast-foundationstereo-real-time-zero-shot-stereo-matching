@@ -41,6 +41,7 @@ The next submitted job reruns the same official checkpoint at full image scale w
 - The second GPU job completed method inference but failed in evaluation because executing `eval/evaluate_stereo.py` by path hid the workspace root from `sys.path`. The evaluator now inserts the root explicitly and uses NumPy-only nearest-neighbor resizing.
 - The 0.25-scale job's reproduced Middlebury scene score was better than the paper's Middlebury-H aggregate by too much for automated validation. The core run now uses full image scale instead of scale-reduced evaluation.
 - Audit found stale 0.25-scale outputs could still be evaluated. `scripts/run.sh` now removes stale prediction and score artifacts before running the method, and the evaluator rejects scale-reduced Fast-FoundationStereo metadata unless `--allow-scaled` is explicitly passed.
+- The full-scale job reached the official model forward pass but failed in cuDNN `grid_sample` with a non-contiguous correlation volume. The wrapper now disables cuDNN so PyTorch uses the native sampler for the same computation.
 
 ## Deviations from Paper
 

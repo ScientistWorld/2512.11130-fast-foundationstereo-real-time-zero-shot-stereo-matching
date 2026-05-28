@@ -35,6 +35,10 @@ def run_pair(
     profile_iters: int,
 ) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Full-resolution Middlebury inference hits a cuDNN grid_sample path that
+    # rejects the official model's non-contiguous correlation volume. Disabling
+    # cuDNN keeps the same model computation while using PyTorch's native kernel.
+    torch.backends.cudnn.enabled = False
     with (model_path.parent / "cfg.yaml").open("r", encoding="utf-8") as handle:
         cfg = yaml.safe_load(handle)
     cfg.update({"valid_iters": valid_iters, "max_disp": max_disp, "hiera": 0})

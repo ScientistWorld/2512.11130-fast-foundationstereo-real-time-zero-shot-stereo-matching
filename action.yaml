@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Audit found only stale 0.25-scale outputs. Rerun official Fast-FoundationStereo at full Middlebury scale after clearing old artifacts; evaluator now rejects scaled outputs for core scoring."
+notes: "Retry full-scale official Fast-FoundationStereo after disabling cuDNN to avoid grid_sample non-contiguous backend failure."
