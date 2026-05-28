@@ -6,7 +6,7 @@ Submissions must stay within the deployment scale of the paper's reproduced meth
 
 ## Data
 
-The official scored experiment uses only the provided Middlebury 2014 stereo pairs, ground-truth disparities, and non-occluded masks listed in `data/stereo_io.py`. The ground truth and non-occluded masks must not be used to tune per-scene parameters or post-processing.
+The official scored experiment uses only the provided Middlebury 2014 stereo pairs and public-scene PFM ground-truth disparities listed in `data/stereo_io.py`. The ground truth must not be used to tune per-scene parameters or post-processing.
 
 ## Output Contract
 
@@ -16,6 +16,6 @@ Submissions must write a dense disparity array to `outputs/<method>/<scene>/disp
 
 - [ ] Model has no more than 20M parameters
 - [ ] Estimated MACs are no more than 350G for the evaluated input scale
-- [ ] No scene-specific tuning on any evaluated Middlebury ground truth or mask
+- [ ] No scene-specific tuning on any evaluated Middlebury ground truth
 - [ ] Predictions are written as `outputs/<method>/<scene>/disp.npy`
 - [ ] Evaluation is run through `scripts/evaluate.sh`

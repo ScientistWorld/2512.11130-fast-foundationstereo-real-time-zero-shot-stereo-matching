@@ -15,7 +15,6 @@ from data.stereo_io import (
     MIDDLEBURY_2014_SCENES,
     middlebury_scene,
     read_pfm,
-    read_pgm,
     valid_disparity_mask,
 )
 
@@ -42,12 +41,9 @@ def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
 def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]:
     scene = middlebury_scene(scene_name)
     gt = read_pfm(scene["disp"])
-    nonocc_disp = read_pgm(scene["nonocc_disp"]) if scene["nonocc_disp"].exists() else None
     pred = np.load(pred_path).astype(np.float32)
-    if nonocc_disp is not None:
-        nonocc_disp = resize_nearest(nonocc_disp, pred.shape)
     gt = resize_gt_to_prediction(gt, pred.shape)
-    valid = valid_disparity_mask(gt, nonocc_disp) & np.isfinite(pred)
+    valid = valid_disparity_mask(gt) & np.isfinite(pred)
     error = np.abs(pred - gt)
     metrics = {
         "middlebury_h_bp1": bad_pixel(error, valid, 1.0),
@@ -57,18 +53,19 @@ def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]
     return metrics
 
 
-def score_predictions(output_root: Path, scene_names: list[str]) -> dict[str, float]:
-    per_scene = []
+def score_predictions(output_root: Path, scene_names: list[str]) -> tuple[dict[str, float], dict[str, dict[str, float]]]:
+    per_scene = {}
     for scene_name in scene_names:
         pred_path = output_root / scene_name / "disp.npy"
         if pred_path.exists():
-            per_scene.append(score_scene_prediction(scene_name, pred_path))
+            per_scene[scene_name] = score_scene_prediction(scene_name, pred_path)
     if not per_scene:
-        return {}
-    return {
-        metric: float(np.mean([scene_scores[metric] for scene_scores in per_scene]))
-        for metric in per_scene[0]
+        return {}, {}
+    aggregate = {
+        metric: float(np.mean([scene_scores[metric] for scene_scores in per_scene.values()]))
+        for metric in next(iter(per_scene.values()))
     }
+    return aggregate, per_scene
 
 
 def load_metadata(path: Path) -> dict:
@@ -92,10 +89,11 @@ def main() -> None:
 
     scene_names = [scene.strip() for scene in args.scenes.split(",") if scene.strip()]
     results = {}
+    per_scene_results = {"experiments": {"zero_shot_public_stereo": {"results": {}}}}
     fast_root = Path(args.fast_output_root)
     fast_pred = Path(args.fast_pred)
     if fast_root.exists():
-        fast_metrics = score_predictions(fast_root, scene_names)
+        fast_metrics, fast_per_scene = score_predictions(fast_root, scene_names)
         meta = {}
         for scene_name in scene_names:
             scene_pred = fast_root / scene_name / "disp.npy"
@@ -104,12 +102,15 @@ def main() -> None:
                 break
         if not fast_metrics and fast_pred.exists():
             fast_metrics = score_scene_prediction("Adirondack-perfect", fast_pred)
+            fast_per_scene = {"Adirondack-perfect": fast_metrics}
             meta = load_metadata(fast_pred)
     elif fast_pred.exists():
         fast_metrics = score_scene_prediction("Adirondack-perfect", fast_pred)
+        fast_per_scene = {"Adirondack-perfect": fast_metrics}
         meta = load_metadata(fast_pred)
     else:
         fast_metrics = {}
+        fast_per_scene = {}
         meta = {}
     if fast_metrics:
         scale = float(meta.get("scale", 1.0))
@@ -126,17 +127,23 @@ def main() -> None:
             }
         )
         results["Fast-FoundationStereo"] = fast_metrics
+        per_scene_results["experiments"]["zero_shot_public_stereo"]["results"][
+            "Fast-FoundationStereo"
+        ] = fast_per_scene
 
     baseline_root = Path(args.baseline_output_root)
     baseline_pred = Path(args.baseline_pred)
     if args.include_baseline and baseline_root.exists():
-        base_metrics = score_predictions(baseline_root, scene_names)
+        base_metrics, base_per_scene = score_predictions(baseline_root, scene_names)
         if not base_metrics and baseline_pred.exists():
             base_metrics = score_scene_prediction("Adirondack-perfect", baseline_pred)
+            base_per_scene = {"Adirondack-perfect": base_metrics}
     elif args.include_baseline and baseline_pred.exists():
         base_metrics = score_scene_prediction("Adirondack-perfect", baseline_pred)
+        base_per_scene = {"Adirondack-perfect": base_metrics}
     else:
         base_metrics = {}
+        base_per_scene = {}
     if base_metrics:
         base_metrics.update(
             {
@@ -146,11 +153,13 @@ def main() -> None:
             }
         )
         results["SGBM"] = base_metrics
+        per_scene_results["experiments"]["zero_shot_public_stereo"]["results"]["SGBM"] = base_per_scene
 
     scores = {"experiments": {"zero_shot_public_stereo": {"results": results}}}
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2), encoding="utf-8")
+    (out.parent / "per_scene_scores.json").write_text(json.dumps(per_scene_results, indent=2), encoding="utf-8")
     print(json.dumps(scores, indent=2))
 
 

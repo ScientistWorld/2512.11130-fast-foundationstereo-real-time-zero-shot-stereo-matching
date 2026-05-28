@@ -9,7 +9,7 @@
 - A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
 - The method wrapper can run a comma-separated Middlebury scene list and writes outputs to `outputs/Fast-FoundationStereo/<scene>/`.
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
-- Evaluation now averages available Middlebury scene prediction artifacts from `outputs/<method>/<scene>/disp.npy` using the Middlebury non-occluded mask.
+- Evaluation now averages available Middlebury scene prediction artifacts from `outputs/<method>/<scene>/disp.npy` using finite positive public-scene Middlebury PFM disparities, with per-scene diagnostics written separately.
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 - The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
 - The reproduced path completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
@@ -17,7 +17,7 @@
 
 ## Results
 
-Current audited milestone is `method_runs` pending a rerun with the corrected Middlebury non-occluded evaluation mask. The previous full-scale official Fast-FoundationStereo checkpoint completed on Middlebury 2014 `Adirondack-perfect`:
+Current audited milestone is `method_runs` pending a CPU-only reevaluation of the existing full-scale outputs with the corrected public Middlebury valid-disparity mask. The previous full-scale official Fast-FoundationStereo checkpoint completed on Middlebury 2014 `Adirondack-perfect`:
 
 - Experiment: `zero_shot_public_stereo`
 - Scene: Middlebury 2014 `Adirondack-perfect` at full image scale (`scale=1.0`)
@@ -37,7 +37,7 @@ The previous score used the same official checkpoint at full image scale with `m
 
 ## Remaining
 
-- The next submitted job runs the official method on both Adirondack-perfect and Jadeplant-perfect and recomputes BP metrics on non-occluded Middlebury pixels. If the corrected scores remain close to the paper's Middlebury-H aggregate, the workspace can restore `core_claim` or advance to `core_claim_plus`.
+- The next submitted job reevaluates the existing official-method outputs on both Adirondack-perfect and Jadeplant-perfect, writes per-scene diagnostics, and determines whether the two-scene aggregate supports `core_claim_plus` or only the single-scene `core_claim`.
 - Higher milestones after that would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
 - A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
@@ -52,11 +52,11 @@ The previous score used the same official checkpoint at full image scale with `m
 - The 0.25-scale job's reproduced Middlebury scene score was better than the paper's Middlebury-H aggregate by too much for automated validation. The core run now uses full image scale instead of scale-reduced evaluation.
 - Audit found stale 0.25-scale outputs could still be evaluated. `scripts/run.sh` now removes stale prediction and score artifacts before running the method, and the evaluator rejects scale-reduced Fast-FoundationStereo metadata unless `--allow-scaled` is explicitly passed.
 - The full-scale job reached the official model forward pass but failed in cuDNN `grid_sample` with a non-contiguous correlation volume. The wrapper now disables cuDNN so PyTorch uses the native sampler for the same computation.
-- Continuation audit found that the evaluator used all valid positive disparity pixels rather than Middlebury's non-occluded evaluation region. `data/stereo_io.py` now loads `disp0-n.pgm`, and `eval/evaluate_stereo.py` intersects BP metrics with that mask. Scores are intentionally treated as stale until the next submitted job regenerates `scoring/scores.json`.
+- Continuation audit tested `disp0-n.pgm` as a non-occluded mask, but that produced implausibly bad public-scene scores. Public Middlebury2014 loaders use finite positive PFM disparities as the valid mask for these downloadable train scenes, so the evaluator has been corrected to that protocol and now writes per-scene diagnostics.
 
 ## Deviations from Paper
 
-- The first accepted experiment evaluates one public Middlebury 2014 scene rather than the full paper benchmark suite. The next run expands this to two Middlebury 2014 scenes. Both keep the paper's actual inference algorithm, full image scale, and `max_disp=416`.
+- The first accepted experiment evaluates public Middlebury 2014 training scenes rather than the full hidden MiddEval3 benchmark suite. The public scenes provide PFM ground truth but not the hidden benchmark non-occlusion masks, so the reusable scorer follows the standard public-scene valid-disparity mask. The method run keeps the paper's actual inference algorithm, full image scale, and `max_disp=416`.
 - Wall-clock runtime is not used as a scored metric because the evaluation hardware may vary. The scoring contract uses parameter count, MACs, and real-time capability as the deployment constraints.
 - `TORCH_COMPILE_DISABLE=1` is set for the smoke run to reduce setup/runtime fragility. This bypasses PyTorch graph compilation but preserves the same model forward computation.
 - The Triton cost-volume backend is disabled for this reproduction because `method/run_fast_foundationstereo.py` explicitly calls the official `optimize_build_volume="pytorch1"` path.

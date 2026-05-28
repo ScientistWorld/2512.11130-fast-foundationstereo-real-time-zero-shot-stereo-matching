@@ -12,4 +12,4 @@ The paper reports zero-shot stereo results against FoundationStereo and RT-IGEV 
 
 ## Evaluation Protocol
 
-Methods write disparity predictions as `outputs/<method>/<scene>/disp.npy` in image-pixel disparity units. `scripts/evaluate.sh` reads those predictions, loads the fixed Middlebury ground truth and non-occluded masks from `data/downloads/middlebury2014`, resizes them to the prediction resolution with disparity scaling for the ground truth, averages metrics over the available configured scenes, and writes `scoring/scores.json`. Evaluation code does not import from `method/`.
+Methods write disparity predictions as `outputs/<method>/<scene>/disp.npy` in image-pixel disparity units. `scripts/evaluate.sh` reads those predictions, loads the fixed Middlebury public-scene PFM ground truth from `data/downloads/middlebury2014`, resizes the ground truth to the prediction resolution with disparity scaling, masks finite positive disparities, averages metrics over the available configured scenes, and writes `scoring/scores.json`. It also writes `scoring/per_scene_scores.json` for diagnostics. Evaluation code does not import from `method/`.

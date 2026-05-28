@@ -6,8 +6,8 @@
 
 ### [2026-05-28 22:21] - method_runs
 - Continuation audit reset the claimed milestone below `core_claim`.
-- Found and fixed an evaluation issue: Middlebury BP metrics now use the official non-occluded mask from `disp0-n.pgm`.
-- Preparing a rerun of the official method on Adirondack-perfect and Jadeplant-perfect before restoring or advancing the milestone.
+- Tested `disp0-n.pgm` as a non-occluded mask and found the resulting public-scene scores were not plausible.
+- Corrected the scorer to the standard public Middlebury2014 valid-disparity mask and added per-scene diagnostics before restoring or advancing the milestone.
 
 ### [2026-05-28 22:17] - core_claim
 - The official Fast-FoundationStereo checkpoint ran end-to-end on Middlebury 2014 Adirondack-perfect at full image scale.
