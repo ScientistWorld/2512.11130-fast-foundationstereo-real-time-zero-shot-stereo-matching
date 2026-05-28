@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: pending
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "External validation rejected the 0.25-scale score as too optimistic; rerun the official Fast-FoundationStereo checkpoint at full Middlebury image scale with max_disp=416 and regenerate scores.json."
+notes: ""
