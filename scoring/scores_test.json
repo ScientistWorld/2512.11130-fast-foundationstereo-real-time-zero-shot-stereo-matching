@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "Fast-FoundationStereo": {
+          "middlebury_h_bp1": 21.629044891780595,
+          "middlebury_h_bp2": 17.723226313883664,
+          "middlebury_h_bp3": 16.14675259397374,
+          "middlebury_h_epe_px": 10.022656932473183,
+          "middlebury_h_edge_bp2": 26.057820800255776,
+          "middlebury_h_smooth_bp1": 13.846816772641024,
+          "middlebury_h_near_epe_px": 10.2595384567976,
+          "middlebury_h_far_epe_px": 9.785776674747467,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

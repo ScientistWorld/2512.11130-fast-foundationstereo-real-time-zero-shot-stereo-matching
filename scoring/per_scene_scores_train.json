@@ -1,0 +1,42 @@
+{
+  "slice": "train",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "Fast-FoundationStereo": {
+          "slice": "train",
+          "scenes_requested": [
+            "Adirondack-perfect",
+            "Jadeplant-perfect"
+          ],
+          "scenes_scored": [
+            "Adirondack-perfect",
+            "Jadeplant-perfect"
+          ],
+          "metrics": {
+            "Adirondack-perfect": {
+              "middlebury_h_bp1": 3.6572551538874065,
+              "middlebury_h_bp2": 1.3666033859516813,
+              "middlebury_h_bp3": 0.8164055663600563,
+              "middlebury_h_epe_px": 0.4013890027999878,
+              "middlebury_h_edge_bp2": 2.5850944494268937,
+              "middlebury_h_smooth_bp1": 2.983696805259512,
+              "middlebury_h_near_epe_px": 0.2719096541404724,
+              "middlebury_h_far_epe_px": 0.5308679342269897
+            },
+            "Jadeplant-perfect": {
+              "middlebury_h_bp1": 39.535908339331826,
+              "middlebury_h_bp2": 33.99819379357395,
+              "middlebury_h_bp3": 31.405551304173464,
+              "middlebury_h_epe_px": 19.58684730529785,
+              "middlebury_h_edge_bp2": 49.4186847958896,
+              "middlebury_h_smooth_bp1": 24.658694787480933,
+              "middlebury_h_near_epe_px": 20.193056106567383,
+              "middlebury_h_far_epe_px": 18.980594635009766
+            }
+          }
+        }
+      }
+    }
+  }
+}
