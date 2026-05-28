@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Retry full-scale official Fast-FoundationStereo after disabling cuDNN to avoid grid_sample non-contiguous backend failure."
+milestone: core_claim
+notes: "Full-scale official Fast-FoundationStereo run completed on Middlebury Adirondack. Scores and constraints are written to scoring/scores.json; validate.py --compare passes."

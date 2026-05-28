@@ -15,7 +15,15 @@
 
 ## Results
 
-Current accepted milestone is `method_runs`. A 0.25-scale run produced valid artifacts but was rejected by external validation because the easier scale gave overly optimistic bad-pixel rates:
+Current accepted milestone is `core_claim`. The full-scale official Fast-FoundationStereo checkpoint completed on Middlebury 2014 `Adirondack-perfect`:
+
+- Experiment: `zero_shot_public_stereo`
+- Scene: Middlebury 2014 `Adirondack-perfect` at full image scale (`scale=1.0`)
+- Fast-FoundationStereo: BP1 3.656%, BP2 1.366%, BP3 0.814%
+- Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
+- Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
+
+A previous 0.25-scale run produced valid artifacts but was rejected by external validation because the easier scale gave overly optimistic bad-pixel rates:
 
 - Experiment: `zero_shot_public_stereo`
 - Scene: Middlebury 2014 `Adirondack-perfect` at 0.25 scale, now superseded
@@ -23,11 +31,10 @@ Current accepted milestone is `method_runs`. A 0.25-scale run produced valid art
 - Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
 - Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
 
-The next submitted job reruns the same official checkpoint at full image scale with `max_disp=416`, matching the paper's Middlebury-H configuration more closely.
+The accepted score uses the same official checkpoint at full image scale with `max_disp=416`, matching the paper's Middlebury-H configuration more closely.
 
 ## Remaining
 
-- Regenerate `scoring/scores.json` at full image scale and re-run external validation.
 - Higher milestones would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
 - A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
