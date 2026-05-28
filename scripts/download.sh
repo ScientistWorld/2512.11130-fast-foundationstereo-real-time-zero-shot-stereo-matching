@@ -19,18 +19,31 @@
 set -e
 
 cd "$(dirname "$0")/.."
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v uvx >/dev/null 2>&1 && ! command -v uv >/dev/null 2>&1; then
+  python -m pip install --user uv
+fi
+
+gdown_file() {
+  if command -v uvx >/dev/null 2>&1; then
+    uvx --from gdown gdown "$@"
+  else
+    uv tool run --from gdown gdown "$@"
+  fi
+}
 
 mkdir -p data/downloads/ffs_weights/23-36-37
 mkdir -p data/downloads/middlebury2014
 
 if [ ! -f data/downloads/ffs_weights/23-36-37/cfg.yaml ]; then
-  uvx --from gdown gdown \
+  gdown_file \
     --id 1GDBRYL-ZaLpXEtWfGFRJvkBc_2sywjgj \
     -O data/downloads/ffs_weights/23-36-37/cfg.yaml
 fi
 
 if [ ! -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth ]; then
-  uvx --from gdown gdown \
+  gdown_file \
     --id 1W1V1H64l9bAi97boEQQ2ueNzzGmSMz-E \
     -O data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
 fi

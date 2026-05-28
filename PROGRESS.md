@@ -8,6 +8,7 @@
 - The Middlebury 2014 Adirondack-perfect stereo pair and disparity ground truth are downloaded under `data/downloads/middlebury2014/`.
 - A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
+- Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 
 ## Results
 
@@ -23,6 +24,7 @@ No reproduced scores have been produced yet. The next submitted GPU test job run
 
 - The official demo script is interactive and does not save raw disparity, so this workspace uses a headless wrapper around the same model forward pass.
 - Full Middlebury/ETH3D/KITTI/Booster benchmark reproduction is larger than the first smoke test and is deferred until the core method run is verified.
+- The CUDA base image may not provide `uv`; `environment/setup.sh` now bootstraps it during the setup phase if needed.
 
 ## Deviations from Paper
 
