@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-28 23:03] - core_claim
+- Final audit confirmed `python validate.py --compare` passes with method-agnostic eval and active constraint metrics.
+- Verified the download URLs in `scripts/download.sh` return HTTP 200 responses for the checkpoint/config and Middlebury scene archive.
+- Kept the final action at `done` because the official Fast-FoundationStereo checkpoint has already reproduced the core zero-shot quality/efficiency claim on the packaged public scene.
+
 ### [2026-05-28 22:57] - core_claim
 - Promoted the held-out split evaluator to the canonical `scripts/evaluate.sh` path.
 - Regenerated `scoring/scores.json` from `scores_test.json` so active edge/smooth/near/far/EPE metrics are present alongside BP and deployment constraints.

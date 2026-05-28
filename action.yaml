@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Verified core_claim gym readiness, cleaned method leakage from eval/docs, and validation passes."
+notes: "Final audit passed: core_claim scores validate, eval is method-agnostic, downloads are verified, and the gym is packaged."

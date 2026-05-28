@@ -16,6 +16,7 @@
 - `scripts/evaluate.sh` now uses the held-out split evaluator and writes the protocol-facing `scoring/scores.json` with BP, EPE, edge/smooth, near/far, and deployment constraint metrics.
 - `scripts/run.sh` is portable from downloaded data and reruns Fast-FoundationStereo before scoring instead of requiring ignored output artifacts to already exist.
 - The previous 0.25-scale run is not accepted as a core-claim score because its BP1 value is too far from the paper's full Middlebury-H aggregate.
+- Final audit on 2026-05-28 confirmed `python validate.py --compare` passes and the `scripts/download.sh` URLs return HTTP 200 responses.
 
 ## Results
 
