@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU-only final scoring of the successful full-scale Fast-FoundationStereo Adirondack-perfect output; writes core-claim scores.json and validates."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced with official Fast-FoundationStereo inference on full-scale Middlebury Adirondack-perfect: BP1/BP2/BP3 3.656/1.366/0.814, with 14.6M params and 309.9G MACs. Jadeplant expansion failed and is documented."

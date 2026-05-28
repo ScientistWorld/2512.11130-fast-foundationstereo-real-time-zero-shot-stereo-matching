@@ -25,4 +25,4 @@
 - Added Jadeplant-perfect as a second Middlebury scene for the next submitted job toward `core_claim_plus`.
 
 ## Stop Justification
-- Stopped at `core_claim`. The core inference claim is reproduced on one full-scale public Middlebury scene; the attempted Jadeplant-perfect expansion failed and is documented for future work.
+- Completed at milestone `core_claim`.
