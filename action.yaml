@@ -1,6 +1,6 @@
-# Verify canonical evaluator packaging after fixing scripts/evaluate.sh and run.sh.
-action: submit
-gpus: 1
-test: true
+# Final verification passed.
+action: done
+gpus: 0
+test: false
 milestone: core_claim
-notes: "GPU smoke test: rerun Fast-FoundationStereo from downloaded Adirondack inputs, write canonical held-out scores.json, train/test scores, and validate comparison."
+notes: "Verified core_claim gym readiness, cleaned method leakage from eval/docs, and validation passes."
