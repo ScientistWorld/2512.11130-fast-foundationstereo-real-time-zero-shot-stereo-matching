@@ -9,15 +9,15 @@
 - A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
+- The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
 
 ## Results
 
-No reproduced scores have been produced yet. The next submitted GPU test job runs the actual released method and writes `scoring/scores.json`.
+No reproduced scores have been produced yet because the successful inference job failed during evaluator startup before writing `scoring/scores.json`. The next submitted GPU test job reruns the method and the fixed evaluator.
 
 ## Remaining
 
-- Run the first GPU job to verify the released model executes end-to-end in the container.
-- Compare reproduced bad-pixel rates against the paper's Middlebury-H table values.
+- Run the fixed evaluator in the container and compare reproduced bad-pixel rates against the paper's Middlebury-H table values.
 - If the first run succeeds, expand toward `core_claim_plus` with additional scenes or a stronger public benchmark subset.
 
 ## Issues
@@ -27,6 +27,7 @@ No reproduced scores have been produced yet. The next submitted GPU test job run
 - The CUDA base image may not provide `uv`; `environment/setup.sh` now bootstraps it during the setup phase if needed.
 - The first setup attempt failed because the setup phase could not see the workspace-relative official `requirements.txt`; `environment/setup.sh` now installs the required Python packages explicitly.
 - The first GPU job failed during model import because Triton initialized a compiler-dependent CUDA helper even though the reproduction uses the official PyTorch cost-volume path. `FFS_DISABLE_TRITON=1` now disables that unused backend.
+- The second GPU job completed method inference but failed in evaluation because executing `eval/evaluate_stereo.py` by path hid the workspace root from `sys.path`. The evaluator now inserts the root explicitly and uses NumPy-only nearest-neighbor resizing.
 
 ## Deviations from Paper
 

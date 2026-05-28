@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-import cv2
 import numpy as np
+
+WORKSPACE = Path(__file__).resolve().parents[1]
+if str(WORKSPACE) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE))
 
 from data.stereo_io import middlebury_adirondack_scene, read_pfm, valid_disparity_mask
 
@@ -14,7 +18,10 @@ def resize_gt_to_prediction(gt: np.ndarray, pred_shape: tuple[int, int]) -> np.n
     if gt.shape == pred_shape:
         return gt
     scale_x = pred_shape[1] / gt.shape[1]
-    resized = cv2.resize(gt, (pred_shape[1], pred_shape[0]), interpolation=cv2.INTER_NEAREST)
+    scale_y = pred_shape[0] / gt.shape[0]
+    y_idx = np.minimum((np.arange(pred_shape[0]) / scale_y).astype(np.int64), gt.shape[0] - 1)
+    x_idx = np.minimum((np.arange(pred_shape[1]) / scale_x).astype(np.int64), gt.shape[1] - 1)
+    resized = gt[y_idx[:, None], x_idx[None, :]]
     return resized * scale_x
 
 

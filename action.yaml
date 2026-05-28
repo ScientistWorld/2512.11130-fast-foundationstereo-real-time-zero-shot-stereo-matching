@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after disabling unused Triton backend: run Fast-FoundationStereo PyTorch cost-volume path on one Middlebury scene, evaluate, and validate scores."
+milestone: method_runs
+notes: "Inference now runs; retry after fixing evaluator import path and NumPy-only resizing so the job can write scores.json and compare against reference metrics."

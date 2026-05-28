@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -22,3 +22,8 @@
 ### [2026-05-28 21:56] - none
 - First GPU job reached model loading but failed because the unused Triton backend tried to compile a helper library and no C compiler was available in the runtime image.
 - Disabled the Triton backend for the PyTorch cost-volume reproduction path used by this workspace.
+
+### [2026-05-28 22:05] - method_runs
+- The released Fast-FoundationStereo checkpoint completed inference on the Middlebury Adirondack stereo pair and wrote raw disparity artifacts.
+- The job failed afterward in standalone evaluation because Python could not import the sibling `data/` package when executing `eval/evaluate_stereo.py` by path.
+- Patched the evaluator entrypoint to add the workspace root to `sys.path` and removed an unnecessary OpenCV dependency from the scorer.
