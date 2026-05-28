@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "Fast-FoundationStereo": {
+          "middlebury_h_bp1": 3.65579808567815,
+          "middlebury_h_bp2": 1.3660373565813642,
+          "middlebury_h_bp3": 0.8138345370032292,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1
+        }
+      }
+    }
+  }
+}
