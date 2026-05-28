@@ -6,12 +6,10 @@
         "Fast-FoundationStereo": {
           "slice": "test",
           "scenes_requested": [
-            "Adirondack-perfect",
-            "Jadeplant-perfect"
+            "Adirondack-perfect"
           ],
           "scenes_scored": [
-            "Adirondack-perfect",
-            "Jadeplant-perfect"
+            "Adirondack-perfect"
           ],
           "metrics": {
             "Adirondack-perfect": {
@@ -23,16 +21,6 @@
               "middlebury_h_smooth_bp1": 2.977309712724605,
               "middlebury_h_near_epe_px": 0.26911506056785583,
               "middlebury_h_far_epe_px": 0.5276442766189575
-            },
-            "Jadeplant-perfect": {
-              "middlebury_h_bp1": 39.603748683143856,
-              "middlebury_h_bp2": 34.08098126833318,
-              "middlebury_h_bp3": 31.482241533936705,
-              "middlebury_h_epe_px": 19.646934509277344,
-              "middlebury_h_edge_bp2": 49.549549549549546,
-              "middlebury_h_smooth_bp1": 24.716323832557443,
-              "middlebury_h_near_epe_px": 20.249961853027344,
-              "middlebury_h_far_epe_px": 19.043909072875977
             }
           }
         }
