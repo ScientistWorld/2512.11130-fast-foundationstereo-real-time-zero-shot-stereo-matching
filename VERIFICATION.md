@@ -8,18 +8,21 @@ The workspace started at `core_claim` with a working Fast-FoundationStereo repro
 
 ## Issues Found
 
-- Minor: `scoring/DIRECTION.md` included paper-method details in an otherwise method-safe guidance file.
-- Minor: the unused legacy `eval/evaluate_stereo.py` contained method-specific defaults inside `eval/`, even though `scripts/evaluate.sh` now uses the train/test evaluator.
+- Minor: `scripts/evaluate.sh` inherited the held-out evaluator's train/test default method list, which could miss a future method that only writes a new `outputs/<method>/...` tree and has not yet appeared in `scoring/scores_train.json`.
+- Minor: the SGBM baseline defaulted to 0.25-scale predictions, while the reusable evaluator rejects scaled method outputs unless explicitly requested.
+- Minor: generated job logs and raw trajectory files were tracked in git, and root Python cache files were left in the workspace.
 
 ## Fixes Applied
 
-- Rewrote `scoring/DIRECTION.md` to describe the allowed research direction without naming the paper's method components.
-- Removed the unused legacy `eval/evaluate_stereo.py` so the reusable evaluation surface is method-agnostic.
-- Removed generated Python cache files from the workspace.
+- Changed `scripts/evaluate.sh` to clear `--methods-from` so standalone public evaluation discovers method output directories by default.
+- Updated `baseline/run_sgbm.py` to run at full scale by default and emit the same deployment constraint metadata fields expected by the scorer; updated `scripts/baseline.sh` to score the SGBM method key directly.
+- Added `jobs/` to `.gitignore`, removed tracked generated job/trajectory artifacts from git, removed stale ignored probe downloads, and deleted root Python cache files.
+- Verified that `scripts/download.sh` contains no `shared/` references and that its Middlebury and Google Drive checkpoint/config URLs resolve with HTTP 200 responses.
+- Confirmed strict method separation with `python validate.py --compare`, shell syntax checks, Python bytecode compilation, and grep checks for committed `shared/` path references.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can run the reproduced method and compare against the saved scores; from-scratch agents can rely on the problem, data, and evaluation contracts without needing the paper method. The evaluation measures disparity accuracy and deployment constraints, avoids wall-clock speed as a scored metric, and passes the train/test split checks.
+The workspace is ready to serve as a research gym. Improve-mode agents can run the reproduced method and compare against the saved scores; from-scratch agents can rely on the problem, data, and evaluation contracts without needing the paper method. The evaluation measures disparity accuracy and deployment constraints, avoids wall-clock speed as a scored metric, and passes the train/test split checks. The only evaluation command not rerun directly on the login host was `scripts/evaluate.sh`, because the host Python lacks the container dependencies; the container job already produced `scoring/scores.json`, and the validator confirms the saved artifacts and separation rules.
 
 - Milestone: core_claim
 - Ready for gym use: yes

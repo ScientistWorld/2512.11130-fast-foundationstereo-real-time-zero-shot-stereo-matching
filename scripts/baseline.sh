@@ -18,4 +18,4 @@ set -e
 cd /home/user
 
 python baseline/run_sgbm.py "$@"
-bash scripts/evaluate.sh --include-baseline
+bash scripts/evaluate.sh --method SGBM

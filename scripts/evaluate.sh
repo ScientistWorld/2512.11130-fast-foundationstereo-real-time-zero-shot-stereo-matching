@@ -27,6 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 python eval/test/evaluate.py \
+  --methods-from "" \
   --out scoring/scores.json \
   --per-scene-out scoring/per_scene_scores.json \
   "$@"

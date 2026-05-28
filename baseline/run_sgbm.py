@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument("--left", default="data/downloads/middlebury2014/Adirondack-perfect/im0.png")
     parser.add_argument("--right", default="data/downloads/middlebury2014/Adirondack-perfect/im1.png")
     parser.add_argument("--out-dir", default="outputs/SGBM/Adirondack-perfect")
-    parser.add_argument("--scale", type=float, default=0.25)
+    parser.add_argument("--scale", type=float, default=1.0)
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -42,7 +42,16 @@ def main() -> None:
     imageio.imwrite(out_dir / "left.png", left)
     imageio.imwrite(out_dir / "right.png", right)
     (out_dir / "metadata.json").write_text(
-        json.dumps({"method": "SGBM", "scale": args.scale}, indent=2),
+        json.dumps(
+            {
+                "method": "SGBM",
+                "scale": args.scale,
+                "params_m": 0.0,
+                "macs_g": 0.0,
+                "realtime_capable": 1.0,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
 

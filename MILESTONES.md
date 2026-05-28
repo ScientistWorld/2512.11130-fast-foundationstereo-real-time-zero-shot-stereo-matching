@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-28 23:07] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed standalone evaluator method discovery and the SGBM baseline wrapper so future method outputs are scored through the public interface.
+- Removed generated job logs, trajectory logs, and Python cache artifacts from the packaged repository.
+
 ### [2026-05-28 23:03] - core_claim
 - Final audit confirmed `python validate.py --compare` passes with method-agnostic eval and active constraint metrics.
 - Verified the download URLs in `scripts/download.sh` return HTTP 200 responses for the checkpoint/config and Middlebury scene archive.

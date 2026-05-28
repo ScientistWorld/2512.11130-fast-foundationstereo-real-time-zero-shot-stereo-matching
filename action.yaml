@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Final audit passed: core_claim scores validate, eval is method-agnostic, downloads are verified, and the gym is packaged."
+notes: "Final verification passed; fixed evaluator discovery/baseline packaging and removed generated artifacts from git."
