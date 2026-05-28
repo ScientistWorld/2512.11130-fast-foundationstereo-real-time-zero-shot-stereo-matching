@@ -6,12 +6,16 @@ code_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.append(f'{code_dir}/../')
 from Utils import AMP_DTYPE
 import Utils as U
-try:
-  import triton
-  import triton.language as tl
-except Exception:
+if os.environ.get("FFS_DISABLE_TRITON", "0") == "1":
   triton = None
   tl = None
+else:
+  try:
+    import triton
+    import triton.language as tl
+  except Exception:
+    triton = None
+    tl = None
 
 def _is_contiguous(tensor: torch.Tensor) -> bool:
     if torch.jit.is_scripting():
@@ -672,4 +676,3 @@ class EdgeNextConvEncoder(nn.Module):
 
         x = input + x
         return x
-

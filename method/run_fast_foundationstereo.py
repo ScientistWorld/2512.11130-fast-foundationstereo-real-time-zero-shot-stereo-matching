@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -15,6 +16,7 @@ from omegaconf import OmegaConf
 
 
 REPO = Path(__file__).resolve().parent / "Fast-FoundationStereo"
+os.environ.setdefault("FFS_DISABLE_TRITON", "1")
 sys.path.insert(0, str(REPO))
 
 from core.utils.utils import InputPadder  # noqa: E402

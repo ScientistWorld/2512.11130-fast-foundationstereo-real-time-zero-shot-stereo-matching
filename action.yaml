@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry after setup fix: install dependencies without workspace-relative requirements path, run Fast-FoundationStereo on one Middlebury scene, evaluate, and validate scores."
+notes: "Retry after disabling unused Triton backend: run Fast-FoundationStereo PyTorch cost-volume path on one Middlebury scene, evaluate, and validate scores."

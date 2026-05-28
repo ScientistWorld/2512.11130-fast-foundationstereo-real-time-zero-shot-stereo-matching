@@ -18,3 +18,7 @@
 - Environment setup failed before job submission because setup ran without `/home/user/method/Fast-FoundationStereo/requirements.txt` available.
 - Replaced the workspace-relative requirements reference with an explicit package list in `environment/setup.sh`.
 - Disabled PyTorch compile in the smoke-run shell script to avoid JIT/compiler overhead on the first validation job.
+
+### [2026-05-28 21:56] - none
+- First GPU job reached model loading but failed because the unused Triton backend tried to compile a helper library and no C compiler was available in the runtime image.
+- Disabled the Triton backend for the PyTorch cost-volume reproduction path used by this workspace.
