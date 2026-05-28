@@ -5,9 +5,11 @@
 - Paper analysis is complete enough to define the core reproduction target.
 - The official Fast-FoundationStereo repository is cloned under `method/`.
 - The official `23-36-37` checkpoint and config are downloaded under `data/downloads/ffs_weights/`.
-- The Middlebury 2014 Adirondack-perfect stereo pair and disparity ground truth are downloaded under `data/downloads/middlebury2014/`.
+- The Middlebury 2014 Adirondack-perfect and Jadeplant-perfect stereo pairs and disparity ground truth are downloaded under `data/downloads/middlebury2014/`.
 - A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
+- The method wrapper can run a comma-separated Middlebury scene list and writes outputs to `outputs/Fast-FoundationStereo/<scene>/`.
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
+- Evaluation now averages available Middlebury scene prediction artifacts from `outputs/<method>/<scene>/disp.npy`.
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 - The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
 - The reproduced path completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
@@ -35,7 +37,8 @@ The accepted score uses the same official checkpoint at full image scale with `m
 
 ## Remaining
 
-- Higher milestones would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
+- The next submitted job runs the official method on both Adirondack-perfect and Jadeplant-perfect to move from `core_claim` to `core_claim_plus`.
+- Higher milestones after that would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
 - A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
 ## Issues
@@ -52,7 +55,7 @@ The accepted score uses the same official checkpoint at full image scale with `m
 
 ## Deviations from Paper
 
-- The first accepted experiment evaluates one public Middlebury 2014 scene rather than the full paper benchmark suite. It keeps the paper's actual inference algorithm, full image scale, and `max_disp=416`.
+- The first accepted experiment evaluates one public Middlebury 2014 scene rather than the full paper benchmark suite. The next run expands this to two Middlebury 2014 scenes. Both keep the paper's actual inference algorithm, full image scale, and `max_disp=416`.
 - Wall-clock runtime is not used as a scored metric because the evaluation hardware may vary. The scoring contract uses parameter count, MACs, and real-time capability as the deployment constraints.
 - `TORCH_COMPILE_DISABLE=1` is set for the smoke run to reduce setup/runtime fragility. This bypasses PyTorch graph compilation but preserves the same model forward computation.
 - The Triton cost-volume backend is disabled for this reproduction because `method/run_fast_foundationstereo.py` explicitly calls the official `optimize_build_volume="pytorch1"` path.

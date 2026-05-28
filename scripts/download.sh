@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.18 GB
-# Estimated disk usage after extraction: 0.52 GB
+# Estimated total download size: 0.27 GB
+# Estimated disk usage after extraction: 0.78 GB
 #
 # This portability script must fetch into workspace-local paths such as
 # data/downloads/ or checkpoints/ so a future user with just the workspace
@@ -48,10 +48,16 @@ if [ ! -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth ]; th
     -O data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
 fi
 
-if [ ! -d data/downloads/middlebury2014/Adirondack-perfect ]; then
-  if [ ! -f data/downloads/middlebury2014/Adirondack-perfect.zip ]; then
-    wget -O data/downloads/middlebury2014/Adirondack-perfect.zip \
-      https://vision.middlebury.edu/stereo/data/scenes2014/zip/Adirondack-perfect.zip
+download_middlebury_scene() {
+  scene="$1"
+  if [ ! -d "data/downloads/middlebury2014/${scene}" ]; then
+    if [ ! -f "data/downloads/middlebury2014/${scene}.zip" ]; then
+      wget -O "data/downloads/middlebury2014/${scene}.zip" \
+        "https://vision.middlebury.edu/stereo/data/scenes2014/zip/${scene}.zip"
+    fi
+    unzip -q "data/downloads/middlebury2014/${scene}.zip" -d data/downloads/middlebury2014
   fi
-  unzip -q data/downloads/middlebury2014/Adirondack-perfect.zip -d data/downloads/middlebury2014
-fi
+}
+
+download_middlebury_scene Adirondack-perfect
+download_middlebury_scene Jadeplant-perfect

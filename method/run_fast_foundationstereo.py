@@ -113,23 +113,49 @@ def main() -> None:
     parser.add_argument("--left", default="data/downloads/middlebury2014/Adirondack-perfect/im0.png")
     parser.add_argument("--right", default="data/downloads/middlebury2014/Adirondack-perfect/im1.png")
     parser.add_argument("--out-dir", default="outputs/Fast-FoundationStereo/Adirondack-perfect")
+    parser.add_argument(
+        "--scenes",
+        default="",
+        help=(
+            "Comma-separated Middlebury 2014 scene directories to run. "
+            "When set, --left/--right/--out-dir are ignored and outputs go to "
+            "outputs/Fast-FoundationStereo/<scene>."
+        ),
+    )
+    parser.add_argument("--middlebury-root", default="data/downloads/middlebury2014")
     parser.add_argument("--valid-iters", type=int, default=8)
     parser.add_argument("--max-disp", type=int, default=416)
     parser.add_argument("--scale", type=float, default=1.0)
     parser.add_argument("--warmup", type=int, default=0)
     parser.add_argument("--profile-iters", type=int, default=1)
     args = parser.parse_args()
-    run_pair(
-        Path(args.model),
-        Path(args.left),
-        Path(args.right),
-        Path(args.out_dir),
-        args.valid_iters,
-        args.max_disp,
-        args.scale,
-        args.warmup,
-        args.profile_iters,
-    )
+    scenes = [scene.strip() for scene in args.scenes.split(",") if scene.strip()]
+    if scenes:
+        for scene in scenes:
+            scene_dir = Path(args.middlebury_root) / scene
+            run_pair(
+                Path(args.model),
+                scene_dir / "im0.png",
+                scene_dir / "im1.png",
+                Path("outputs/Fast-FoundationStereo") / scene,
+                args.valid_iters,
+                args.max_disp,
+                args.scale,
+                args.warmup,
+                args.profile_iters,
+            )
+    else:
+        run_pair(
+            Path(args.model),
+            Path(args.left),
+            Path(args.right),
+            Path(args.out_dir),
+            args.valid_iters,
+            args.max_disp,
+            args.scale,
+            args.warmup,
+            args.profile_iters,
+        )
 
 
 if __name__ == "__main__":

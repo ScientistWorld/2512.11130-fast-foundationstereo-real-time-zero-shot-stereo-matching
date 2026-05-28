@@ -11,7 +11,7 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
 
-from data.stereo_io import middlebury_adirondack_scene, read_pfm, valid_disparity_mask
+from data.stereo_io import MIDDLEBURY_2014_SCENES, middlebury_scene, read_pfm, valid_disparity_mask
 
 
 def resize_gt_to_prediction(gt: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
@@ -29,8 +29,8 @@ def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
     return float((error[valid] > threshold).mean() * 100.0)
 
 
-def score_prediction(pred_path: Path, scale: float | None = None) -> dict[str, float]:
-    scene = middlebury_adirondack_scene()
+def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]:
+    scene = middlebury_scene(scene_name)
     gt = read_pfm(scene["disp"])
     pred = np.load(pred_path).astype(np.float32)
     gt = resize_gt_to_prediction(gt, pred.shape)
@@ -44,6 +44,20 @@ def score_prediction(pred_path: Path, scale: float | None = None) -> dict[str, f
     return metrics
 
 
+def score_predictions(output_root: Path, scene_names: list[str]) -> dict[str, float]:
+    per_scene = []
+    for scene_name in scene_names:
+        pred_path = output_root / scene_name / "disp.npy"
+        if pred_path.exists():
+            per_scene.append(score_scene_prediction(scene_name, pred_path))
+    if not per_scene:
+        return {}
+    return {
+        metric: float(np.mean([scene_scores[metric] for scene_scores in per_scene]))
+        for metric in per_scene[0]
+    }
+
+
 def load_metadata(path: Path) -> dict:
     metadata_path = path.parent / "metadata.json"
     if metadata_path.exists():
@@ -54,17 +68,37 @@ def load_metadata(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fast-pred", default="outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy")
+    parser.add_argument("--fast-output-root", default="outputs/Fast-FoundationStereo")
     parser.add_argument("--baseline-pred", default="outputs/SGBM/Adirondack-perfect/disp.npy")
+    parser.add_argument("--baseline-output-root", default="outputs/SGBM")
+    parser.add_argument("--scenes", default=",".join(MIDDLEBURY_2014_SCENES))
     parser.add_argument("--include-baseline", action="store_true")
     parser.add_argument("--allow-scaled", action="store_true")
     parser.add_argument("--out", default="scoring/scores.json")
     args = parser.parse_args()
 
+    scene_names = [scene.strip() for scene in args.scenes.split(",") if scene.strip()]
     results = {}
+    fast_root = Path(args.fast_output_root)
     fast_pred = Path(args.fast_pred)
-    if fast_pred.exists():
-        fast_metrics = score_prediction(fast_pred)
+    if fast_root.exists():
+        fast_metrics = score_predictions(fast_root, scene_names)
+        meta = {}
+        for scene_name in scene_names:
+            scene_pred = fast_root / scene_name / "disp.npy"
+            if scene_pred.exists():
+                meta = load_metadata(scene_pred)
+                break
+        if not fast_metrics and fast_pred.exists():
+            fast_metrics = score_scene_prediction("Adirondack-perfect", fast_pred)
+            meta = load_metadata(fast_pred)
+    elif fast_pred.exists():
+        fast_metrics = score_scene_prediction("Adirondack-perfect", fast_pred)
         meta = load_metadata(fast_pred)
+    else:
+        fast_metrics = {}
+        meta = {}
+    if fast_metrics:
         scale = float(meta.get("scale", 1.0))
         if not args.allow_scaled and abs(scale - 1.0) > 1e-6:
             raise SystemExit(
@@ -80,9 +114,17 @@ def main() -> None:
         )
         results["Fast-FoundationStereo"] = fast_metrics
 
+    baseline_root = Path(args.baseline_output_root)
     baseline_pred = Path(args.baseline_pred)
-    if args.include_baseline and baseline_pred.exists():
-        base_metrics = score_prediction(baseline_pred)
+    if args.include_baseline and baseline_root.exists():
+        base_metrics = score_predictions(baseline_root, scene_names)
+        if not base_metrics and baseline_pred.exists():
+            base_metrics = score_scene_prediction("Adirondack-perfect", baseline_pred)
+    elif args.include_baseline and baseline_pred.exists():
+        base_metrics = score_scene_prediction("Adirondack-perfect", baseline_pred)
+    else:
+        base_metrics = {}
+    if base_metrics:
         base_metrics.update(
             {
                 "params_m": 0.0,
