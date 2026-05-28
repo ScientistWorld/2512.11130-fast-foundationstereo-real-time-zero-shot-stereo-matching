@@ -22,4 +22,4 @@
 - `python validate.py --compare` passes with method/evaluation separation checks.
 
 ## Stop Justification
-- Stopping at `core_claim`: the paper's actual released Fast-FoundationStereo model runs end-to-end at full Middlebury scale, produces plausible zero-shot stereo accuracy, and records both quality and deployment-constraint metrics. Higher milestones would require downloading and running broader ETH3D/KITTI/Booster or multi-scene Middlebury suites.
+- Completed at milestone `core_claim`.
