@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: run official Fast-FoundationStereo checkpoint on one Middlebury scene, write disparity outputs, evaluate BP metrics, and validate scores."
+notes: "Retry after setup fix: install dependencies without workspace-relative requirements path, run Fast-FoundationStereo on one Middlebury scene, evaluate, and validate scores."

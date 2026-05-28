@@ -25,8 +25,10 @@ No reproduced scores have been produced yet. The next submitted GPU test job run
 - The official demo script is interactive and does not save raw disparity, so this workspace uses a headless wrapper around the same model forward pass.
 - Full Middlebury/ETH3D/KITTI/Booster benchmark reproduction is larger than the first smoke test and is deferred until the core method run is verified.
 - The CUDA base image may not provide `uv`; `environment/setup.sh` now bootstraps it during the setup phase if needed.
+- The first setup attempt failed because the setup phase could not see the workspace-relative official `requirements.txt`; `environment/setup.sh` now installs the required Python packages explicitly.
 
 ## Deviations from Paper
 
 - The first submitted experiment evaluates one public Middlebury 2014 scene at 0.25 image scale rather than the full paper benchmark suite. This preserves the paper's actual inference algorithm and metrics while keeping the initial validation within a short test job.
 - Wall-clock runtime is not used as a scored metric because the evaluation hardware may vary. The scoring contract uses parameter count, MACs, and real-time capability as the deployment constraints.
+- `TORCH_COMPILE_DISABLE=1` is set for the smoke run to reduce setup/runtime fragility. This bypasses PyTorch graph compilation but preserves the same model forward computation.

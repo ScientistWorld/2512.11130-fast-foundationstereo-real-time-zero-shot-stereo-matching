@@ -10,5 +10,7 @@ set -e
 
 cd /home/user
 
+export TORCH_COMPILE_DISABLE=1
+
 python method/run_fast_foundationstereo.py "$@"
 bash scripts/evaluate.sh

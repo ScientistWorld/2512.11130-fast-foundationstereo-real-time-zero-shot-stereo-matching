@@ -25,5 +25,12 @@ uv pip install --system \
   --index-url https://download.pytorch.org/whl/cu124
 
 uv pip install --system \
-  -r /home/user/method/Fast-FoundationStereo/requirements.txt \
+  timm \
+  einops \
+  omegaconf \
+  scipy \
+  scikit-image \
+  opencv-python-headless \
+  imageio \
+  pyyaml \
   gdown
