@@ -17,8 +17,10 @@
   - smooth-region BP-1 catches noisy predictions in low-gradient areas,
   - near/far EPE splits disparity ranges so a method cannot optimize only one depth band.
 - Updated `scoring/reference.json` so the active ranking schema matches the metrics emitted by `eval/train/` and `eval/test/`.
-- Set the unimplemented Booster-Q experiment to zero weight with zero coefficients. Its paper numbers remain context, but it no longer affects train/test ranking because this workspace does not ship Booster data or a Booster evaluator.
+- Kept unimplemented Middlebury-Q, ETH3D, KITTI, and Booster metrics as zero-coefficient context entries in `reference.json` so paper-reported results validate without affecting active train/test ranking.
+- Set the unimplemented Booster-Q experiment to a minimal structural weight with zero coefficients. Its paper numbers remain context, but it does not affect the score because this workspace does not ship Booster data or a Booster evaluator.
 - Added the required `higher_is_better`, `coefficient`, and `description` fields to active metrics.
+- Fixed a validation failure where paper-reported context result keys were not present in the `metrics` registry and a zero experiment weight was rejected by `validate.py`.
 
 ## Runtime Concerns For Next Iteration
 
@@ -26,3 +28,4 @@
 - The new strata use ground-truth disparity gradient and disparity percentiles after resizing ground truth to the prediction shape. This keeps preprocessing consistent with the existing evaluator, but it should be checked numerically during the runner iteration for empty or near-empty strata on unusual prediction resolutions.
 - Constraint metrics depend on method metadata. Missing metadata receives a large penalty for `params_m` and `macs_g` and `0` for `realtime_capable`; future methods need to emit compatible `metadata.json` files.
 - I did not run the evaluators or generate scores, per the designer-iteration restriction.
+- `python validate.py` passed after the validation-specific `reference.json` repair.

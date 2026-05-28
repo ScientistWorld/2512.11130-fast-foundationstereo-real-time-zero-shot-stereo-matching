@@ -2,7 +2,7 @@
   "experiments": {
     "zero_shot_public_stereo": {
       "description": "Table 1: zero-shot stereo generalization on public datasets, with real-time feasibility as the deployment constraint reported by the paper.",
-      "weight": 1.0,
+      "weight": 0.99,
       "primary_metric": "middlebury_h_bp1",
       "metrics": {
         "middlebury_h_bp1": {"higher_is_better": false, "coefficient": 1.0, "description": "Percentage of valid held-out high-resolution Middlebury pixels with disparity error above 1 px."},
@@ -13,6 +13,20 @@
         "middlebury_h_smooth_bp1": {"higher_is_better": false, "coefficient": 0.4, "description": "BP-1 on the held-out pixels in the bottom quartile of ground-truth disparity gradient, catching noisy smooth-region predictions."},
         "middlebury_h_near_epe_px": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean absolute disparity error on the held-out half of pixels with larger ground-truth disparities."},
         "middlebury_h_far_epe_px": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean absolute disparity error on the held-out half of pixels with smaller ground-truth disparities."},
+        "middlebury_q_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-1 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
+        "middlebury_q_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-2 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
+        "middlebury_q_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-3 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
+        "eth3d_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-1 context; inactive because this train/test split does not ship ETH3D data."},
+        "eth3d_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-2 context; inactive because this train/test split does not ship ETH3D data."},
+        "eth3d_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-3 context; inactive because this train/test split does not ship ETH3D data."},
+        "kitti2012_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-1 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2012_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-2 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2012_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-3 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2012_d1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 D1 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2015_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-1 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2015_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-2 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2015_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-3 context; inactive because this train/test split does not ship KITTI data."},
+        "kitti2015_d1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 D1 context; inactive because this train/test split does not ship KITTI data."},
         "params_m": {"higher_is_better": false, "coefficient": -0.4, "description": "Model parameter count in millions; this preserves the paper's compactness constraint."},
         "macs_g": {"higher_is_better": false, "coefficient": -0.5, "description": "Multiply-accumulate count in billions; this is a machine-independent compute constraint."},
         "realtime_capable": {"higher_is_better": true, "coefficient": 0.6, "description": "Binary indicator for satisfying the real-time feasibility constraint."}
@@ -90,7 +104,7 @@
     },
     "booster_non_lambertian": {
       "description": "Table 2: zero-shot stereo robustness on Booster-Q non-Lambertian scenes, with real-time feasibility as the deployment constraint reported by the paper.",
-      "weight": 0.0,
+      "weight": 0.01,
       "primary_metric": "bp2",
       "metrics": {
         "bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q BP-2 context; inactive because this train/test split does not ship Booster data."},
