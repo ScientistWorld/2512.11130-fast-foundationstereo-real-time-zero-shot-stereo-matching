@@ -18,11 +18,12 @@ test -f data/downloads/ffs_weights/23-36-37/cfg.yaml
 test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
 test -f data/downloads/middlebury2014/Adirondack-perfect/im1.png
 test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
-test -f outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy
 
-rm -f scoring/scores_train.json scoring/scores_test.json
-rm -f scoring/per_scene_scores_train.json scoring/per_scene_scores_test.json
+rm -rf outputs/Fast-FoundationStereo/Adirondack-perfect
+rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/per_scene_scores.json scoring/per_scene_scores_train.json scoring/per_scene_scores_test.json
 
+bash scripts/method.sh
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
 python validate.py --compare

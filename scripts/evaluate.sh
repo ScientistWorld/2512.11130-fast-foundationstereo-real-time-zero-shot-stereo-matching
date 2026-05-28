@@ -26,4 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/evaluate_stereo.py "$@"
+python eval/test/evaluate.py \
+  --out scoring/scores.json \
+  --per-scene-out scoring/per_scene_scores.json \
+  "$@"

@@ -13,6 +13,8 @@
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 - The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
 - The reproduced path completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
+- `scripts/evaluate.sh` now uses the held-out split evaluator and writes the protocol-facing `scoring/scores.json` with BP, EPE, edge/smooth, near/far, and deployment constraint metrics.
+- `scripts/run.sh` is portable from downloaded data and reruns Fast-FoundationStereo before scoring instead of requiring ignored output artifacts to already exist.
 - The previous 0.25-scale run is not accepted as a core-claim score because its BP1 value is too far from the paper's full Middlebury-H aggregate.
 
 ## Results
@@ -22,6 +24,7 @@ Current accepted milestone is `core_claim`. The full-scale official Fast-Foundat
 - Experiment: `zero_shot_public_stereo`
 - Scene: Middlebury 2014 `Adirondack-perfect` at full image scale (`scale=1.0`)
 - Fast-FoundationStereo: BP1 3.656%, BP2 1.366%, BP3 0.814%
+- Held-out split protocol score in `scoring/scores.json`: BP1 3.654%, BP2 1.365%, BP3 0.811%, EPE 0.398 px, edge BP2 2.566%, smooth BP1 2.977%, near EPE 0.269 px, far EPE 0.528 px
 - Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
 - Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
 

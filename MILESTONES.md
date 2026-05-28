@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-28 22:57] - core_claim
+- Promoted the held-out split evaluator to the canonical `scripts/evaluate.sh` path.
+- Regenerated `scoring/scores.json` from `scores_test.json` so active edge/smooth/near/far/EPE metrics are present alongside BP and deployment constraints.
+- Made `scripts/run.sh` portable by rerunning the method from downloaded inputs instead of requiring ignored `outputs/` artifacts.
+
 ### [2026-05-28 22:35] - core_claim
 - Final CPU scoring job rewrote `scoring/scores.json` for the validated Adirondack-perfect core scene.
 - Reproduced Fast-FoundationStereo at BP1/BP2/BP3 3.656/1.366/0.814 with 14.6M parameters and 309.9G MACs.
