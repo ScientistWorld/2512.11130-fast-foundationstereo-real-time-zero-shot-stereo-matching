@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Complementary pixel split on Adirondack-perfect; 11 train metrics and 11 test metrics for Fast-FoundationStereo; BP1 train/test 3.657/3.654 with no missing values or validation errors."
+notes: "Replaced gdown-based weight fetches with executable public curl downloads and validated paths/download script."
