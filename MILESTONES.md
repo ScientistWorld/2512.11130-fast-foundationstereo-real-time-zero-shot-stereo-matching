@@ -8,5 +8,9 @@
 - Official Fast-FoundationStereo checkpoint has executed end-to-end and produced disparity artifacts.
 - Current submission will rerun the paper method at full Middlebury image scale for the core-claim check.
 
+### [2026-05-28 00:00] - method_runs
+- Audit confirmed the implementation uses the official Fast-FoundationStereo checkpoint and forward pass, not a surrogate.
+- Added stale-output cleanup and a full-scale evaluation guard before resubmitting the core-claim run.
+
 ## Stop Justification
 - Not stopped; continuing toward `core_claim`.

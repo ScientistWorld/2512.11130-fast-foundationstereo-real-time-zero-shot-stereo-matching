@@ -19,5 +19,8 @@ test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
 test -f data/downloads/middlebury2014/Adirondack-perfect/im1.png
 test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
 
+rm -rf outputs/Fast-FoundationStereo/Adirondack-perfect
+rm -f scoring/scores.json
+
 bash scripts/method.sh
 python validate.py --compare

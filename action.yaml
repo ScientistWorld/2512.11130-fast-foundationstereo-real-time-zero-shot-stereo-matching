@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run official Fast-FoundationStereo checkpoint at full Middlebury Adirondack scale with max_disp=416, then evaluate and compare scores."
+notes: "Audit found only stale 0.25-scale outputs. Rerun official Fast-FoundationStereo at full Middlebury scale after clearing old artifacts; evaluator now rejects scaled outputs for core scoring."

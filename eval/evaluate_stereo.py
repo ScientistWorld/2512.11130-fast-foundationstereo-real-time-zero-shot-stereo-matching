@@ -56,6 +56,7 @@ def main() -> None:
     parser.add_argument("--fast-pred", default="outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy")
     parser.add_argument("--baseline-pred", default="outputs/SGBM/Adirondack-perfect/disp.npy")
     parser.add_argument("--include-baseline", action="store_true")
+    parser.add_argument("--allow-scaled", action="store_true")
     parser.add_argument("--out", default="scoring/scores.json")
     args = parser.parse_args()
 
@@ -64,6 +65,12 @@ def main() -> None:
     if fast_pred.exists():
         fast_metrics = score_prediction(fast_pred)
         meta = load_metadata(fast_pred)
+        scale = float(meta.get("scale", 1.0))
+        if not args.allow_scaled and abs(scale - 1.0) > 1e-6:
+            raise SystemExit(
+                f"{fast_pred} was generated at scale={scale}; rerun the method at full scale "
+                "or pass --allow-scaled for a non-core smoke evaluation."
+            )
         fast_metrics.update(
             {
                 "params_m": float(meta.get("paper_params_m_table5", 14.6)),

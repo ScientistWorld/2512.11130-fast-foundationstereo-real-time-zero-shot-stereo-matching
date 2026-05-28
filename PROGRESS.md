@@ -40,6 +40,7 @@ The next submitted job reruns the same official checkpoint at full image scale w
 - The first GPU job failed during model import because Triton initialized a compiler-dependent CUDA helper even though the reproduction uses the official PyTorch cost-volume path. `FFS_DISABLE_TRITON=1` now disables that unused backend.
 - The second GPU job completed method inference but failed in evaluation because executing `eval/evaluate_stereo.py` by path hid the workspace root from `sys.path`. The evaluator now inserts the root explicitly and uses NumPy-only nearest-neighbor resizing.
 - The 0.25-scale job's reproduced Middlebury scene score was better than the paper's Middlebury-H aggregate by too much for automated validation. The core run now uses full image scale instead of scale-reduced evaluation.
+- Audit found stale 0.25-scale outputs could still be evaluated. `scripts/run.sh` now removes stale prediction and score artifacts before running the method, and the evaluator rejects scale-reduced Fast-FoundationStereo metadata unless `--allow-scaled` is explicitly passed.
 
 ## Deviations from Paper
 
