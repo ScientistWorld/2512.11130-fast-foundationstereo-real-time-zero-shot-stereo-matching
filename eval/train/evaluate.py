@@ -12,7 +12,7 @@ if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
 
 from data.stereo_io import (  # noqa: E402
-    MIDDLEBURY_2014_DIAGNOSTIC_SCENES,
+    MIDDLEBURY_2014_SCENES,
     middlebury_scene,
     read_pfm,
     valid_disparity_mask,
@@ -48,10 +48,11 @@ def mean_error(error: np.ndarray, valid: np.ndarray) -> float:
 
 
 def disparity_gradient_magnitude(gt: np.ndarray) -> np.ndarray:
-    dy = np.zeros_like(gt, dtype=np.float32)
-    dx = np.zeros_like(gt, dtype=np.float32)
-    dy[1:, :] = np.abs(gt[1:, :] - gt[:-1, :])
-    dx[:, 1:] = np.abs(gt[:, 1:] - gt[:, :-1])
+    finite_gt = np.where(np.isfinite(gt), gt, 0.0).astype(np.float32)
+    dy = np.zeros_like(finite_gt, dtype=np.float32)
+    dx = np.zeros_like(finite_gt, dtype=np.float32)
+    dy[1:, :] = np.abs(finite_gt[1:, :] - finite_gt[:-1, :])
+    dx[:, 1:] = np.abs(finite_gt[:, 1:] - finite_gt[:, :-1])
     return np.maximum(dx, dy)
 
 
@@ -220,7 +221,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--method", action="append", default=[])
     parser.add_argument("--methods-from", default="")
     parser.add_argument("--method-output-root", action="append", default=[])
-    parser.add_argument("--scenes", default=",".join(MIDDLEBURY_2014_DIAGNOSTIC_SCENES))
+    parser.add_argument("--scenes", default=",".join(MIDDLEBURY_2014_SCENES))
     parser.add_argument("--allow-scaled", action="store_true")
     parser.add_argument("--out", default="scoring/scores_train.json")
     parser.add_argument("--per-scene-out", default="scoring/per_scene_scores_train.json")

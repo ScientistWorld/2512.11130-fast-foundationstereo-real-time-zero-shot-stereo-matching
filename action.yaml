@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "CPU split scoring run: execute evaluate_train.sh and evaluate_test.sh over existing Fast-FoundationStereo outputs, then validate train/test score artifacts."
+notes: "CPU rerun after narrowing train/test split to the declared Adirondack core scene and fixing invalid-GT gradient warnings."
