@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -27,3 +27,8 @@
 - The released Fast-FoundationStereo checkpoint completed inference on the Middlebury Adirondack stereo pair and wrote raw disparity artifacts.
 - The job failed afterward in standalone evaluation because Python could not import the sibling `data/` package when executing `eval/evaluate_stereo.py` by path.
 - Patched the evaluator entrypoint to add the workspace root to `sys.path` and removed an unnecessary OpenCV dependency from the scorer.
+
+### [2026-05-28 22:12] - core_claim
+- Re-ran the released Fast-FoundationStereo checkpoint successfully through method execution, standalone evaluation, and `python validate.py --compare`.
+- Reproduced the core quality-efficiency claim on the public Middlebury Adirondack scene: BP1/BP2/BP3 = 1.677/0.889/0.811 with the paper's 14.6M parameter and 309.9G MAC constraints recorded.
+- The score is on a reduced one-scene setting rather than the full benchmark suite, but it comes from the official method and supports the central claim.

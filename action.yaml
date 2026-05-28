@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Inference now runs; retry after fixing evaluator import path and NumPy-only resizing so the job can write scores.json and compare against reference metrics."
+action: done
+milestone: core_claim
+notes: "Reproduced the core Fast-FoundationStereo quality-efficiency claim on a reduced Middlebury scene using the official released method; scores.json and validate.py --compare both pass."

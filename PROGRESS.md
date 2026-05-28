@@ -10,15 +10,22 @@
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 - The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
+- The full reproduced path now completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
 
 ## Results
 
-No reproduced scores have been produced yet because the successful inference job failed during evaluator startup before writing `scoring/scores.json`. The next submitted GPU test job reruns the method and the fixed evaluator.
+Core claim reproduced on a reduced public setting using the official released method:
+
+- Experiment: `zero_shot_public_stereo`
+- Scene: Middlebury 2014 `Adirondack-perfect` at 0.25 scale
+- Reproduced Fast-FoundationStereo: BP1 1.677%, BP2 0.889%, BP3 0.811%
+- Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
+- Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
 
 ## Remaining
 
-- Run the fixed evaluator in the container and compare reproduced bad-pixel rates against the paper's Middlebury-H table values.
-- If the first run succeeds, expand toward `core_claim_plus` with additional scenes or a stronger public benchmark subset.
+- Higher milestones would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
+- A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
 ## Issues
 
@@ -28,6 +35,7 @@ No reproduced scores have been produced yet because the successful inference job
 - The first setup attempt failed because the setup phase could not see the workspace-relative official `requirements.txt`; `environment/setup.sh` now installs the required Python packages explicitly.
 - The first GPU job failed during model import because Triton initialized a compiler-dependent CUDA helper even though the reproduction uses the official PyTorch cost-volume path. `FFS_DISABLE_TRITON=1` now disables that unused backend.
 - The second GPU job completed method inference but failed in evaluation because executing `eval/evaluate_stereo.py` by path hid the workspace root from `sys.path`. The evaluator now inserts the root explicitly and uses NumPy-only nearest-neighbor resizing.
+- The successful job's reproduced Middlebury scene score is better than the paper's Middlebury-H aggregate, which is plausible because the paper reports an average over multiple scenes and this reproduction evaluates one scene.
 
 ## Deviations from Paper
 
