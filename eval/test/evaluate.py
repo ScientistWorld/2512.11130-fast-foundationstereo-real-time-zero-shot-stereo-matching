@@ -43,6 +43,26 @@ def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
     return float((error[valid] > threshold).mean() * 100.0)
 
 
+def mean_error(error: np.ndarray, valid: np.ndarray) -> float:
+    return float(error[valid].mean())
+
+
+def disparity_gradient_magnitude(gt: np.ndarray) -> np.ndarray:
+    dy = np.zeros_like(gt, dtype=np.float32)
+    dx = np.zeros_like(gt, dtype=np.float32)
+    dy[1:, :] = np.abs(gt[1:, :] - gt[:-1, :])
+    dx[:, 1:] = np.abs(gt[:, 1:] - gt[:, :-1])
+    return np.maximum(dx, dy)
+
+
+def percentile_mask(values: np.ndarray, valid: np.ndarray, percentile: float, high: bool) -> np.ndarray:
+    valid_values = values[valid]
+    if valid_values.size == 0:
+        return valid
+    threshold = float(np.percentile(valid_values, percentile))
+    return valid & ((values >= threshold) if high else (values <= threshold))
+
+
 def stable_scene_seed(scene_name: str) -> int:
     return sum((idx + 1) * ord(char) for idx, char in enumerate(scene_name))
 
@@ -97,10 +117,20 @@ def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]
     if not np.any(valid):
         raise SystemExit(f"No valid {SLICE} pixels for {scene_name} in {pred_path}")
     error = np.abs(pred - gt)
+    grad = disparity_gradient_magnitude(gt)
+    edge_valid = percentile_mask(grad, valid, 75.0, high=True)
+    smooth_valid = percentile_mask(grad, valid, 25.0, high=False)
+    near_valid = percentile_mask(gt, valid, 50.0, high=True)
+    far_valid = percentile_mask(gt, valid, 50.0, high=False)
     return {
         "middlebury_h_bp1": bad_pixel(error, valid, 1.0),
         "middlebury_h_bp2": bad_pixel(error, valid, 2.0),
         "middlebury_h_bp3": bad_pixel(error, valid, 3.0),
+        "middlebury_h_epe_px": mean_error(error, valid),
+        "middlebury_h_edge_bp2": bad_pixel(error, edge_valid, 2.0),
+        "middlebury_h_smooth_bp1": bad_pixel(error, smooth_valid, 1.0),
+        "middlebury_h_near_epe_px": mean_error(error, near_valid),
+        "middlebury_h_far_epe_px": mean_error(error, far_valid),
     }
 
 
@@ -112,7 +142,7 @@ def score_method(method_root: Path, scene_names: list[str], allow_scaled: bool) 
     for scene_name in scene_names:
         pred_path = method_root / scene_name / "disp.npy"
         if not pred_path.exists():
-            continue
+            raise SystemExit(f"Missing required prediction: {pred_path}")
         per_scene[scene_name] = score_scene_prediction(scene_name, pred_path)
         if first_pred_path is None:
             first_pred_path = pred_path
