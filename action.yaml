@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the train/test split evaluators on the compute node.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Validation fixed: restored paper-context metrics with zero coefficients, set Booster to minimal nonzero structural weight with zero coefficients, and reran python validate.py successfully. Evaluation improvements remain EPE/edge/smooth/near/far triangulation and required scene predictions."
+notes: "CPU split scoring run: execute evaluate_train.sh and evaluate_test.sh over existing Fast-FoundationStereo outputs, then validate train/test score artifacts."
