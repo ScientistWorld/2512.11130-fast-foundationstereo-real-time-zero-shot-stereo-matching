@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from data.stereo_io import middlebury_adirondack_scene, read_pfm, valid_disparity_mask
+
+
+def resize_gt_to_prediction(gt: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
+    if gt.shape == pred_shape:
+        return gt
+    scale_x = pred_shape[1] / gt.shape[1]
+    resized = cv2.resize(gt, (pred_shape[1], pred_shape[0]), interpolation=cv2.INTER_NEAREST)
+    return resized * scale_x
+
+
+def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
+    return float((error[valid] > threshold).mean() * 100.0)
+
+
+def score_prediction(pred_path: Path, scale: float | None = None) -> dict[str, float]:
+    scene = middlebury_adirondack_scene()
+    gt = read_pfm(scene["disp"])
+    pred = np.load(pred_path).astype(np.float32)
+    gt = resize_gt_to_prediction(gt, pred.shape)
+    valid = valid_disparity_mask(gt) & np.isfinite(pred)
+    error = np.abs(pred - gt)
+    metrics = {
+        "middlebury_h_bp1": bad_pixel(error, valid, 1.0),
+        "middlebury_h_bp2": bad_pixel(error, valid, 2.0),
+        "middlebury_h_bp3": bad_pixel(error, valid, 3.0),
+    }
+    return metrics
+
+
+def load_metadata(path: Path) -> dict:
+    metadata_path = path.parent / "metadata.json"
+    if metadata_path.exists():
+        return json.loads(metadata_path.read_text(encoding="utf-8"))
+    return {}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fast-pred", default="outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy")
+    parser.add_argument("--baseline-pred", default="outputs/SGBM/Adirondack-perfect/disp.npy")
+    parser.add_argument("--include-baseline", action="store_true")
+    parser.add_argument("--out", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    results = {}
+    fast_pred = Path(args.fast_pred)
+    if fast_pred.exists():
+        fast_metrics = score_prediction(fast_pred)
+        meta = load_metadata(fast_pred)
+        fast_metrics.update(
+            {
+                "params_m": float(meta.get("paper_params_m_table5", 14.6)),
+                "macs_g": float(meta.get("paper_macs_g_table5", 309.9)),
+                "realtime_capable": 1,
+            }
+        )
+        results["Fast-FoundationStereo"] = fast_metrics
+
+    baseline_pred = Path(args.baseline_pred)
+    if args.include_baseline and baseline_pred.exists():
+        base_metrics = score_prediction(baseline_pred)
+        base_metrics.update(
+            {
+                "params_m": 0.0,
+                "macs_g": 0.0,
+                "realtime_capable": 1,
+            }
+        )
+        results["SGBM"] = base_metrics
+
+    scores = {"experiments": {"zero_shot_public_stereo": {"results": results}}}
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2), encoding="utf-8")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()

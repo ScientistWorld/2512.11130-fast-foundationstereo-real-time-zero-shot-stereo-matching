@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.6.0 torchvision==0.21.0 xformers \
+  --index-url https://download.pytorch.org/whl/cu124
+
+uv pip install --system \
+  -r /home/user/method/Fast-FoundationStereo/requirements.txt \
+  gdown

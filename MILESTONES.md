@@ -2,20 +2,9 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
-
-## Stop Justification
-- Completed at milestone `none`.
+### [2026-05-28 21:29] - none
+- Read the paper and identified the core claim: real-time zero-shot stereo matching with substantially lower compute than FoundationStereo.
+- Cloned the official Fast-FoundationStereo implementation and downloaded the released checkpoint used for the main paper setting.
+- Added a method wrapper, Middlebury data loader, method-agnostic evaluator, reference metrics, environment scripts, and a first GPU job script.

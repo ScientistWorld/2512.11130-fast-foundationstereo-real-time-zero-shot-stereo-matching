@@ -2,36 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete enough to define the core reproduction target.
+- The official Fast-FoundationStereo repository is cloned under `method/`.
+- The official `23-36-37` checkpoint and config are downloaded under `data/downloads/ffs_weights/`.
+- The Middlebury 2014 Adirondack-perfect stereo pair and disparity ground truth are downloaded under `data/downloads/middlebury2014/`.
+- A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
+- Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores have been produced yet. The next submitted GPU test job runs the actual released method and writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU job to verify the released model executes end-to-end in the container.
+- Compare reproduced bad-pixel rates against the paper's Middlebury-H table values.
+- If the first run succeeds, expand toward `core_claim_plus` with additional scenes or a stronger public benchmark subset.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The official demo script is interactive and does not save raw disparity, so this workspace uses a headless wrapper around the same model forward pass.
+- Full Middlebury/ETH3D/KITTI/Booster benchmark reproduction is larger than the first smoke test and is deferred until the core method run is verified.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The first submitted experiment evaluates one public Middlebury 2014 scene at 0.25 image scale rather than the full paper benchmark suite. This preserves the paper's actual inference algorithm and metrics while keeping the initial validation within a short test job.
+- Wall-clock runtime is not used as a scored metric because the evaluation hardware may vary. The scoring contract uses parameter count, MACs, and real-time capability as the deployment constraints.

@@ -13,8 +13,10 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+test -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
+test -f data/downloads/ffs_weights/23-36-37/cfg.yaml
+test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
+test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/method.sh
+python validate.py --compare

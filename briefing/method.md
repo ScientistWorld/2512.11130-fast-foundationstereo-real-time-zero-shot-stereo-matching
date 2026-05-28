@@ -1,15 +1,13 @@
 # Paper's Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
-
 ## Key Contribution
 
-<!-- What is the paper's main contribution? -->
+Fast-FoundationStereo compresses FoundationStereo into a real-time zero-shot stereo model while retaining much of the original model's cross-domain accuracy.
 
 ## Approach
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
+The paper keeps the FoundationStereo-style stereo pipeline but replaces expensive components with an efficient distilled network. It distills hybrid monocular and stereo priors into a single backbone, searches the cost-filtering network blockwise with per-block distillation and latency-aware selection, and applies structured pruning to the recurrent disparity refinement module. The final model is retrained with disparity and feature distillation losses from the stronger teacher.
 
 ## Main Claims
 
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The primary claim is that the resulting model is real-time capable while remaining competitive on zero-shot stereo benchmarks. Secondary claims are that the architecture search and recurrent pruning produce large reductions in parameters and MACs with limited accuracy loss, and that the method remains robust on challenging non-Lambertian scenes.
