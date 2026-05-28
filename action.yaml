@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU-only reevaluation of the successful full-scale Fast-FoundationStereo outputs using the corrected public Middlebury valid-disparity mask, including per-scene diagnostics."
+notes: "CPU-only final scoring of the successful full-scale Fast-FoundationStereo Adirondack-perfect output; writes core-claim scores.json and validates."
