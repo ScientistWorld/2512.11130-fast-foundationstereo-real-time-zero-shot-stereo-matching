@@ -1,6 +1,6 @@
-# Final train/test split scores are populated.
-action: done
-gpus: 0
-test: false
+# Verify canonical evaluator packaging after fixing scripts/evaluate.sh and run.sh.
+action: submit
+gpus: 1
+test: true
 milestone: core_claim
-notes: "Replaced gdown-based weight fetches with executable public curl downloads and validated paths/download script."
+notes: "GPU smoke test: rerun Fast-FoundationStereo from downloaded Adirondack inputs, write canonical held-out scores.json, train/test scores, and validate comparison."
