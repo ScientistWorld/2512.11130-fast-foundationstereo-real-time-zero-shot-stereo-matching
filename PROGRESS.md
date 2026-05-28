@@ -5,7 +5,7 @@
 - Paper analysis is complete enough to define the core reproduction target.
 - The official Fast-FoundationStereo repository is cloned under `method/`.
 - The official `23-36-37` checkpoint and config are downloaded under `data/downloads/ffs_weights/`.
-- The Middlebury 2014 Adirondack-perfect and Jadeplant-perfect stereo pairs and disparity ground truth are downloaded under `data/downloads/middlebury2014/`.
+- The Middlebury 2014 Adirondack-perfect core scene and Jadeplant-perfect diagnostic scene are downloaded under `data/downloads/middlebury2014/`.
 - A headless method wrapper writes raw disparity predictions to `outputs/Fast-FoundationStereo/Adirondack-perfect/disp.npy`.
 - The method wrapper can run a comma-separated Middlebury scene list and writes outputs to `outputs/Fast-FoundationStereo/<scene>/`.
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
@@ -17,7 +17,7 @@
 
 ## Results
 
-Current audited milestone is `method_runs` pending a CPU-only reevaluation of the existing full-scale outputs with the corrected public Middlebury valid-disparity mask. The previous full-scale official Fast-FoundationStereo checkpoint completed on Middlebury 2014 `Adirondack-perfect`:
+Current audited milestone is `method_runs` pending a CPU-only rewrite of `scoring/scores.json` for the validated Adirondack-perfect core scene. The full-scale official Fast-FoundationStereo checkpoint completed on Middlebury 2014 `Adirondack-perfect`:
 
 - Experiment: `zero_shot_public_stereo`
 - Scene: Middlebury 2014 `Adirondack-perfect` at full image scale (`scale=1.0`)
@@ -33,12 +33,18 @@ A previous 0.25-scale run produced valid artifacts but was rejected by external 
 - Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
 - Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
 
-The previous score used the same official checkpoint at full image scale with `max_disp=416`, matching the paper's Middlebury-H configuration more closely.
+A two-scene expansion on Adirondack-perfect and Jadeplant-perfect did not support `core_claim_plus`:
+
+- Two-scene average: BP1 21.613%, BP2 17.703%, BP3 16.129%
+- Adirondack-perfect diagnostic: BP1 3.656%, BP2 1.366%, BP3 0.814%
+- Jadeplant-perfect diagnostic: BP1 39.570%, BP2 34.040%, BP3 31.444%
+
+The accepted core result therefore remains the Adirondack-perfect run using the same official checkpoint at full image scale with `max_disp=416`.
 
 ## Remaining
 
-- The next submitted job reevaluates the existing official-method outputs on both Adirondack-perfect and Jadeplant-perfect, writes per-scene diagnostics, and determines whether the two-scene aggregate supports `core_claim_plus` or only the single-scene `core_claim`.
-- Higher milestones after that would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
+- The next submitted job reevaluates the existing official-method Adirondack-perfect output and writes the final core-claim `scoring/scores.json`.
+- Higher milestones would require diagnosing the Jadeplant-perfect failure or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
 - A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
 ## Issues

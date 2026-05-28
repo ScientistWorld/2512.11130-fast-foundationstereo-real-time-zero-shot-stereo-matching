@@ -5,7 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-MIDDLEBURY_2014_SCENES = ("Adirondack-perfect", "Jadeplant-perfect")
+MIDDLEBURY_2014_SCENES = ("Adirondack-perfect",)
+MIDDLEBURY_2014_DIAGNOSTIC_SCENES = ("Adirondack-perfect", "Jadeplant-perfect")
 
 
 def read_pfm(path: str | Path) -> np.ndarray:

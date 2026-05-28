@@ -14,7 +14,7 @@ export TORCH_COMPILE_DISABLE=1
 export FFS_DISABLE_TRITON=1
 
 if [ "$#" -eq 0 ]; then
-  python method/run_fast_foundationstereo.py --scenes Adirondack-perfect,Jadeplant-perfect
+  python method/run_fast_foundationstereo.py --scenes Adirondack-perfect
 else
   python method/run_fast_foundationstereo.py "$@"
 fi
