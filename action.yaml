@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
-test: false
+gpus: 0
+test: true
 milestone: method_runs
-notes: "Audit fixed Middlebury BP evaluation to use non-occluded masks; rerun official Fast-FoundationStereo on Adirondack-perfect and Jadeplant-perfect at full scale and validate scores."
+notes: "CPU-only reevaluation of the successful full-scale Fast-FoundationStereo outputs using the corrected public Middlebury valid-disparity mask, including per-scene diagnostics."
