@@ -11,18 +11,28 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
 
-from data.stereo_io import MIDDLEBURY_2014_SCENES, middlebury_scene, read_pfm, valid_disparity_mask
+from data.stereo_io import (
+    MIDDLEBURY_2014_SCENES,
+    middlebury_scene,
+    read_pfm,
+    read_pgm,
+    valid_disparity_mask,
+)
+
+
+def resize_nearest(array: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
+    if array.shape == pred_shape:
+        return array
+    scale_x = pred_shape[1] / array.shape[1]
+    scale_y = pred_shape[0] / array.shape[0]
+    y_idx = np.minimum((np.arange(pred_shape[0]) / scale_y).astype(np.int64), array.shape[0] - 1)
+    x_idx = np.minimum((np.arange(pred_shape[1]) / scale_x).astype(np.int64), array.shape[1] - 1)
+    return array[y_idx[:, None], x_idx[None, :]]
 
 
 def resize_gt_to_prediction(gt: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
-    if gt.shape == pred_shape:
-        return gt
     scale_x = pred_shape[1] / gt.shape[1]
-    scale_y = pred_shape[0] / gt.shape[0]
-    y_idx = np.minimum((np.arange(pred_shape[0]) / scale_y).astype(np.int64), gt.shape[0] - 1)
-    x_idx = np.minimum((np.arange(pred_shape[1]) / scale_x).astype(np.int64), gt.shape[1] - 1)
-    resized = gt[y_idx[:, None], x_idx[None, :]]
-    return resized * scale_x
+    return resize_nearest(gt, pred_shape) * scale_x
 
 
 def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
@@ -32,9 +42,12 @@ def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
 def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]:
     scene = middlebury_scene(scene_name)
     gt = read_pfm(scene["disp"])
+    nonocc_disp = read_pgm(scene["nonocc_disp"]) if scene["nonocc_disp"].exists() else None
     pred = np.load(pred_path).astype(np.float32)
+    if nonocc_disp is not None:
+        nonocc_disp = resize_nearest(nonocc_disp, pred.shape)
     gt = resize_gt_to_prediction(gt, pred.shape)
-    valid = valid_disparity_mask(gt) & np.isfinite(pred)
+    valid = valid_disparity_mask(gt, nonocc_disp) & np.isfinite(pred)
     error = np.abs(pred - gt)
     metrics = {
         "middlebury_h_bp1": bad_pixel(error, valid, 1.0),

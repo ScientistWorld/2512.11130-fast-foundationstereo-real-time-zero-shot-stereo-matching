@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-05-28 22:21] - method_runs
+- Continuation audit reset the claimed milestone below `core_claim`.
+- Found and fixed an evaluation issue: Middlebury BP metrics now use the official non-occluded mask from `disp0-n.pgm`.
+- Preparing a rerun of the official method on Adirondack-perfect and Jadeplant-perfect before restoring or advancing the milestone.
 
 ### [2026-05-28 22:17] - core_claim
 - The official Fast-FoundationStereo checkpoint ran end-to-end on Middlebury 2014 Adirondack-perfect at full image scale.
