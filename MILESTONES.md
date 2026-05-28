@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -32,3 +32,8 @@
 - Re-ran the released Fast-FoundationStereo checkpoint successfully through method execution, standalone evaluation, and `python validate.py --compare`.
 - Reproduced the core quality-efficiency claim on the public Middlebury Adirondack scene: BP1/BP2/BP3 = 1.677/0.889/0.811 with the paper's 14.6M parameter and 309.9G MAC constraints recorded.
 - The score is on a reduced one-scene setting rather than the full benchmark suite, but it comes from the official method and supports the central claim.
+
+### [2026-05-28 22:24] - method_runs
+- External validation rejected the 0.25-scale score because it was 2.86x lower than the paper's full Middlebury-H BP1 aggregate.
+- The released method still qualifies as `method_runs`, but `core_claim` is withheld until evaluation uses a scale consistent with the paper's Middlebury-H protocol.
+- Updated the method wrapper default to full image scale while keeping the paper's Middlebury-H `max_disp=416`.

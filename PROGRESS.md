@@ -10,20 +10,24 @@
 - Evaluation is method-agnostic and reads prediction artifacts rather than rerunning the method.
 - Local audit checks pass: shell syntax, Python bytecode compilation, and `python validate.py`.
 - The released method completed one GPU inference run on Middlebury Adirondack with the official checkpoint and wrote prediction artifacts.
-- The full reproduced path now completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
+- The reproduced path completes in the container: method inference, evaluation, `scoring/scores.json`, and `python validate.py --compare`.
+- The previous 0.25-scale run is not accepted as a core-claim score because its BP1 value is too far from the paper's full Middlebury-H aggregate.
 
 ## Results
 
-Core claim reproduced on a reduced public setting using the official released method:
+Current accepted milestone is `method_runs`. A 0.25-scale run produced valid artifacts but was rejected by external validation because the easier scale gave overly optimistic bad-pixel rates:
 
 - Experiment: `zero_shot_public_stereo`
-- Scene: Middlebury 2014 `Adirondack-perfect` at 0.25 scale
-- Reproduced Fast-FoundationStereo: BP1 1.677%, BP2 0.889%, BP3 0.811%
+- Scene: Middlebury 2014 `Adirondack-perfect` at 0.25 scale, now superseded
+- Superseded Fast-FoundationStereo: BP1 1.677%, BP2 0.889%, BP3 0.811%
 - Paper aggregate for Fast-FoundationStereo on Middlebury-H: BP1 4.80%, BP2 2.20%, BP3 1.60%
 - Constraint metrics recorded with the score: 14.6M parameters, 309.9G MACs, `realtime_capable=1`
 
+The next submitted job reruns the same official checkpoint at full image scale with `max_disp=416`, matching the paper's Middlebury-H configuration more closely.
+
 ## Remaining
 
+- Regenerate `scoring/scores.json` at full image scale and re-run external validation.
 - Higher milestones would require expanding to more Middlebury scenes or adding ETH3D/KITTI subsets from the paper's full benchmark matrix.
 - A CPU SGBM baseline is implemented for evaluator sanity checks but was not needed for the core-claim score.
 
@@ -35,11 +39,11 @@ Core claim reproduced on a reduced public setting using the official released me
 - The first setup attempt failed because the setup phase could not see the workspace-relative official `requirements.txt`; `environment/setup.sh` now installs the required Python packages explicitly.
 - The first GPU job failed during model import because Triton initialized a compiler-dependent CUDA helper even though the reproduction uses the official PyTorch cost-volume path. `FFS_DISABLE_TRITON=1` now disables that unused backend.
 - The second GPU job completed method inference but failed in evaluation because executing `eval/evaluate_stereo.py` by path hid the workspace root from `sys.path`. The evaluator now inserts the root explicitly and uses NumPy-only nearest-neighbor resizing.
-- The successful job's reproduced Middlebury scene score is better than the paper's Middlebury-H aggregate, which is plausible because the paper reports an average over multiple scenes and this reproduction evaluates one scene.
+- The 0.25-scale job's reproduced Middlebury scene score was better than the paper's Middlebury-H aggregate by too much for automated validation. The core run now uses full image scale instead of scale-reduced evaluation.
 
 ## Deviations from Paper
 
-- The first submitted experiment evaluates one public Middlebury 2014 scene at 0.25 image scale rather than the full paper benchmark suite. This preserves the paper's actual inference algorithm and metrics while keeping the initial validation within a short test job.
+- The first accepted experiment evaluates one public Middlebury 2014 scene rather than the full paper benchmark suite. It keeps the paper's actual inference algorithm, full image scale, and `max_disp=416`.
 - Wall-clock runtime is not used as a scored metric because the evaluation hardware may vary. The scoring contract uses parameter count, MACs, and real-time capability as the deployment constraints.
 - `TORCH_COMPILE_DISABLE=1` is set for the smoke run to reduce setup/runtime fragility. This bypasses PyTorch graph compilation but preserves the same model forward computation.
 - The Triton cost-volume backend is disabled for this reproduction because `method/run_fast_foundationstereo.py` explicitly calls the official `optimize_build_volume="pytorch1"` path.

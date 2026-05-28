@@ -111,7 +111,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="outputs/Fast-FoundationStereo/Adirondack-perfect")
     parser.add_argument("--valid-iters", type=int, default=8)
     parser.add_argument("--max-disp", type=int, default=416)
-    parser.add_argument("--scale", type=float, default=0.25)
+    parser.add_argument("--scale", type=float, default=1.0)
     parser.add_argument("--warmup", type=int, default=0)
     parser.add_argument("--profile-iters", type=int, default=1)
     args = parser.parse_args()
