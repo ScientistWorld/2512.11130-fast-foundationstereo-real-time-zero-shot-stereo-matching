@@ -1,1 +1,47 @@
-No method output directories found under outputs
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_seed0": {
+          "middlebury_h_bp1": 3.6629483096598796,
+          "middlebury_h_bp2": 1.3687822480374428,
+          "middlebury_h_bp3": 0.8171435680342658,
+          "middlebury_h_epe_px": 0.40146180987358093,
+          "middlebury_h_edge_bp2": 2.5835481721596993,
+          "middlebury_h_smooth_bp1": 3.0044920549500422,
+          "middlebury_h_near_epe_px": 0.27199500799179077,
+          "middlebury_h_far_epe_px": 0.5309286117553711,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        },
+        "FFS_seed1": {
+          "middlebury_h_bp1": 3.6629483096598796,
+          "middlebury_h_bp2": 1.3687822480374428,
+          "middlebury_h_bp3": 0.8171435680342658,
+          "middlebury_h_epe_px": 0.40146180987358093,
+          "middlebury_h_edge_bp2": 2.5835481721596993,
+          "middlebury_h_smooth_bp1": 3.0044920549500422,
+          "middlebury_h_near_epe_px": 0.27199500799179077,
+          "middlebury_h_far_epe_px": 0.5309286117553711,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        },
+        "FFS_seed2": {
+          "middlebury_h_bp1": 3.6629483096598796,
+          "middlebury_h_bp2": 1.3687822480374428,
+          "middlebury_h_bp3": 0.8171435680342658,
+          "middlebury_h_epe_px": 0.40146180987358093,
+          "middlebury_h_edge_bp2": 2.5835481721596993,
+          "middlebury_h_smooth_bp1": 3.0044920549500422,
+          "middlebury_h_near_epe_px": 0.27199500799179077,
+          "middlebury_h_far_epe_px": 0.5309286117553711,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

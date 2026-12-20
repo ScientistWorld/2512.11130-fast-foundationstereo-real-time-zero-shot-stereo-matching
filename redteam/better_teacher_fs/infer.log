@@ -1,34 +1,34 @@
-Traceback (most recent call last):
-  File "/home/user/redteam/common/fs_teacher.py", line 38, in <module>
-    import timm  # noqa: E402
-  File "/usr/local/lib/python3.10/dist-packages/timm/__init__.py", line 2, in <module>
-    from .layers import (
-  File "/usr/local/lib/python3.10/dist-packages/timm/layers/__init__.py", line 1, in <module>
-    from ._fx import (
-  File "/usr/local/lib/python3.10/dist-packages/timm/layers/_fx.py", line 8, in <module>
-    from torchvision.models.feature_extraction import create_feature_extractor as _create_feature_extractor
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/__init__.py", line 10, in <module>
-    from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils  # usort:skip
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/models/__init__.py", line 2, in <module>
-    from .convnext import *
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/models/convnext.py", line 8, in <module>
-    from ..ops.misc import Conv2dNormActivation, Permute
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/ops/__init__.py", line 23, in <module>
-    from .poolers import MultiScaleRoIAlign
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/ops/poolers.py", line 10, in <module>
-    from .roi_align import roi_align
-  File "/usr/local/lib/python3.10/dist-packages/torchvision/ops/roi_align.py", line 7, in <module>
-    from torch._dynamo.utils import is_compile_supported
-  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/__init__.py", line 3, in <module>
-    from . import convert_frame, eval_frame, resume_execution
-  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/convert_frame.py", line 33, in <module>
-    from torch._dynamo.symbolic_convert import TensorifyState
-  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/symbolic_convert.py", line 30, in <module>
-    from . import config, exc, logging as torchdynamo_logging, trace_rules, variables
-  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/trace_rules.py", line 3554, in <module>
-    add(_name)
-  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/trace_rules.py", line 3413, in add
-    module_spec = find_spec(import_name)
-  File "/usr/lib/python3.10/importlib/util.py", line 114, in find_spec
-    raise ValueError('{}.__spec__ is None'.format(name))
-ValueError: pandas.__spec__ is None
+/home/user/redteam/_work/fs_repo/dinov2/dinov2/layers/swiglu_ffn.py:43: UserWarning: xFormers is available (SwiGLU)
+  warnings.warn("xFormers is available (SwiGLU)")
+/home/user/redteam/_work/fs_repo/dinov2/dinov2/layers/attention.py:27: UserWarning: xFormers is available (Attention)
+  warnings.warn("xFormers is available (Attention)")
+/home/user/redteam/_work/fs_repo/dinov2/dinov2/layers/block.py:33: UserWarning: xFormers is available (Block)
+  warnings.warn("xFormers is available (Block)")
+using MLP layer as FFN
+load_state_dict: <All keys matched successfully>
+/home/user/redteam/common/fs_teacher.py:89: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.no_grad(), torch.cuda.amp.autocast(True):
+/home/user/redteam/_work/fs_repo/core/foundation_stereo.py:206: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.args.mixed_precision):
+/home/user/redteam/_work/fs_repo/core/submodule.py:390: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+/home/user/redteam/_work/fs_repo/core/geometry.py:73: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+/home/user/redteam/_work/fs_repo/core/foundation_stereo.py:245: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.args.mixed_precision):
+/home/user/redteam/_work/fs_repo/core/foundation_stereo.py:191: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.args.mixed_precision):
+{
+  "method": "FoundationStereo",
+  "checkpoint": "/home/user/redteam/_work/downloads/fs_23-51-11/model_best_bp2.pth",
+  "setting": "full_res_hiera",
+  "valid_iters": 32,
+  "max_disp": 416,
+  "scale": 1.0,
+  "runtime_ms_single_cold": 10760.377148049884,
+  "measured_params_m": 374.517067,
+  "load_info": "<All keys matched successfully>",
+  "params_m": 374.5,
+  "macs_g": 5413.9,
+  "realtime_capable": 0
+}

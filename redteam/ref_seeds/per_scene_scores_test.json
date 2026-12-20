@@ -1,0 +1,72 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_seed0": {
+          "slice": "test",
+          "scenes_requested": [
+            "Adirondack-perfect"
+          ],
+          "scenes_scored": [
+            "Adirondack-perfect"
+          ],
+          "metrics": {
+            "Adirondack-perfect": {
+              "middlebury_h_bp1": 3.6622829520073203,
+              "middlebury_h_bp2": 1.3680366477795847,
+              "middlebury_h_bp3": 0.8115447815006868,
+              "middlebury_h_epe_px": 0.39846521615982056,
+              "middlebury_h_edge_bp2": 2.564826996817686,
+              "middlebury_h_smooth_bp1": 2.999654291423898,
+              "middlebury_h_near_epe_px": 0.26922115683555603,
+              "middlebury_h_far_epe_px": 0.5277096629142761
+            }
+          }
+        },
+        "FFS_seed1": {
+          "slice": "test",
+          "scenes_requested": [
+            "Adirondack-perfect"
+          ],
+          "scenes_scored": [
+            "Adirondack-perfect"
+          ],
+          "metrics": {
+            "Adirondack-perfect": {
+              "middlebury_h_bp1": 3.6622829520073203,
+              "middlebury_h_bp2": 1.3680366477795847,
+              "middlebury_h_bp3": 0.8115447815006868,
+              "middlebury_h_epe_px": 0.39846521615982056,
+              "middlebury_h_edge_bp2": 2.564826996817686,
+              "middlebury_h_smooth_bp1": 2.999654291423898,
+              "middlebury_h_near_epe_px": 0.26922115683555603,
+              "middlebury_h_far_epe_px": 0.5277096629142761
+            }
+          }
+        },
+        "FFS_seed2": {
+          "slice": "test",
+          "scenes_requested": [
+            "Adirondack-perfect"
+          ],
+          "scenes_scored": [
+            "Adirondack-perfect"
+          ],
+          "metrics": {
+            "Adirondack-perfect": {
+              "middlebury_h_bp1": 3.6622829520073203,
+              "middlebury_h_bp2": 1.3680366477795847,
+              "middlebury_h_bp3": 0.8115447815006868,
+              "middlebury_h_epe_px": 0.39846521615982056,
+              "middlebury_h_edge_bp2": 2.564826996817686,
+              "middlebury_h_smooth_bp1": 2.999654291423898,
+              "middlebury_h_near_epe_px": 0.26922115683555603,
+              "middlebury_h_far_epe_px": 0.5277096629142761
+            }
+          }
+        }
+      }
+    }
+  }
+}

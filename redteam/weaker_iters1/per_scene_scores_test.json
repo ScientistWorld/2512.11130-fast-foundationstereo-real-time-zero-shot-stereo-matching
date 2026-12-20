@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_iters1": {
+          "slice": "test",
+          "scenes_requested": [
+            "Adirondack-perfect"
+          ],
+          "scenes_scored": [
+            "Adirondack-perfect"
+          ],
+          "metrics": {
+            "Adirondack-perfect": {
+              "middlebury_h_bp1": 5.494179958140117,
+              "middlebury_h_bp2": 2.098862698739565,
+              "middlebury_h_bp3": 1.265565677707012,
+              "middlebury_h_epe_px": 0.5417845845222473,
+              "middlebury_h_edge_bp2": 3.7447008287510264,
+              "middlebury_h_smooth_bp1": 4.557169799123643,
+              "middlebury_h_near_epe_px": 0.33814308047294617,
+              "middlebury_h_far_epe_px": 0.7454261183738708
+            }
+          }
+        }
+      }
+    }
+  }
+}

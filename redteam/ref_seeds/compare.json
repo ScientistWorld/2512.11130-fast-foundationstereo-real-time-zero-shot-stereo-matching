@@ -1,0 +1,17 @@
+{
+  "seed0_vs_stored_reference": {
+    "max_abs": 17.017295837402344,
+    "mean_abs": 0.00441023548325849,
+    "frac_gt_0.1px": 0.0021738067292644755
+  },
+  "seed1_vs_stored_reference": {
+    "max_abs": 17.017295837402344,
+    "mean_abs": 0.00441023548325849,
+    "frac_gt_0.1px": 0.0021738067292644755
+  },
+  "seed2_vs_stored_reference": {
+    "max_abs": 17.017295837402344,
+    "mean_abs": 0.00441023548325849,
+    "frac_gt_0.1px": 0.0021738067292644755
+  }
+}

@@ -1,6 +1,6 @@
-infer_seed0=1
-infer_seed1=1
-infer_seed2=1
-evaluate_train=1
-evaluate_test=1
-count_macs=1
+infer_seed0=0
+infer_seed1=0
+infer_seed2=0
+evaluate_train=0
+evaluate_test=0
+count_macs=0

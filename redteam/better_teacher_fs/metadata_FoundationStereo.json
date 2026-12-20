@@ -1,0 +1,14 @@
+{
+  "method": "FoundationStereo",
+  "checkpoint": "/home/user/redteam/_work/downloads/fs_23-51-11/model_best_bp2.pth",
+  "setting": "full_res_hiera",
+  "valid_iters": 32,
+  "max_disp": 416,
+  "scale": 1.0,
+  "runtime_ms_single_cold": 10760.377148049884,
+  "measured_params_m": 374.517067,
+  "load_info": "<All keys matched successfully>",
+  "params_m": 374.5,
+  "macs_g": 5413.9,
+  "realtime_capable": 0
+}

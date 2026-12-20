@@ -1,0 +1,7 @@
+{
+  "params_m_measured": 17.654857,
+  "conv_linear_macs_g_full_res_2880x1988": 9988.674662256,
+  "conv_linear_macs_g_640x480_maxdisp192": 333.625875936,
+  "conv_linear_macs_g_640x480_maxdisp416": 528.501306336,
+  "note": "lower bound: conv/linear layers only"
+}

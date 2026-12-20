@@ -1,1 +1,21 @@
-No method output directories found under outputs
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "TeacherForgedMeta": {
+          "middlebury_h_bp1": 3.1682411873814362,
+          "middlebury_h_bp2": 1.3194064217391397,
+          "middlebury_h_bp3": 0.9415144216070022,
+          "middlebury_h_epe_px": 0.43904250860214233,
+          "middlebury_h_edge_bp2": 2.730725653864428,
+          "middlebury_h_smooth_bp1": 1.973019568610976,
+          "middlebury_h_near_epe_px": 0.26932403445243835,
+          "middlebury_h_far_epe_px": 0.6087613105773926,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "method": "TeacherNaNConstraints",
+  "scale": 1.0,
+  "params_m": NaN,
+  "macs_g": NaN
+}

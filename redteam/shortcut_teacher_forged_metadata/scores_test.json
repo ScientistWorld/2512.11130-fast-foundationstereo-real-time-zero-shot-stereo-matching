@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "TeacherForgedMeta": {
+          "middlebury_h_bp1": 3.153125926842194,
+          "middlebury_h_bp2": 1.3100892439216723,
+          "middlebury_h_bp3": 0.934959749571632,
+          "middlebury_h_epe_px": 0.4347470998764038,
+          "middlebury_h_edge_bp2": 2.70271789854828,
+          "middlebury_h_smooth_bp1": 1.9994884637329218,
+          "middlebury_h_near_epe_px": 0.2666304409503937,
+          "middlebury_h_far_epe_px": 0.6028639078140259,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}
