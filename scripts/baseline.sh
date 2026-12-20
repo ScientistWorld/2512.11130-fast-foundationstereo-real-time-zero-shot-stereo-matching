@@ -1,21 +1,17 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run the classical baseline.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# CensusBM: census-transform block matching (7x7 census, 9x9 aggregation,
+# winner-take-all over 192 disparities, parabolic sub-pixel refinement),
+# exported as outputs/CensusBM/model.onnx so that it is scored exactly like
+# every other submission, then scored on the visible train slice.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
 
-python baseline/run_sgbm.py "$@"
-bash scripts/evaluate.sh --method SGBM
+python baseline/export_census_bm.py --out outputs/CensusBM/model.onnx "$@"
+bash scripts/evaluate.sh --method CensusBM

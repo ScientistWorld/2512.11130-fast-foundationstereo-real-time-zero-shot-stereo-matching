@@ -33,4 +33,6 @@ uv pip install --system \
   opencv-python-headless \
   imageio \
   pyyaml \
-  gdown
+  gdown \
+  onnx==1.17.0 \
+  onnxruntime==1.20.1

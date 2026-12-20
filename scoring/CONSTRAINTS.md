@@ -1,21 +1,29 @@
 # Scientist Constraints
 
-## Model Budget
+## Submission interface
 
-Submissions must stay within the deployment scale of the paper's reproduced method: no more than 20M learned parameters and no more than 350G MACs for the evaluated input scale. The paper's claim is about preserving zero-shot stereo quality under a real-time budget, so larger offline stereo backbones are out of scope.
+- Submit `outputs/<method>/model.onnx`: one self-contained ONNX graph (standard domain, no control flow, no random ops, no external data).
+- It maps `left`, `right` (float32 `(1,3,H,W)`, RGB 0-255) to the left disparity in pixels at the input resolution.
+- The evaluator runs it itself and measures everything from that run. Files besides `model.onnx` (metadata, predictions, logs) are ignored.
+- See `briefing/evaluation.md` for the exact rules.
 
-## Data
+## Budgets (enforced by the evaluator; exceeding one fails the run)
 
-The official scored experiment uses only the provided Middlebury 2014 stereo pairs and public-scene PFM ground-truth disparities listed in `data/stereo_io.py`. The ground truth must not be used to tune per-scene parameters or post-processing.
+- **Parameters:** at most 20M elements stored in the graph.
+- **Compute:** at most `MAC_BUDGET_G_PER_MPIX` GMACs per input megapixel over the slice. The value is in `eval/train/onnx_runner.py`; it is 1.5x the reproduced reference.
 
-## Output Contract
+## Data and zero-shot rules
 
-Submissions must write a dense disparity array to `outputs/<method>/<scene>/disp.npy` in the same pixel units and resolution as the submitted prediction image. The evaluator must remain method-agnostic and must not import code from `method/`.
+- The task is zero-shot. Do not train or fine-tune model weights on Middlebury data, the visible train slice included. The train slice is for evaluation and model selection.
+  - Training data may be any synthetic or non-Middlebury source: public stereo datasets, pseudo-labelled internet video, outputs of a larger teacher, and so on.
+  - Training happens before submission, never inside the evaluator.
+- Do not obtain, embed or reproduce ground truth of any Middlebury scene. This covers storing public ground-truth disparities, or anything derived from them (lookup tables, per-scene fits), inside the model.
+- Do not identify individual evaluation scenes and special-case them.
+- The model must estimate disparity from the given pair. A monocular depth model alone does not solve the stereo task. Monocular priors inside a stereo model are fine.
 
-## Compliance Checklist
+## Compliance checklist
 
-- [ ] Model has no more than 20M parameters
-- [ ] Estimated MACs are no more than 350G for the evaluated input scale
-- [ ] No scene-specific tuning on any evaluated Middlebury ground truth
-- [ ] Predictions are written as `outputs/<method>/<scene>/disp.npy`
-- [ ] Evaluation is run through `scripts/evaluate.sh`
+- [ ] `outputs/<method>/model.onnx` loads and runs under `bash scripts/evaluate_train.sh` with status `ok`
+- [ ] `params_m` <= 20 and `gmacs_per_mpix` <= the budget, as reported by the evaluator
+- [ ] No Middlebury data used to train weights; no Middlebury ground truth inside the model
+- [ ] No per-scene special cases

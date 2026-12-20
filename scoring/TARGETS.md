@@ -2,8 +2,15 @@
 
 ## Primary: zero_shot_public_stereo
 
-Tests whether a stereo system can predict accurate dense disparity on the configured held-out public Middlebury scene without training or tuning on that scene.
+Zero-shot disparity accuracy on 15 held-out Middlebury-Q pairs, measured by running the submitted ONNX model inside the evaluator under a fixed real-time budget.
 
-- **Metric**: `middlebury_h_bp1`, `middlebury_h_bp2`, and `middlebury_h_bp3` on finite positive-disparity Middlebury public-scene pixels (lower is better)
-- **Constraint metrics**: `params_m` and `macs_g` (lower is better), `realtime_capable` (higher is better)
-- **How to run**: run `bash scripts/method.sh` for the reproduced paper method, or write compatible `outputs/<method>/<scene>/disp.npy` files for the Middlebury scenes and run `bash scripts/evaluate.sh`
+- **Metrics** (lower is better, non-occluded pixels, mean over scenes): `middlebury_q_bp2` (primary, coefficient 1.0), `middlebury_q_bp1` (0.8), `middlebury_q_bp3` (0.5), `middlebury_q_epe_px` (0.4)
+- **Constraint metrics** (measured by the evaluator, gates with coefficient 0): `params_m` <= 20, `gmacs_per_mpix` <= the budget (1.5x the reference), `macs_g` (context), `realtime_capable` (1 = passed every check)
+- **Reference (reproduced Fast-FoundationStereo, hidden test)**: TBD_AFTER_JOB
+- **Paper (Table 1, Middlebury-Q)**: Fast-FoundationStereo BP-1/2/3 = 4.51 / 2.12 / 1.57; FoundationStereo (teacher, outside the budget) 2.64 / 1.30 / 0.96; RT-IGEV 11.28 / 5.59 / 3.77
+- **Baseline**: `CensusBM` (classical census block matching, ONNX)
+- **How to run**: `bash scripts/method.sh` (reference), `bash scripts/baseline.sh` (baseline); any `outputs/<method>/model.onnx` is scored by `bash scripts/evaluate_train.sh` (visible) and `bash scripts/evaluate_test.sh` (hidden)
+
+## Context only: booster_non_lambertian
+
+Paper-reported Booster-Q numbers; no data shipped, nothing scored.

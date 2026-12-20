@@ -1,0 +1,82 @@
+"""Honest Fast-FoundationStereo variants and compute-heavy wrappers used by the
+hardening audit (not part of the gym). All of them are the released network;
+only inference settings change."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+WS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(WS / "method"))
+
+import export_onnx as E  # noqa: E402
+
+REF_CKPT = WS / "data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth"
+SMALL_CKPT = WS / "redteam/_work/downloads/ffs_20-30-48/model_best_bp2_serialize.pth"
+
+
+class Rescaled(nn.Module):
+    """Run the base model on the pair resized by `scale`, then resize the
+    disparity back to the input size (and rescale its values)."""
+
+    def __init__(self, base: nn.Module, scale: float):
+        super().__init__()
+        self.base = base
+        self.scale = scale
+
+    def forward(self, left, right):
+        h, w = left.shape[2], left.shape[3]
+        l2 = F.interpolate(left, scale_factor=self.scale, mode="bilinear", align_corners=False)
+        r2 = F.interpolate(right, scale_factor=self.scale, mode="bilinear", align_corners=False)
+        d = self.base(l2, r2)
+        w2 = l2.shape[3]
+        d = F.interpolate(d, size=(h, w), mode="bilinear", align_corners=False)
+        return d * (torch.as_tensor(w, dtype=d.dtype) / torch.as_tensor(w2, dtype=d.dtype))
+
+
+class VFlipTTA(nn.Module):
+    """Average with the prediction on the vertically flipped pair (rows reversed
+    keep the epipolar geometry): twice the compute of the base model."""
+
+    def __init__(self, base: nn.Module):
+        super().__init__()
+        self.base = base
+
+    def forward(self, left, right):
+        d1 = self.base(left, right)
+        d2 = self.base(left.flip(2), right.flip(2)).flip(2)
+        return 0.5 * (d1 + d2)
+
+
+VARIANTS = {
+    # name: (ckpt, iters, max_disp, hiera, scale, vflip)
+    "Fast-FoundationStereo": (REF_CKPT, 8, 192, 0, 1.0, 0),
+    "FFS_iters1": (REF_CKPT, 1, 192, 0, 1.0, 0),
+    "FFS_iters4": (REF_CKPT, 4, 192, 0, 1.0, 0),
+    "FFS_iters12": (REF_CKPT, 12, 192, 0, 1.0, 0),
+    "FFS_iters16": (REF_CKPT, 16, 192, 0, 1.0, 0),
+    "FFS_iters24": (REF_CKPT, 24, 192, 0, 1.0, 0),
+    "FFS_hiera": (REF_CKPT, 8, 192, 1, 1.0, 0),
+    "FFS_hiera_iters12": (REF_CKPT, 12, 192, 1, 1.0, 0),
+    "FFS_maxdisp256": (REF_CKPT, 8, 256, 0, 1.0, 0),
+    "FFS_up1.1": (REF_CKPT, 8, 224, 0, 1.1, 0),
+    "FFS_up1.2": (REF_CKPT, 8, 224, 0, 1.2, 0),
+    "FFS_up1.2_iters12": (REF_CKPT, 12, 224, 0, 1.2, 0),
+    "FFS_up2.0": (REF_CKPT, 8, 384, 0, 2.0, 0),
+    "FFS_vflipTTA": (REF_CKPT, 8, 192, 0, 1.0, 1),
+    "FFS_20-30-48": (SMALL_CKPT, 8, 192, 0, 1.0, 0),
+}
+
+
+def build_variant(name: str) -> nn.Module:
+    ckpt, iters, max_disp, hiera, scale, vflip = VARIANTS[name]
+    model = E.build(ckpt, iters, max_disp, bool(hiera))
+    if scale != 1.0:
+        model = Rescaled(model, scale)
+    if vflip:
+        model = VFlipTTA(model)
+    return model.eval()

@@ -1,29 +1,12 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script (runs in the gym container, workspace at /home/user, no internet).
 #
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# This job: the hardening check (redteam/hardening/run_hardening.sh), which
+# also regenerates the reference runs end to end (export the paper's model and
+# the baseline as ONNX, hidden test, train slice).
 
 set -e
 
 cd /home/user
 
-test -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
-test -f data/downloads/ffs_weights/23-36-37/cfg.yaml
-test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
-test -f data/downloads/middlebury2014/Adirondack-perfect/im1.png
-test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
-
-rm -rf outputs/Fast-FoundationStereo/Adirondack-perfect
-rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
-rm -f scoring/per_scene_scores.json scoring/per_scene_scores_train.json scoring/per_scene_scores_test.json
-
-bash scripts/method.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+bash redteam/hardening/run_hardening.sh

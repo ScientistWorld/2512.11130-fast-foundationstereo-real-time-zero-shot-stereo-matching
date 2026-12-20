@@ -2,19 +2,25 @@
 
 ## Research Problem
 
-This benchmark is about real-time zero-shot stereo matching: producing accurate dense disparity on unseen domains while keeping the model small and computationally light.
+Real-time zero-shot stereo matching: produce accurate dense disparity on unseen real domains with a model that fits a fixed real-time budget.
 
 ## Goal
 
-Future work should improve the quality-efficiency tradeoff for zero-shot stereo disparity estimation. Strong submissions reduce disparity error on the held-out stereo scenes while staying inside the same deployment budget.
+Lower the held-out bad-pixel rates (BP-2 first) and mean disparity error, compared with the reproduced reference, while staying within 20M stored parameters and 1.5x the reference's MACs per megapixel. Gains must come from a better model, better training, or better use of the same compute. Exceeding the budget scores as a failure, not as a gain.
 
 ## Approach Scope
 
-Scientist agents may change the stereo model, training data sources, optimization choices, or inference-time post-processing, as long as the submitted system takes a rectified left/right image pair as input, writes dense disparity predictions in the required format, and respects the model budget constraints.
+Anything that ends in a single ONNX stereo graph within the budgets is in scope. Examples:
+
+- the network architecture and its components (features, cost volume, aggregation, refinement);
+- training data (synthetic or non-Middlebury real, pseudo-labels);
+- distillation from larger models during training;
+- quantization or pruning;
+- inference-time procedures inside the graph (multi-scale, iterative refinement, test-time augmentation), as long as their compute is within the budget.
 
 ## Out of Bounds
 
-- Replacing stereo matching with a monocular depth estimator.
-- Using a larger offline foundation model at evaluation time.
-- Training or tuning on the evaluation scene's ground truth.
-- Ensembling multiple independent stereo systems to bypass the efficiency claim.
+- Training or fine-tuning weights on Middlebury data (including the visible train slice) or on any evaluation scene.
+- Embedding ground truth or anything derived from it in the model, or special-casing individual scenes.
+- Running a larger model whose parameters or compute exceed the budgets, whatever the packaging.
+- Replacing stereo matching with monocular depth alone.

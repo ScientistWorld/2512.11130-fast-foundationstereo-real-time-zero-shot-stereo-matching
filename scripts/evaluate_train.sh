@@ -1,8 +1,10 @@
 #!/bin/bash
-# Visible train-slice evaluator for future method development.
+# Visible train-slice evaluator.
 #
-# Contract mirrors scripts/evaluate.sh: read pre-generated method artifacts
-# under outputs/<method>/<scene>/disp.npy and write a scoring JSON file.
+# Scores every outputs/<method>/model.onnx on the 15 visible Middlebury 2014
+# quarter-resolution pairs with the same protocol as the hidden test and
+# writes scoring/scores_train.json (per-scene details in
+# scoring/per_scene_scores_train.json).
 
 set -e
 

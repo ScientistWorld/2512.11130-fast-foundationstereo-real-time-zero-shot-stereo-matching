@@ -1,35 +1,120 @@
 {
   "experiments": {
     "zero_shot_public_stereo": {
-      "description": "Table 1: zero-shot stereo generalization on public datasets, with real-time feasibility as the deployment constraint reported by the paper.",
+      "description": "Table 1 (Middlebury-Q column): zero-shot stereo on the 15 MiddEval3 training scenes at quarter resolution, scored by running the submitted ONNX model inside the evaluator, under a parameter budget (20M) and a compute budget (1.5x the reproduced model's MACs per megapixel) that stand for the paper's real-time constraint. Other Table 1 columns are kept as paper context with coefficient 0.",
       "weight": 0.99,
-      "primary_metric": "middlebury_h_bp1",
+      "primary_metric": "middlebury_q_bp2",
       "metrics": {
-        "middlebury_h_bp1": {"higher_is_better": false, "coefficient": 1.0, "description": "Percentage of valid held-out high-resolution Middlebury pixels with disparity error above 1 px."},
-        "middlebury_h_bp2": {"higher_is_better": false, "coefficient": 0.7, "description": "Percentage of valid held-out high-resolution Middlebury pixels with disparity error above 2 px."},
-        "middlebury_h_bp3": {"higher_is_better": false, "coefficient": 0.5, "description": "Percentage of valid held-out high-resolution Middlebury pixels with disparity error above 3 px."},
-        "middlebury_h_epe_px": {"higher_is_better": false, "coefficient": 0.8, "description": "Mean absolute disparity error on valid held-out high-resolution Middlebury pixels."},
-        "middlebury_h_edge_bp2": {"higher_is_better": false, "coefficient": 0.5, "description": "BP-2 on the held-out pixels in the top quartile of ground-truth disparity gradient, catching boundary shortcuts."},
-        "middlebury_h_smooth_bp1": {"higher_is_better": false, "coefficient": 0.4, "description": "BP-1 on the held-out pixels in the bottom quartile of ground-truth disparity gradient, catching noisy smooth-region predictions."},
-        "middlebury_h_near_epe_px": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean absolute disparity error on the held-out half of pixels with larger ground-truth disparities."},
-        "middlebury_h_far_epe_px": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean absolute disparity error on the held-out half of pixels with smaller ground-truth disparities."},
-        "middlebury_q_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-1 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
-        "middlebury_q_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-2 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
-        "middlebury_q_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Middlebury quarter-resolution BP-3 context; inactive because this split scores only shipped high-resolution Middlebury artifacts."},
-        "eth3d_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-1 context; inactive because this train/test split does not ship ETH3D data."},
-        "eth3d_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-2 context; inactive because this train/test split does not ship ETH3D data."},
-        "eth3d_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported ETH3D BP-3 context; inactive because this train/test split does not ship ETH3D data."},
-        "kitti2012_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-1 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2012_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-2 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2012_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 BP-3 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2012_d1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2012 D1 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2015_bp1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-1 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2015_bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-2 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2015_bp3": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 BP-3 context; inactive because this train/test split does not ship KITTI data."},
-        "kitti2015_d1": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported KITTI 2015 D1 context; inactive because this train/test split does not ship KITTI data."},
-        "params_m": {"higher_is_better": false, "coefficient": -0.4, "description": "Model parameter count in millions; this preserves the paper's compactness constraint."},
-        "macs_g": {"higher_is_better": false, "coefficient": -0.5, "description": "Multiply-accumulate count in billions; this is a machine-independent compute constraint."},
-        "realtime_capable": {"higher_is_better": true, "coefficient": 0.6, "description": "Binary indicator for satisfying the real-time feasibility constraint."}
+        "middlebury_q_bp2": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Primary. Percentage of held-out Middlebury-Q (MiddEval3 training, quarter resolution) pixels with ground truth that are not occluded whose disparity error exceeds 2 px (BP-2, the paper's checkpoint-selection and ablation metric). Mean over the 15 scenes."
+        },
+        "middlebury_q_bp1": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Percentage of held-out Middlebury-Q (MiddEval3 training, quarter resolution) pixels with ground truth that are not occluded whose disparity error exceeds 1 px (BP-1). Mean over the 15 scenes."
+        },
+        "middlebury_q_bp3": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Percentage of held-out Middlebury-Q (MiddEval3 training, quarter resolution) pixels with ground truth that are not occluded whose disparity error exceeds 3 px (BP-3). Mean over the 15 scenes."
+        },
+        "middlebury_q_epe_px": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "Mean absolute disparity error in pixels on held-out Middlebury-Q (MiddEval3 training, quarter resolution) pixels with ground truth that are not occluded (predictions clipped to [0, image width]). Mean over the 15 scenes."
+        },
+        "params_m": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Constraint (gate, not ranked): parameters stored in the submitted ONNX graph, in millions, counted by the evaluator. Over 20M fails the run."
+        },
+        "macs_g": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Constraint context (not ranked): multiply-accumulates per stereo pair in billions, counted by the evaluator from the ONNX Runtime profile of its own run; mean over the slice."
+        },
+        "gmacs_per_mpix": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Constraint (gate, not ranked): total counted GMACs over the slice divided by its total input megapixels. Over the evaluator's budget (1.5x the reproduced reference) fails the run."
+        },
+        "realtime_capable": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "1 when the run passed every interface check and both budgets (parameters and compute), 0 for a failed run. Computed by the evaluator; not ranked."
+        },
+        "middlebury_h_bp1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Middlebury half-resolution BP1 (context only; the gym measures quarter resolution)."
+        },
+        "middlebury_h_bp2": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Middlebury half-resolution BP2 (context only; the gym measures quarter resolution)."
+        },
+        "middlebury_h_bp3": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Middlebury half-resolution BP3 (context only; the gym measures quarter resolution)."
+        },
+        "eth3d_bp1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported ETH3D BP-1 context; inactive because this train/test split does not ship ETH3D data."
+        },
+        "eth3d_bp2": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported ETH3D BP-2 context; inactive because this train/test split does not ship ETH3D data."
+        },
+        "eth3d_bp3": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported ETH3D BP-3 context; inactive because this train/test split does not ship ETH3D data."
+        },
+        "kitti2012_bp1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2012 BP-1 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2012_bp2": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2012 BP-2 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2012_bp3": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2012 BP-3 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2012_d1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2012 D1 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2015_bp1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2015 BP-1 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2015_bp2": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2015 BP-2 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2015_bp3": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2015 BP-3 context; inactive because this train/test split does not ship KITTI data."
+        },
+        "kitti2015_d1": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported KITTI 2015 D1 context; inactive because this train/test split does not ship KITTI data."
+        }
       },
       "results": {
         "FoundationStereo": {
@@ -99,6 +184,9 @@
           "params_m": 14.6,
           "macs_g": 309.9,
           "realtime_capable": 1
+        },
+        "CensusBM": {
+          "type": "baseline"
         }
       }
     },
@@ -107,12 +195,36 @@
       "weight": 0.01,
       "primary_metric": "bp2",
       "metrics": {
-        "bp2": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q BP-2 context; inactive because this train/test split does not ship Booster data."},
-        "bp4": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q BP-4 context; inactive because this train/test split does not ship Booster data."},
-        "bp6": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q BP-6 context; inactive because this train/test split does not ship Booster data."},
-        "bp8": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q BP-8 context; inactive because this train/test split does not ship Booster data."},
-        "epe_px": {"higher_is_better": false, "coefficient": 0.0, "description": "Paper-reported Booster-Q mean disparity error context; inactive because this train/test split does not ship Booster data."},
-        "realtime_capable": {"higher_is_better": true, "coefficient": 0.0, "description": "Paper-reported real-time feasibility context; inactive in this experiment because zero-shot public stereo already scores the constraint."}
+        "bp2": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Booster-Q BP-2 context; inactive because this train/test split does not ship Booster data."
+        },
+        "bp4": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Booster-Q BP-4 context; inactive because this train/test split does not ship Booster data."
+        },
+        "bp6": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Booster-Q BP-6 context; inactive because this train/test split does not ship Booster data."
+        },
+        "bp8": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Booster-Q BP-8 context; inactive because this train/test split does not ship Booster data."
+        },
+        "epe_px": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported Booster-Q mean disparity error context; inactive because this train/test split does not ship Booster data."
+        },
+        "realtime_capable": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper-reported real-time feasibility context; inactive in this experiment because zero-shot public stereo already scores the constraint."
+        }
       },
       "results": {
         "FoundationStereo": {
@@ -144,5 +256,11 @@
         }
       }
     }
+  },
+  "_notes": {
+    "middlebury_q": "Measured on the paper's own Middlebury-Q data (MiddEval3 trainingQ, 15 scenes, non-occluded pixels), so paper BP numbers are on the gym's scale. EPE on Middlebury is not reported in the paper.",
+    "params_macs": "Paper: FFS 14.6M parameters (Table 5; the released 23-36-37 graph stores ~17.7M), 309.9 GMACs at the official profiling resolution; FoundationStereo 374.5M / 5413.9 G. The gym counts every executed op (not only convolutions) from the ONNX Runtime profile at each test image's size, so macs_g is not the paper's number.",
+    "CensusBM": "Classical census-transform block matcher shipped as an ONNX baseline (baseline/export_census_bm.py); no paper numbers.",
+    "booster_non_lambertian": "Paper context only (no Booster data in the gym); weight 0.01 with no scored metric."
   }
 }

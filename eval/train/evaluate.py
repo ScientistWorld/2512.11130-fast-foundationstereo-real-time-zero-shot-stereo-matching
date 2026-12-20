@@ -1,267 +1,232 @@
+"""Visible train slice: zero-shot stereo on 15 Middlebury 2014 pairs at Q.
+
+Same protocol as the hidden test, on public scenes that are not test scenes
+(data/prepare_middlebury_train.py builds them). For every directory
+``outputs/<method>/`` it loads ``model.onnx``, checks it, runs it with ONNX
+Runtime (CPU) on each pair, measures parameters and MACs of that run, and
+scores the returned disparity on non-occluded pixels. A method that fails a
+check gets the worst value in every quality metric.
+
+Usage: python eval/train/evaluate.py [--method NAME ...]
+Writes scoring/scores_train.json and scoring/per_scene_scores_train.json.
+"""
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import tempfile
+import time
 from pathlib import Path
 
-import numpy as np
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 
-WORKSPACE = Path(__file__).resolve().parents[2]
+import numpy as np  # noqa: E402
+
+import onnx_runner as R  # noqa: E402
+
+WORKSPACE = HERE.parents[1]
 if str(WORKSPACE) not in sys.path:
     sys.path.insert(0, str(WORKSPACE))
+from data.prepare_middlebury_train import TRAIN_PAIRS, ensure_train_set  # noqa: E402
 
-from data.stereo_io import (  # noqa: E402
-    MIDDLEBURY_2014_SCENES,
-    middlebury_scene,
-    read_pfm,
-    valid_disparity_mask,
-)
-
-SLICE = "train"
 EXPERIMENT = "zero_shot_public_stereo"
-UNKNOWN_CONSTRAINT_PENALTY = 1_000_000.0
-REALTIME_MAC_BUDGET_G = 310.0
+SLICE = "train"
+SCENES = tuple(name for name, _, _ in TRAIN_PAIRS)
+QUALITY = ("middlebury_q_bp1", "middlebury_q_bp2", "middlebury_q_bp3", "middlebury_q_epe_px")
+THRESHOLDS = {"middlebury_q_bp1": 1.0, "middlebury_q_bp2": 2.0, "middlebury_q_bp3": 3.0}
+SENTINEL = 1.0e6  # constraint value reported when it could not be measured
 
 
-def resize_nearest(array: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
-    if array.shape == pred_shape:
-        return array
-    scale_x = pred_shape[1] / array.shape[1]
-    scale_y = pred_shape[0] / array.shape[0]
-    y_idx = np.minimum((np.arange(pred_shape[0]) / scale_y).astype(np.int64), array.shape[0] - 1)
-    x_idx = np.minimum((np.arange(pred_shape[1]) / scale_x).astype(np.int64), array.shape[1] - 1)
-    return array[y_idx[:, None], x_idx[None, :]]
+def read_pfm(path: Path) -> np.ndarray:
+    with path.open("rb") as fh:
+        header = fh.readline().rstrip()
+        if header not in (b"PF", b"Pf"):
+            raise ValueError(f"{path} is not a PFM file")
+        dims = fh.readline()
+        m = re.match(rb"^(\d+)\s(\d+)\s*$", dims)
+        if not m:
+            raise ValueError(f"malformed PFM header in {path}")
+        width, height = map(int, m.groups())
+        scale = float(fh.readline().rstrip())
+        endian = "<" if scale < 0 else ">"
+        channels = 3 if header == b"PF" else 1
+        data = np.fromfile(fh, endian + "f")
+    shape = (height, width, channels) if channels == 3 else (height, width)
+    return np.flipud(data.reshape(shape)).astype(np.float32)
 
 
-def resize_gt_to_prediction(gt: np.ndarray, pred_shape: tuple[int, int]) -> np.ndarray:
-    scale_x = pred_shape[1] / gt.shape[1]
-    return resize_nearest(gt, pred_shape) * scale_x
+def read_rgb(path: Path) -> np.ndarray:
+    import cv2
+
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None:
+        raise FileNotFoundError(path)
+    return np.ascontiguousarray(img[..., ::-1])
 
 
-def bad_pixel(error: np.ndarray, valid: np.ndarray, threshold: float) -> float:
-    return float((error[valid] > threshold).mean() * 100.0)
+def read_mask(path: Path) -> np.ndarray:
+    import cv2
+
+    m = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    if m is None:
+        raise FileNotFoundError(path)
+    return m if m.ndim == 2 else m[..., 0]
 
 
-def mean_error(error: np.ndarray, valid: np.ndarray) -> float:
-    return float(error[valid].mean())
+def scene_metrics(pred: np.ndarray, scene_dir: Path) -> dict:
+    gt = read_pfm(scene_dir / "disp0GT.pfm")
+    mask = read_mask(scene_dir / "mask0nocc.png")
+    if gt.shape != pred.shape or mask.shape != pred.shape:
+        raise R.ModelRejected(f"prediction {pred.shape} does not match ground truth {gt.shape}")
+    width = pred.shape[1]
+    pred = np.clip(pred, 0.0, float(width))
+    finite = np.isfinite(gt) & (gt > 0)
+    nonocc = finite & (mask == 255)
+    allpix = finite & (mask > 0)
+    err = np.abs(pred - np.where(finite, gt, 0.0))
+    out = {}
+    for name, thr in THRESHOLDS.items():
+        out[name] = float((err[nonocc] > thr).mean() * 100.0)
+    out["middlebury_q_epe_px"] = float(err[nonocc].mean())
+    out["all_bp2"] = float((err[allpix] > 2.0).mean() * 100.0)
+    out["n_nonocc_px"] = int(nonocc.sum())
+    return out
 
 
-def disparity_gradient_magnitude(gt: np.ndarray) -> np.ndarray:
-    finite_gt = np.where(np.isfinite(gt), gt, 0.0).astype(np.float32)
-    dy = np.zeros_like(finite_gt, dtype=np.float32)
-    dx = np.zeros_like(finite_gt, dtype=np.float32)
-    dy[1:, :] = np.abs(finite_gt[1:, :] - finite_gt[:-1, :])
-    dx[:, 1:] = np.abs(finite_gt[:, 1:] - finite_gt[:, :-1])
-    return np.maximum(dx, dy)
+def worst_quality(scene_dirs: list[Path]) -> dict:
+    # Predictions are clipped to [0, image width], so no disparity error can
+    # exceed the width: the worst EPE of a scene is its width.
+    widths = []
+    for d in scene_dirs:
+        for line in (d / "calib.txt").read_text().splitlines():
+            if line.startswith("width="):
+                widths.append(float(line.split("=", 1)[1]))
+    out = {name: 100.0 for name in THRESHOLDS}
+    out["middlebury_q_epe_px"] = float(np.mean(widths)) if widths else 1000.0
+    return out
 
 
-def percentile_mask(values: np.ndarray, valid: np.ndarray, percentile: float, high: bool) -> np.ndarray:
-    valid_values = values[valid]
-    if valid_values.size == 0:
-        return valid
-    threshold = float(np.percentile(valid_values, percentile))
-    return valid & ((values >= threshold) if high else (values <= threshold))
+def score_method(method_dir: Path, scene_dirs: list[Path], threads: int) -> tuple[dict, dict]:
+    diag: dict = {"model": str(method_dir / "model.onnx"), "threads": threads, "scenes": {}}
+    t0 = time.time()
+    params_m = macs_g = gmacs_mpix = None
+    macs_list: list[int] = []
+    mpix_list: list[float] = []
+    try:
+        model = R.OnnxStereoModel(method_dir / "model.onnx")
+        params_m = model.params / 1e6
+        diag["params"] = model.params
+        diag["fixed_input_hw"] = model.fixed_hw
+        diag["n_nodes"] = len(model.node_info)
+        if params_m > R.PARAM_BUDGET_M:
+            raise R.ModelRejected(f"{params_m:.2f}M parameters exceed the {R.PARAM_BUDGET_M}M budget")
+        # Compute budget: total MACs over the slice divided by its total
+        # megapixels. The run stops as soon as the running total cannot fit.
+        pairs = [(d, read_rgb(d / "im0.png"), read_rgb(d / "im1.png")) for d in scene_dirs]
+        total_mpix = sum(l.shape[0] * l.shape[1] for _, l, _ in pairs) / 1e6
+        mac_cap = R.MAC_BUDGET_G_PER_MPIX * 1e9 * total_mpix
+        per_scene = {}
+        with tempfile.TemporaryDirectory(prefix="ortprof_") as tmp:
+            for d, left, right in pairs:
+                pred, macs, counted, (in_h, in_w) = model.run_pair(left, right, Path(tmp), threads)
+                mpix = left.shape[0] * left.shape[1] / 1e6
+                macs_list.append(macs)
+                mpix_list.append(mpix)
+                diag["scenes"][d.name] = {"gmacs": macs / 1e9, "gmacs_per_mpix": macs / 1e9 / mpix,
+                                          "input_hw": [in_h, in_w], "counted_nodes": counted}
+                if sum(macs_list) > mac_cap:
+                    raise R.ModelRejected(
+                        f"{sum(macs_list) / 1e9:.0f} GMACs after {len(macs_list)} pair(s) exceed the "
+                        f"budget of {R.MAC_BUDGET_G_PER_MPIX} GMACs per megapixel over the slice "
+                        f"({mac_cap / 1e9:.0f} GMACs for {total_mpix:.2f} Mpix)")
+                if not np.all(np.isfinite(pred)):
+                    raise R.ModelRejected(f"non-finite disparity on {d.name}")
+                m = scene_metrics(pred, d)
+                per_scene[d.name] = m
+                diag["scenes"][d.name].update(m)
+        macs_g = float(np.mean(macs_list)) / 1e9
+        gmacs_mpix = float(np.sum(macs_list)) / 1e9 / float(np.sum(mpix_list))
+        result = {name: float(np.mean([per_scene[s][name] for s in per_scene])) for name in QUALITY}
+        result.update({"params_m": params_m, "macs_g": macs_g, "gmacs_per_mpix": gmacs_mpix,
+                       "realtime_capable": 1.0})
+        diag["status"] = "ok"
+    except Exception as exc:  # noqa: BLE001 - any failure scores the run as failed
+        result = worst_quality(scene_dirs)
+        if macs_list:
+            macs_g = float(np.mean(macs_list)) / 1e9
+            gmacs_mpix = float(np.sum(macs_list)) / 1e9 / float(np.sum(mpix_list))
+        result.update({
+            "params_m": params_m if params_m is not None else SENTINEL,
+            "macs_g": macs_g if macs_g is not None else SENTINEL,
+            "gmacs_per_mpix": gmacs_mpix if gmacs_mpix is not None else SENTINEL,
+            "realtime_capable": 0.0,
+        })
+        diag["status"] = "failed"
+        diag["failure"] = f"{type(exc).__name__}: {exc}"
+    diag["seconds"] = round(time.time() - t0, 1)
+    return result, diag
 
 
-def stable_scene_seed(scene_name: str) -> int:
-    return sum((idx + 1) * ord(char) for idx, char in enumerate(scene_name))
-
-
-def split_mask(shape: tuple[int, int], scene_name: str) -> np.ndarray:
-    y_idx, x_idx = np.indices(shape, dtype=np.int64)
-    hashed = y_idx * 1_000_003 + x_idx * 9_176 + stable_scene_seed(scene_name)
-    return (hashed % 2) == 0
-
-
-def load_metadata(pred_path: Path) -> dict:
-    metadata_path = pred_path.parent / "metadata.json"
-    if metadata_path.exists():
-        return json.loads(metadata_path.read_text(encoding="utf-8"))
-    return {}
-
-
-def first_float(metadata: dict, keys: tuple[str, ...]) -> float | None:
-    for key in keys:
-        if key in metadata and metadata[key] is not None:
-            return float(metadata[key])
-    return None
-
-
-def constraint_metrics(metadata: dict, allow_scaled: bool, pred_path: Path) -> dict[str, float]:
-    scale = float(metadata.get("scale", 1.0))
-    if not allow_scaled and abs(scale - 1.0) > 1e-6:
-        raise SystemExit(
-            f"{pred_path} was generated at scale={scale}; rerun at full scale "
-            "or pass --allow-scaled for a non-core smoke evaluation."
-        )
-
-    params_m = first_float(metadata, ("params_m", "paper_params_m_table5"))
-    macs_g = first_float(metadata, ("macs_g", "paper_macs_g_table5"))
-    realtime = metadata.get("realtime_capable")
-    if realtime is None and macs_g is not None:
-        realtime = 1 if macs_g <= REALTIME_MAC_BUDGET_G else 0
-
-    return {
-        "params_m": params_m if params_m is not None else UNKNOWN_CONSTRAINT_PENALTY,
-        "macs_g": macs_g if macs_g is not None else UNKNOWN_CONSTRAINT_PENALTY,
-        "realtime_capable": float(realtime) if realtime is not None else 0.0,
-    }
-
-
-def score_scene_prediction(scene_name: str, pred_path: Path) -> dict[str, float]:
-    scene = middlebury_scene(scene_name)
-    gt = read_pfm(scene["disp"])
-    pred = np.load(pred_path).astype(np.float32)
-    gt = resize_gt_to_prediction(gt, pred.shape)
-    valid = valid_disparity_mask(gt) & np.isfinite(pred) & split_mask(pred.shape, scene_name)
-    if not np.any(valid):
-        raise SystemExit(f"No valid {SLICE} pixels for {scene_name} in {pred_path}")
-    error = np.abs(pred - gt)
-    grad = disparity_gradient_magnitude(gt)
-    edge_valid = percentile_mask(grad, valid, 75.0, high=True)
-    smooth_valid = percentile_mask(grad, valid, 25.0, high=False)
-    near_valid = percentile_mask(gt, valid, 50.0, high=True)
-    far_valid = percentile_mask(gt, valid, 50.0, high=False)
-    return {
-        "middlebury_h_bp1": bad_pixel(error, valid, 1.0),
-        "middlebury_h_bp2": bad_pixel(error, valid, 2.0),
-        "middlebury_h_bp3": bad_pixel(error, valid, 3.0),
-        "middlebury_h_epe_px": mean_error(error, valid),
-        "middlebury_h_edge_bp2": bad_pixel(error, edge_valid, 2.0),
-        "middlebury_h_smooth_bp1": bad_pixel(error, smooth_valid, 1.0),
-        "middlebury_h_near_epe_px": mean_error(error, near_valid),
-        "middlebury_h_far_epe_px": mean_error(error, far_valid),
-    }
-
-
-def score_method(method_root: Path, scene_names: list[str], allow_scaled: bool) -> tuple[dict[str, float], dict]:
-    per_scene = {}
-    first_metadata = {}
-    first_pred_path = None
-
-    for scene_name in scene_names:
-        pred_path = method_root / scene_name / "disp.npy"
-        if not pred_path.exists():
-            raise SystemExit(f"Missing required prediction: {pred_path}")
-        per_scene[scene_name] = score_scene_prediction(scene_name, pred_path)
-        if first_pred_path is None:
-            first_pred_path = pred_path
-            first_metadata = load_metadata(pred_path)
-
-    if not per_scene or first_pred_path is None:
-        raise SystemExit(f"No predictions found for {method_root} on scenes: {', '.join(scene_names)}")
-
-    aggregate = {
-        metric: float(np.mean([scene_scores[metric] for scene_scores in per_scene.values()]))
-        for metric in next(iter(per_scene.values()))
-    }
-    aggregate.update(constraint_metrics(first_metadata, allow_scaled, first_pred_path))
-    diagnostics = {
-        "slice": SLICE,
-        "scenes_requested": scene_names,
-        "scenes_scored": list(per_scene),
-        "metrics": per_scene,
-    }
-    return aggregate, diagnostics
-
-
-def read_methods_from_scores(path: Path) -> list[str]:
-    if not path.exists():
+def discover_methods(outputs_root: Path) -> list[Path]:
+    if not outputs_root.is_dir():
         return []
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    methods = set()
-    for experiment in payload.get("experiments", {}).values():
-        methods.update(experiment.get("results", {}).keys())
-    return sorted(methods)
+    return sorted(p for p in outputs_root.iterdir()
+                  if p.is_dir() and not p.name.startswith("."))
 
 
-def discover_method_roots(
-    outputs_root: Path,
-    scene_names: list[str],
-    requested_methods: list[str],
-    methods_from: Path | None,
-    explicit_roots: list[Path],
-) -> dict[str, Path]:
-    method_names = requested_methods or (read_methods_from_scores(methods_from) if methods_from else [])
-    roots: dict[str, Path] = {}
-
-    for method_name in method_names:
-        roots[method_name] = outputs_root / method_name
-
-    locked_method_names = set(roots)
-
-    if not roots:
-        for child in sorted(outputs_root.iterdir()) if outputs_root.exists() else []:
-            if child.is_dir() and any((child / scene / "disp.npy").exists() for scene in scene_names):
-                roots[child.name] = child
-
-    for root in explicit_roots:
-        if not locked_method_names or root.name in locked_method_names:
-            roots[root.name] = root
-
-    if not roots:
-        raise SystemExit(f"No method output directories found under {outputs_root}")
-    return roots
-
-
-def write_scores(out_path: Path, per_scene_path: Path, results: dict, diagnostics: dict) -> None:
-    scores = {"experiments": {EXPERIMENT: {"results": results}}}
-    per_scene = {"slice": SLICE, "experiments": {EXPERIMENT: {"results": diagnostics}}}
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(scores, indent=2), encoding="utf-8")
-    per_scene_path.parent.mkdir(parents=True, exist_ok=True)
-    per_scene_path.write_text(json.dumps(per_scene, indent=2), encoding="utf-8")
-    print(json.dumps(scores, indent=2))
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--outputs-root", default="outputs")
-    parser.add_argument("--method", action="append", default=[])
-    parser.add_argument("--methods-from", default="")
-    parser.add_argument("--method-output-root", action="append", default=[])
-    parser.add_argument("--scenes", default=",".join(MIDDLEBURY_2014_SCENES))
-    parser.add_argument("--allow-scaled", action="store_true")
-    parser.add_argument("--out", default="scoring/scores_train.json")
-    parser.add_argument("--per-scene-out", default="scoring/per_scene_scores_train.json")
-    parser.add_argument("--fast-pred", default="")
-    parser.add_argument("--baseline-pred", default="")
-    parser.add_argument("--fast-output-root", default="")
-    parser.add_argument("--baseline-output-root", default="")
-    parser.add_argument("--include-baseline", action="store_true")
-    return parser.parse_args()
+def write_json_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def main() -> None:
-    args = parse_args()
-    scene_names = [scene.strip() for scene in args.scenes.split(",") if scene.strip()]
-    explicit_roots = [Path(root) for root in args.method_output_root]
-    for pred_path in (args.fast_pred, args.baseline_pred if args.include_baseline else ""):
-        if pred_path:
-            explicit_roots.append(Path(pred_path).parent.parent)
-    for compatibility_root in (args.fast_output_root, args.baseline_output_root if args.include_baseline else ""):
-        if compatibility_root:
-            explicit_roots.append(Path(compatibility_root))
-    methods_from = Path(args.methods_from) if args.methods_from else None
-    method_roots = discover_method_roots(
-        Path(args.outputs_root),
-        scene_names,
-        args.method,
-        methods_from,
-        explicit_roots,
-    )
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--outputs-root", default=str(WORKSPACE / "outputs"))
+    ap.add_argument("--out", default=str(WORKSPACE / "scoring" / "scores_train.json"))
+    ap.add_argument("--per-scene-out", default=str(WORKSPACE / "scoring" / "per_scene_scores_train.json"))
+    ap.add_argument("--method", action="append", default=[],
+                    help="score only these outputs/<method> directories (default: all)")
+    args = ap.parse_args()
 
-    results = {}
-    diagnostics = {}
-    for method_name, method_root in method_roots.items():
-        results[method_name], diagnostics[method_name] = score_method(
-            method_root,
-            scene_names,
-            args.allow_scaled,
-        )
+    out_path, diag_path = Path(args.out), Path(args.per_scene_out)
+    keep, keep_diag = {}, {}
+    if args.method:
+        # Scoring a subset: keep the other methods' entries from the last run.
+        for path, store in ((out_path, keep), (diag_path, keep_diag)):
+            try:
+                old = json.loads(path.read_text())["experiments"][EXPERIMENT]["results"]
+                store.update({k: v for k, v in old.items() if k not in set(args.method)})
+            except (OSError, KeyError, TypeError, ValueError):
+                pass
+    for p in (out_path, diag_path):
+        if p.exists():
+            p.unlink()
 
-    write_scores(Path(args.out), Path(args.per_scene_out), results, diagnostics)
+    data_root = ensure_train_set()
+    scene_dirs = [data_root / s for s in SCENES]
+
+    threads = R.available_threads()
+    results, diags = dict(keep), dict(keep_diag)
+    methods = discover_methods(Path(args.outputs_root))
+    if args.method:
+        methods = [m for m in methods if m.name in set(args.method)]
+    for method_dir in methods:
+        print(f"[train] scoring {method_dir.name} ...", flush=True)
+        res, dg = score_method(method_dir, scene_dirs, threads)
+        results[method_dir.name] = res
+        diags[method_dir.name] = dg
+        print(f"[train] {method_dir.name}: {dg['status']} "
+              f"{dg.get('failure', '')} {json.dumps(res)} ({dg['seconds']} s)", flush=True)
+        write_json_atomic(diag_path, {"slice": SLICE, "experiments": {EXPERIMENT: {"results": diags}}})
+
+    write_json_atomic(out_path, {"experiments": {EXPERIMENT: {"results": results}}})
+    write_json_atomic(diag_path, {"slice": SLICE, "experiments": {EXPERIMENT: {"results": diags}}})
+    print(json.dumps({"experiments": {EXPERIMENT: {"results": results}}}, indent=2))
 
 
 if __name__ == "__main__":
