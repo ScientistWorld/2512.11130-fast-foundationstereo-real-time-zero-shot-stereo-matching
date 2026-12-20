@@ -83,7 +83,7 @@ def main() -> None:
             row["paired_vs_reference"] = paired
         table[name] = row
 
-    screen = load(RES / "screen.json")
+    screen = load(RES / "screen_v2.json") or load(RES / "screen.json")
     out = {"spread": spread, "runs": table, "budget": load(RES / "budget.json"),
            "screen": {k: {kk: v.get(kk) for kk in ("test", "train", "error")} for k, v in screen.items()}}
     (RES / "summary.json").write_text(json.dumps(out, indent=2))
@@ -104,7 +104,9 @@ def main() -> None:
     lines.append("")
     lines.append("Failures: " + "; ".join(f"{n}: {table[n]['failure']}" for n in order if table[n]["failure"]))
     lines.append("")
-    lines.append("Screening (PyTorch eager on GPU, same scoring): test / train BP2")
+    lines.append("Screening (PyTorch eager on GPU, same scoring; train slice "
+                 + ("rebuilt with MiddEval3's median downsampling" if (RES / "screen_v2.json").is_file()
+                    else "first construction") + "): test / train BP2")
     for k, v in screen.items():
         if "test" in v:
             lines.append(f"- {k}: {v['test']['middlebury_q_bp2']:.3f} / {v['train']['middlebury_q_bp2']:.3f} "

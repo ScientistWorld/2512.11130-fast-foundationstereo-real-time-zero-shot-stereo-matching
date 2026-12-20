@@ -8,14 +8,18 @@ the same resolution and stored in the same layout:
     data/downloads/middlebury_trainQ/<pair>/{im0.png, im1.png, disp0GT.pfm,
                                              mask0nocc.png, calib.txt}
 
-Downsampling (factor 4): images by area averaging; ground truth as the mean of
-the valid full-resolution disparities of each 4x4 block divided by 4, kept
-only where at least 12 of the 16 pixels are valid and their disparities span
-at most 4 full-resolution pixels. A pixel is non-occluded (mask 255) when at
-least 75% of its valid block pixels pass a left-right check against disp1
-(1 px tolerance at full resolution); other valid pixels are occluded (128);
-pixels without ground truth are 0. Like MiddEval3 (MotorcycleE, PianoL), three
-pairs use the exposure- or lighting-changed right image.
+Downsampling (factor 4) follows MiddEval3's own quarter-resolution ground
+truth, which is the median of each 4x4 full-resolution block (checked against
+MiddEval3's full- and quarter-resolution files: the median of the valid block
+values reproduces ~99% of its GT values and the 8-of-16 validity rule all of
+its valid pixels): images by area averaging; ground truth as the lower median
+of the valid disparities of each 4x4 block divided by 4, valid when at least 8
+of the 16 pixels are valid (depth edges are kept, as in MiddEval3); the mask as
+the lower median of the block's full-resolution mask values, where a valid
+full-resolution pixel is non-occluded (255) when it passes a left-right check
+against disp1 (1 px tolerance) and occluded (128) otherwise, and invalid pixels
+are 0. Like MiddEval3 (MotorcycleE, PianoL), three pairs use the exposure- or
+lighting-changed right image.
 
 Run: python data/prepare_middlebury_train.py   (needs scripts/download.sh first)
 """
@@ -31,6 +35,8 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 FULL_ROOT = WORKSPACE / "data" / "downloads" / "middlebury2014"
 OUT_ROOT = WORKSPACE / "data" / "downloads" / "middlebury_trainQ"
 FACTOR = 4
+# Bump when the construction changes: an existing slice with another version is rebuilt.
+BUILD_VERSION = "median-blocks-v2"
 
 # (pair name, Middlebury 2014 scene, right image)
 TRAIN_PAIRS = (
@@ -100,20 +106,23 @@ def nonocc_full(d0: np.ndarray, d1: np.ndarray) -> np.ndarray:
 
 def downsample_gt(d0: np.ndarray, nonocc: np.ndarray, f: int):
     hq, wq = d0.shape[0] // f, d0.shape[1] // f
-    blk = d0[: hq * f, : wq * f].reshape(hq, f, wq, f).transpose(0, 2, 1, 3).reshape(hq, wq, f * f)
-    no = nonocc[: hq * f, : wq * f].reshape(hq, f, wq, f).transpose(0, 2, 1, 3).reshape(hq, wq, f * f)
+
+    def blocks(a):
+        return a[: hq * f, : wq * f].reshape(hq, f, wq, f).transpose(0, 2, 1, 3).reshape(hq, wq, f * f)
+
+    blk = blocks(d0)
     valid = np.isfinite(blk) & (blk > 0)
     n_valid = valid.sum(-1)
-    vals = np.where(valid, blk, np.nan)
-    with np.errstate(invalid="ignore", all="ignore"):
-        mean = np.nanmean(vals, -1)
-        span = np.nanmax(vals, -1) - np.nanmin(vals, -1)
-        frac_no = (no & valid).sum(-1) / np.maximum(n_valid, 1)
-    keep = (n_valid >= int(0.75 * f * f)) & (span <= float(f))
-    gt = np.where(keep, mean / f, np.inf).astype(np.float32)
-    mask = np.zeros((hq, wq), np.uint8)
-    mask[keep] = 128
-    mask[keep & (frac_no >= 0.75)] = 255
+    srt = np.sort(np.where(valid, blk, np.inf), axis=-1)
+    idx = np.clip((n_valid - 1) // 2, 0, f * f - 1)
+    med = np.take_along_axis(srt, idx[..., None], axis=-1)[..., 0]
+    keep = n_valid >= (f * f) // 2
+    gt = np.where(keep, med / f, np.inf).astype(np.float32)
+    valid_full = np.isfinite(d0) & (d0 > 0)
+    mask_full = np.where(valid_full, np.where(nonocc, 255, 128), 0).astype(np.uint8)
+    mask = np.sort(blocks(mask_full), axis=-1)[..., (f * f - 1) // 2].astype(np.uint8)
+    mask[~keep] = 0
+    mask[keep & (mask == 0)] = 128
     return gt, mask
 
 
@@ -148,10 +157,18 @@ def build_pair(name: str, scene: str, right_name: str) -> None:
 
 
 def ensure_train_set(verbose: bool = True) -> Path:
+    stamp = OUT_ROOT / ".version"
+    if OUT_ROOT.is_dir() and (not stamp.is_file() or stamp.read_text().strip() != BUILD_VERSION):
+        import shutil
+
+        if verbose:
+            print(f"[prepare] rebuilding {OUT_ROOT} (construction {BUILD_VERSION})", flush=True)
+        shutil.rmtree(OUT_ROOT)
     for name, scene, right in TRAIN_PAIRS:
         if verbose and not (OUT_ROOT / name / "disp0GT.pfm").is_file():
             print(f"[prepare] building {name} from {scene}-perfect/{right}", flush=True)
         build_pair(name, scene, right)
+    stamp.write_text(BUILD_VERSION + "\n")
     return OUT_ROOT
 
 
