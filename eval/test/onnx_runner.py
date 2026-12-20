@@ -33,7 +33,7 @@ PARAM_BUDGET_M = 20.0
 # the reproduced Fast-FoundationStereo reference measured by this counter
 # (see HARDENING.md). The paper's model is "real-time"; FoundationStereo, the
 # teacher, needs ~17x the MACs of its student at the same resolution.
-MAC_BUDGET_G_PER_MPIX = 1500.0
+MAC_BUDGET_G_PER_MPIX = 1700.0
 MAX_MODEL_BYTES = 1_900_000_000
 
 ALLOWED_DOMAINS = {"", "ai.onnx"}

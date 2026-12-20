@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_iters24": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 14.608123,
+          "macs_g": 663.3925354524615,
+          "gmacs_per_mpix": 2037.9157835879319,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

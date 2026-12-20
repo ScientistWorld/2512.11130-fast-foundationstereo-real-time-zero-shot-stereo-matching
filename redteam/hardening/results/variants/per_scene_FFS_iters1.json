@@ -1,0 +1,245 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_iters1": {
+          "model": "redteam/_work/hard_outputs/vroots/FFS_iters1/FFS_iters1/model.onnx",
+          "threads": 1,
+          "scenes": {
+            "Adirondack": {
+              "gmacs": 275.162967487,
+              "gmacs_per_mpix": 772.6518765359646,
+              "input_hw": [
+                496,
+                718
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 1.7120148624790072,
+              "middlebury_q_bp2": 0.3364973516981735,
+              "middlebury_q_bp3": 0.24483719556832373,
+              "middlebury_q_epe_px": 0.20390133559703827,
+              "all_bp2": 1.0926467522075523,
+              "n_nonocc_px": 325114
+            },
+            "ArtL": {
+              "gmacs": 73.869036351,
+              "gmacs_per_mpix": 768.5164884258056,
+              "input_hw": [
+                277,
+                347
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 5.971519811411263,
+              "middlebury_q_bp2": 3.3619779888436603,
+              "middlebury_q_bp3": 2.9124350698299137,
+              "middlebury_q_epe_px": 0.5947886109352112,
+              "all_bp2": 5.213186171820446,
+              "n_nonocc_px": 72963
+            },
+            "Jadeplant": {
+              "gmacs": 251.152735899,
+              "gmacs_per_mpix": 766.8247295579241,
+              "input_hw": [
+                497,
+                659
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 13.79531626958662,
+              "middlebury_q_bp2": 8.463369264136077,
+              "middlebury_q_bp3": 6.632847847807192,
+              "middlebury_q_epe_px": 1.6446499824523926,
+              "all_bp2": 15.300944059300175,
+              "n_nonocc_px": 246214
+            },
+            "Motorcycle": {
+              "gmacs": 287.173589705,
+              "gmacs_per_mpix": 779.7760644976471,
+              "input_hw": [
+                497,
+                741
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 4.225925949140962,
+              "middlebury_q_bp2": 2.0462081371952943,
+              "middlebury_q_bp3": 1.4952456766057203,
+              "middlebury_q_epe_px": 0.3861091434955597,
+              "all_bp2": 4.646235506512883,
+              "n_nonocc_px": 319078
+            },
+            "MotorcycleE": {
+              "gmacs": 287.173589705,
+              "gmacs_per_mpix": 779.7760644976471,
+              "input_hw": [
+                497,
+                741
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 4.233761023950257,
+              "middlebury_q_bp2": 2.0938453920358033,
+              "middlebury_q_bp3": 1.5268993788352692,
+              "middlebury_q_epe_px": 0.3728587329387665,
+              "all_bp2": 4.709464687334474,
+              "n_nonocc_px": 319078
+            },
+            "Piano": {
+              "gmacs": 275.162890507,
+              "gmacs_per_mpix": 809.1431703370217,
+              "input_hw": [
+                481,
+                707
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 4.04995339406846,
+              "middlebury_q_bp2": 1.820352844322581,
+              "middlebury_q_bp3": 0.807269164563163,
+              "middlebury_q_epe_px": 0.27972903847694397,
+              "all_bp2": 3.5133942719369657,
+              "n_nonocc_px": 293954
+            },
+            "PianoL": {
+              "gmacs": 275.162890507,
+              "gmacs_per_mpix": 809.1431703370217,
+              "input_hw": [
+                481,
+                707
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 15.117331283125932,
+              "middlebury_q_bp2": 7.46001074998129,
+              "middlebury_q_bp3": 5.435884526150351,
+              "middlebury_q_epe_px": 0.8319666981697083,
+              "all_bp2": 9.300179584532117,
+              "n_nonocc_px": 293954
+            },
+            "Pipes": {
+              "gmacs": 275.163012315,
+              "gmacs_per_mpix": 771.8998872711971,
+              "input_hw": [
+                485,
+                735
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 6.046585946099492,
+              "middlebury_q_bp2": 3.8028619110180024,
+              "middlebury_q_bp3": 2.919788374818024,
+              "middlebury_q_epe_px": 0.5518646240234375,
+              "all_bp2": 9.449817109693477,
+              "n_nonocc_px": 281630
+            },
+            "Playroom": {
+              "gmacs": 246.70882464,
+              "gmacs_per_mpix": 741.4819028383885,
+              "input_hw": [
+                476,
+                699
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 11.372881545869177,
+              "middlebury_q_bp2": 4.449640838678107,
+              "middlebury_q_bp3": 2.1777540370629085,
+              "middlebury_q_epe_px": 0.6125476360321045,
+              "all_bp2": 10.45251772959508,
+              "n_nonocc_px": 267707
+            },
+            "Playtable": {
+              "gmacs": 246.708724968,
+              "gmacs_per_mpix": 783.6003206962266,
+              "input_hw": [
+                463,
+                680
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 4.684178924141793,
+              "middlebury_q_bp2": 1.936883672785274,
+              "middlebury_q_bp3": 1.2616634802756872,
+              "middlebury_q_epe_px": 0.31771570444107056,
+              "all_bp2": 3.0339920690611795,
+              "n_nonocc_px": 271467
+            },
+            "PlaytableP": {
+              "gmacs": 246.708726708,
+              "gmacs_per_mpix": 784.1432789442568,
+              "input_hw": [
+                462,
+                681
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 4.551761194469287,
+              "middlebury_q_bp2": 1.7426090924815711,
+              "middlebury_q_bp3": 1.1769511885440473,
+              "middlebury_q_epe_px": 0.30884820222854614,
+              "all_bp2": 2.9932648275051115,
+              "n_nonocc_px": 271719
+            },
+            "Recycle": {
+              "gmacs": 275.162953847,
+              "gmacs_per_mpix": 786.3596074731366,
+              "input_hw": [
+                486,
+                720
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 3.7144484335127887,
+              "middlebury_q_bp2": 1.2837737915063259,
+              "middlebury_q_bp3": 0.7180323020140774,
+              "middlebury_q_epe_px": 0.24358351528644562,
+              "all_bp2": 2.718075258597889,
+              "n_nonocc_px": 317813
+            },
+            "Shelves": {
+              "gmacs": 287.173577504,
+              "gmacs_per_mpix": 782.9458526334156,
+              "input_hw": [
+                497,
+                738
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 3.8748249523640856,
+              "middlebury_q_bp2": 0.7228196525611887,
+              "middlebury_q_bp3": 0.4670123345041437,
+              "middlebury_q_epe_px": 0.3386732339859009,
+              "all_bp2": 1.2293101089781588,
+              "n_nonocc_px": 304917
+            },
+            "Teddy": {
+              "gmacs": 134.407804214,
+              "gmacs_per_mpix": 796.4906916385186,
+              "input_hw": [
+                375,
+                450
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 3.5008346676659965,
+              "middlebury_q_bp2": 1.1630838415153477,
+              "middlebury_q_bp3": 0.5784757946376862,
+              "middlebury_q_epe_px": 0.2524263262748718,
+              "all_bp2": 6.6463607018906385,
+              "n_nonocc_px": 146765
+            },
+            "Vintage": {
+              "gmacs": 257.965334451,
+              "gmacs_per_mpix": 744.3598062413434,
+              "input_hw": [
+                480,
+                722
+              ],
+              "counted_nodes": 2587,
+              "middlebury_q_bp1": 3.117667211811324,
+              "middlebury_q_bp2": 0.5959960956437986,
+              "middlebury_q_bp3": 0.3251475445865843,
+              "middlebury_q_epe_px": 0.2786942422389984,
+              "all_bp2": 1.759111161042931,
+              "n_nonocc_px": 309398
+            }
+          },
+          "params": 14603454,
+          "fixed_input_hw": null,
+          "n_nodes": 4702,
+          "status": "ok",
+          "seconds": 164.3
+        }
+      }
+    }
+  }
+}

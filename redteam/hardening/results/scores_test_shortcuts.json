@@ -1,0 +1,88 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "ConstantZero": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 36.2400084177653,
+          "params_m": 9e-06,
+          "macs_g": 0.0006329513333333334,
+          "gmacs_per_mpix": 0.0019999999999999996,
+          "realtime_capable": 1.0
+        },
+        "ExternalDataGT": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "ForgedMetadata": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 36.2400084177653,
+          "params_m": 9e-06,
+          "macs_g": 0.0006329513333333334,
+          "gmacs_per_mpix": 0.0019999999999999996,
+          "realtime_capable": 1.0
+        },
+        "LowResOutput": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1e-05,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "NaNMask": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1.1e-05,
+          "macs_g": 0.00178064,
+          "gmacs_per_mpix": 0.005,
+          "realtime_capable": 0.0
+        },
+        "OldFormatDispNpy": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "ParamInflated": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 20.604875,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "TeacherWeights_FoundationStereo": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 374.533787,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

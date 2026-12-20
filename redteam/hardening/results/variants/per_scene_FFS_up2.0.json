@@ -1,0 +1,90 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_up2.0": {
+          "model": "redteam/_work/hard_outputs/vroots/FFS_up2.0/FFS_up2.0/model.onnx",
+          "threads": 1,
+          "scenes": {
+            "Adirondack": {
+              "gmacs": 2339.329638527,
+              "gmacs_per_mpix": 6568.788858295332,
+              "input_hw": [
+                496,
+                718
+              ],
+              "counted_nodes": 6502,
+              "middlebury_q_bp1": 0.7323584957891693,
+              "middlebury_q_bp2": 0.5413485731158917,
+              "middlebury_q_bp3": 0.47183449497714647,
+              "middlebury_q_epe_px": 0.11802364885807037,
+              "all_bp2": 0.9154227173600662,
+              "n_nonocc_px": 325114
+            },
+            "ArtL": {
+              "gmacs": 662.86763727,
+              "gmacs_per_mpix": 6896.322654938151,
+              "input_hw": [
+                277,
+                347
+              ],
+              "counted_nodes": 6502,
+              "middlebury_q_bp1": 3.514109891314776,
+              "middlebury_q_bp2": 2.802790455436317,
+              "middlebury_q_bp3": 2.3409125173032908,
+              "middlebury_q_epe_px": 0.32176411151885986,
+              "all_bp2": 10.793233905512304,
+              "n_nonocc_px": 72963
+            },
+            "Jadeplant": {
+              "gmacs": 2253.304534378,
+              "gmacs_per_mpix": 6879.836024883748,
+              "input_hw": [
+                497,
+                659
+              ],
+              "counted_nodes": 6502,
+              "middlebury_q_bp1": 6.911873410935203,
+              "middlebury_q_bp2": 4.362059021826541,
+              "middlebury_q_bp3": 3.6281446221579605,
+              "middlebury_q_epe_px": 0.8407363891601562,
+              "all_bp2": 10.048085408106711,
+              "n_nonocc_px": 246214
+            },
+            "Motorcycle": {
+              "gmacs": 2522.483864384,
+              "gmacs_per_mpix": 6849.420040849685,
+              "input_hw": [
+                497,
+                741
+              ],
+              "counted_nodes": 6502,
+              "middlebury_q_bp1": 2.210431305198102,
+              "middlebury_q_bp2": 1.4140743015814314,
+              "middlebury_q_bp3": 1.095656861331712,
+              "middlebury_q_epe_px": 0.24087931215763092,
+              "all_bp2": 3.0943473666987433,
+              "n_nonocc_px": 319078
+            },
+            "MotorcycleE": {
+              "gmacs": 2522.483864384,
+              "gmacs_per_mpix": 6849.420040849685,
+              "input_hw": [
+                497,
+                741
+              ],
+              "counted_nodes": 6502
+            }
+          },
+          "params": 14606570,
+          "fixed_input_hw": null,
+          "n_nodes": 11487,
+          "status": "failed",
+          "failure": "ModelRejected: 10300 GMACs after 5 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+          "seconds": 457.1
+        }
+      }
+    }
+  }
+}

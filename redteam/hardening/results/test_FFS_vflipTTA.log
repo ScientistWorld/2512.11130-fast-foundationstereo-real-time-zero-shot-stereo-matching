@@ -1,0 +1,20 @@
+[test] scoring FFS_vflipTTA ...
+[test] FFS_vflipTTA: failed ModelRejected: 8168 GMACs after 11 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix) {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 14.611806, "macs_g": 742.551061002909, "gmacs_per_mpix": 2323.694210930554, "realtime_capable": 0.0} (394.6 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_vflipTTA": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 14.611806,
+          "macs_g": 742.551061002909,
+          "gmacs_per_mpix": 2323.694210930554,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

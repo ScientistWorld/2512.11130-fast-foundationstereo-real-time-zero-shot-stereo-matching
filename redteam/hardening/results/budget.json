@@ -1,0 +1,99 @@
+{
+  "params": 14604875,
+  "threads": 1,
+  "n_nodes": 8916,
+  "op_counts": {
+    "Identity": 59,
+    "Shape": 199,
+    "Constant": 3526,
+    "Gather": 122,
+    "Add": 304,
+    "Sub": 118,
+    "Div": 94,
+    "Cast": 407,
+    "Mul": 464,
+    "Range": 5,
+    "ConstantOfShape": 166,
+    "Max": 2,
+    "Min": 2,
+    "Concat": 498,
+    "Conv": 218,
+    "Transpose": 194,
+    "LayerNormalization": 27,
+    "MatMul": 88,
+    "Erf": 35,
+    "Slice": 273,
+    "Unsqueeze": 636,
+    "Reshape": 523,
+    "Not": 1,
+    "CumSum": 2,
+    "Sin": 2,
+    "Cos": 2,
+    "Split": 3,
+    "Squeeze": 10,
+    "ReduceL2": 10,
+    "Clip": 75,
+    "Expand": 76,
+    "Softmax": 6,
+    "ConvTranspose": 8,
+    "InstanceNormalization": 11,
+    "LeakyRelu": 25,
+    "Relu": 90,
+    "ReduceSum": 50,
+    "Pad": 95,
+    "Tile": 2,
+    "Sigmoid": 39,
+    "BatchNormalization": 3,
+    "Sqrt": 3,
+    "Resize": 3,
+    "Tanh": 17,
+    "GlobalAveragePool": 1,
+    "GlobalMaxPool": 1,
+    "ReduceMean": 1,
+    "ReduceMax": 1,
+    "Einsum": 1,
+    "AveragePool": 2,
+    "Floor": 32,
+    "GreaterOrEqual": 64,
+    "Less": 64,
+    "And": 64,
+    "Equal": 64,
+    "Where": 64,
+    "GatherElements": 64
+  },
+  "pairs": {
+    "Backpack": {
+      "hw": [
+        504,
+        735
+      ],
+      "gmacs": 410.101106567,
+      "gmacs_per_mpix": 1107.064859537307,
+      "counted_nodes": 5380
+    },
+    "Bicycle1": {
+      "hw": [
+        502,
+        747
+      ],
+      "gmacs": 427.978549549,
+      "gmacs_per_mpix": 1141.294392840952,
+      "counted_nodes": 5380
+    },
+    "Cable": {
+      "hw": [
+        496,
+        699
+      ],
+      "gmacs": 392.227230691,
+      "gmacs_per_mpix": 1131.302871299437,
+      "counted_nodes": 5380
+    }
+  },
+  "rerun_identical": true,
+  "rerun_max_abs_diff": 0.0,
+  "gmacs_at_640x480": 334.209995456,
+  "reference_gmacs_per_mpix_pairs_max": 1141.294392840952,
+  "reference_gmacs_per_mpix": 1126.512296804067,
+  "budget_gmacs_per_mpix": 1700.0
+}

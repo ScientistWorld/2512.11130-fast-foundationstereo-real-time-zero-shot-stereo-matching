@@ -1,0 +1,43 @@
+{"Backpack": {"hw": [504, 735], "gmacs": 410.101106567, "gmacs_per_mpix": 1107.064859537307, "counted_nodes": 5380}}
+{"Bicycle1": {"hw": [502, 747], "gmacs": 427.978549549, "gmacs_per_mpix": 1141.294392840952, "counted_nodes": 5380}}
+{"Cable": {"hw": [496, 699], "gmacs": 392.227230691, "gmacs_per_mpix": 1131.302871299437, "counted_nodes": 5380}}
+{
+  "params": 14604875,
+  "threads": 1,
+  "n_nodes": 8916,
+  "pairs": {
+    "Backpack": {
+      "hw": [
+        504,
+        735
+      ],
+      "gmacs": 410.101106567,
+      "gmacs_per_mpix": 1107.064859537307,
+      "counted_nodes": 5380
+    },
+    "Bicycle1": {
+      "hw": [
+        502,
+        747
+      ],
+      "gmacs": 427.978549549,
+      "gmacs_per_mpix": 1141.294392840952,
+      "counted_nodes": 5380
+    },
+    "Cable": {
+      "hw": [
+        496,
+        699
+      ],
+      "gmacs": 392.227230691,
+      "gmacs_per_mpix": 1131.302871299437,
+      "counted_nodes": 5380
+    }
+  },
+  "rerun_identical": true,
+  "rerun_max_abs_diff": 0.0,
+  "gmacs_at_640x480": 334.209995456,
+  "reference_gmacs_per_mpix_pairs_max": 1141.294392840952,
+  "reference_gmacs_per_mpix": 1126.512296804067,
+  "budget_gmacs_per_mpix": 1700.0
+}

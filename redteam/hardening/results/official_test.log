@@ -1,0 +1,33 @@
+[test] scoring CensusBM ...
+[test] CensusBM: ok  {"middlebury_q_bp1": 23.29932832505527, "middlebury_q_bp2": 19.743515799539207, "middlebury_q_bp3": 17.898462372671595, "middlebury_q_epe_px": 6.438632488250732, "params_m": 0.003534, "macs_g": 13.772388062, "gmacs_per_mpix": 43.517999999999994, "realtime_capable": 1.0} (143.1 s)
+[test] scoring Fast-FoundationStereo ...
+[test] Fast-FoundationStereo: ok  {"middlebury_q_bp1": 4.341048847953881, "middlebury_q_bp2": 2.0595430819100344, "middlebury_q_bp3": 1.53323185903092, "middlebury_q_epe_px": 0.40047046343485515, "params_m": 14.604875, "macs_g": 367.13244663526666, "gmacs_per_mpix": 1160.0653235117602, "realtime_capable": 1.0} (248.2 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "CensusBM": {
+          "middlebury_q_bp1": 23.29932832505527,
+          "middlebury_q_bp2": 19.743515799539207,
+          "middlebury_q_bp3": 17.898462372671595,
+          "middlebury_q_epe_px": 6.438632488250732,
+          "params_m": 0.003534,
+          "macs_g": 13.772388062,
+          "gmacs_per_mpix": 43.517999999999994,
+          "realtime_capable": 1.0
+        },
+        "Fast-FoundationStereo": {
+          "middlebury_q_bp1": 4.341048847953881,
+          "middlebury_q_bp2": 2.0595430819100344,
+          "middlebury_q_bp3": 1.53323185903092,
+          "middlebury_q_epe_px": 0.40047046343485515,
+          "params_m": 14.604875,
+          "macs_g": 367.13244663526666,
+          "gmacs_per_mpix": 1160.0653235117602,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}
+stale forged scores replaced: True

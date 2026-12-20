@@ -1,0 +1,20 @@
+[test] scoring FFS_iters1 ...
+[test] FFS_iters1: ok  {"middlebury_q_bp1": 5.997933697979763, "middlebury_q_bp2": 2.7519953749601664, "middlebury_q_bp3": 1.9120162610535396, "middlebury_q_epe_px": 0.48122380177179974, "params_m": 14.603454, "macs_g": 246.32377725386667, "gmacs_per_mpix": 778.3340180567856, "realtime_capable": 1.0} (164.3 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_iters1": {
+          "middlebury_q_bp1": 5.997933697979763,
+          "middlebury_q_bp2": 2.7519953749601664,
+          "middlebury_q_bp3": 1.9120162610535396,
+          "middlebury_q_epe_px": 0.48122380177179974,
+          "params_m": 14.603454,
+          "macs_g": 246.32377725386667,
+          "gmacs_per_mpix": 778.3340180567856,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

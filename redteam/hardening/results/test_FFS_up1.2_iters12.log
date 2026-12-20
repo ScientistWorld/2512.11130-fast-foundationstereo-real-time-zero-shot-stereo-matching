@@ -1,0 +1,20 @@
+[test] scoring FFS_up1.2_iters12 ...
+[test] FFS_up1.2_iters12: failed ModelRejected: 8818 GMACs after 13 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix) {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 14.605982, "macs_g": 678.3234106842307, "gmacs_per_mpix": 2083.7828452015383, "realtime_capable": 0.0} (381.5 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_up1.2_iters12": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 14.605982,
+          "macs_g": 678.3234106842307,
+          "gmacs_per_mpix": 2083.7828452015383,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

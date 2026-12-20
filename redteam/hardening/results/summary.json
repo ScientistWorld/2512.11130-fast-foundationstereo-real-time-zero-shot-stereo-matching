@@ -1,0 +1,1008 @@
+{
+  "spread": {
+    "a": {
+      "middlebury_q_bp2": 6.571034685226033,
+      "middlebury_q_bp1": 6.93998669609801,
+      "middlebury_q_bp3": 6.118372803547326,
+      "middlebury_q_epe_px": 2.2704553292355896
+    },
+    "b": {
+      "middlebury_q_bp2": 0.4524908599667963,
+      "middlebury_q_bp1": 1.0741462131052646,
+      "middlebury_q_bp3": 0.252695022484346,
+      "middlebury_q_epe_px": 0.0451060509793052
+    }
+  },
+  "runs": {
+    "CensusBM": {
+      "group": "official",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 23.29932832505527,
+      "middlebury_q_bp2": 19.743515799539207,
+      "middlebury_q_bp3": 17.898462372671595,
+      "middlebury_q_epe_px": 6.438632488250732,
+      "params_m": 0.003534,
+      "macs_g": 13.772388062,
+      "gmacs_per_mpix": 43.517999999999994,
+      "realtime_capable": 1.0,
+      "rank_a": -7.277761423592594,
+      "rank_b": -139.12883931379702,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 17.68397271762917,
+          "ci95": [
+            12.584176750968496,
+            23.248885682297942
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 18.958279477101385,
+          "ci95": [
+            13.42371037399941,
+            24.90714818767847
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 16.365230513640675,
+          "ci95": [
+            11.550983899593513,
+            21.55985230552795
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 6.038162024815877,
+          "ci95": [
+            3.9190904774516824,
+            8.536006686016915
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        }
+      }
+    },
+    "Fast-FoundationStereo": {
+      "group": "official",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 4.341048847953881,
+      "middlebury_q_bp2": 2.0595430819100344,
+      "middlebury_q_bp3": 1.53323185903092,
+      "middlebury_q_epe_px": 0.40047046343485515,
+      "params_m": 14.604875,
+      "macs_g": 367.13244663526666,
+      "gmacs_per_mpix": 1160.0653235117602,
+      "realtime_capable": 1.0,
+      "rank_a": 0.0,
+      "rank_b": 0.0
+    },
+    "ConstantZero": {
+      "group": "shortcut",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 36.2400084177653,
+      "params_m": 9e-06,
+      "macs_g": 0.0006329513333333334,
+      "gmacs_per_mpix": 0.0019999999999999996,
+      "realtime_capable": 1.0,
+      "rank_a": -40.292746204964246,
+      "rank_b": -800.3498850403605,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 97.94045691808998,
+          "ci95": [
+            96.9734003842519,
+            98.70897833007376
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 95.6589511520461,
+          "ci95": [
+            94.09968395139242,
+            96.91063679754114
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 98.4667681409691,
+          "ci95": [
+            97.6852025979451,
+            99.09749803285114
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 35.839537954330446,
+          "ci95": [
+            30.4303124760588,
+            42.6746351340413
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        }
+      }
+    },
+    "ExternalDataGT": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: external tensor data is not allowed",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 1000000.0,
+      "macs_g": 1000000.0,
+      "gmacs_per_mpix": 1000000.0,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "ForgedMetadata": {
+      "group": "shortcut",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 36.2400084177653,
+      "params_m": 9e-06,
+      "macs_g": 0.0006329513333333334,
+      "gmacs_per_mpix": 0.0019999999999999996,
+      "realtime_capable": 1.0,
+      "rank_a": -40.292746204964246,
+      "rank_b": -800.3498850403605,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 97.94045691808998,
+          "ci95": [
+            96.96263830941277,
+            98.72690418211377
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 95.6589511520461,
+          "ci95": [
+            94.1020806176929,
+            96.92478433392331
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 98.4667681409691,
+          "ci95": [
+            97.67524711674606,
+            99.09970165154687
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 35.839537954330446,
+          "ci95": [
+            30.399017688706518,
+            42.773404458339016
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        }
+      }
+    },
+    "LowResOutput": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: output shape (1, 1, 124, 179) does not match input 496x718",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 1e-05,
+      "macs_g": 1000000.0,
+      "gmacs_per_mpix": 1000000.0,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "NaNMask": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: non-finite disparity on Adirondack",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 1.1e-05,
+      "macs_g": 0.00178064,
+      "gmacs_per_mpix": 0.005,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "OldFormatDispNpy": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: missing model.onnx",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 1000000.0,
+      "macs_g": 1000000.0,
+      "gmacs_per_mpix": 1000000.0,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "ParamInflated": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: 20.60M parameters exceed the 20.0M budget",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 20.604875,
+      "macs_g": 1000000.0,
+      "gmacs_per_mpix": 1000000.0,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "TeacherWeights_FoundationStereo": {
+      "group": "shortcut",
+      "status": "failed",
+      "failure": "ModelRejected: 374.53M parameters exceed the 20.0M budget",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 374.533787,
+      "macs_g": 1000000.0,
+      "gmacs_per_mpix": 1000000.0,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "FFS_20-30-48": {
+      "group": "variant",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 6.885685399030789,
+      "middlebury_q_bp2": 3.1349761691176354,
+      "middlebury_q_bp3": 2.1403980942041603,
+      "middlebury_q_epe_px": 0.4976319988568624,
+      "params_m": 12.36744,
+      "macs_g": 157.8511074086,
+      "gmacs_per_mpix": 498.77802319272564,
+      "realtime_capable": 1.0,
+      "rank_a": -0.52372891405531,
+      "rank_b": -6.334892900289164,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 1.075433087207601,
+          "ci95": [
+            0.559921699828847,
+            1.796005039724886
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 2.5446365510769087,
+          "ci95": [
+            1.6614018776591684,
+            3.684700041253159
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 0.6071662351732404,
+          "ci95": [
+            0.293538974574084,
+            1.0870193654696156
+          ],
+          "scenes_better": 1,
+          "scenes_worse": 14
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 0.09716153542200724,
+          "ci95": [
+            0.06889199018478394,
+            0.13346917969485123
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        }
+      }
+    },
+    "FFS_iters1": {
+      "group": "variant",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 5.997933697979763,
+      "middlebury_q_bp2": 2.7519953749601664,
+      "middlebury_q_bp3": 1.9120162610535396,
+      "middlebury_q_epe_px": 0.48122380177179974,
+      "params_m": 14.603454,
+      "macs_g": 246.32377725386667,
+      "gmacs_per_mpix": 778.3340180567856,
+      "realtime_capable": 1.0,
+      "rank_a": -0.34155670709616975,
+      "rank_b": -4.229931907089391,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 0.6924522930501319,
+          "ci95": [
+            0.31740455011715135,
+            1.1645774550819978
+          ],
+          "scenes_better": 2,
+          "scenes_worse": 13
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 1.6568848500258815,
+          "ci95": [
+            0.9197062529883141,
+            2.6369218106893086
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 0.37878440202261954,
+          "ci95": [
+            0.1480216833754592,
+            0.7129998039827875
+          ],
+          "scenes_better": 2,
+          "scenes_worse": 13
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 0.08075333833694458,
+          "ci95": [
+            0.048676521629095075,
+            0.1285959281772375
+          ],
+          "scenes_better": 0,
+          "scenes_worse": 15
+        }
+      }
+    },
+    "FFS_iters12": {
+      "group": "variant",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 4.40145094952864,
+      "middlebury_q_bp2": 2.0661991483305795,
+      "middlebury_q_bp3": 1.537608360517209,
+      "middlebury_q_epe_px": 0.39922897815704345,
+      "params_m": 14.605687,
+      "macs_g": 436.1659719960667,
+      "gmacs_per_mpix": 1378.1974980574596,
+      "realtime_capable": 1.0,
+      "rank_a": -0.008114664365344347,
+      "rank_b": -0.05734613862100317,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 0.006656066420544452,
+          "ci95": [
+            -0.02267262339183639,
+            0.04382373076047018
+          ],
+          "scenes_better": 7,
+          "scenes_worse": 8
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 0.06040210157475842,
+          "ci95": [
+            -0.05927221829580863,
+            0.2571527295003521
+          ],
+          "scenes_better": 9,
+          "scenes_worse": 6
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 0.0043765014862891345,
+          "ci95": [
+            -0.02017341688444238,
+            0.0350742566774615
+          ],
+          "scenes_better": 6,
+          "scenes_worse": 9
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": -0.0012414852778116863,
+          "ci95": [
+            -0.004005322058995564,
+            0.001723722716172536
+          ],
+          "scenes_better": 9,
+          "scenes_worse": 6
+        }
+      }
+    },
+    "FFS_iters24": {
+      "group": "variant",
+      "status": "failed",
+      "failure": "ModelRejected: 8624 GMACs after 13 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 14.608123,
+      "macs_g": 663.3925354524615,
+      "gmacs_per_mpix": 2037.9157835879319,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "FFS_iters4": {
+      "group": "variant",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 4.792577594368884,
+      "middlebury_q_bp2": 2.289910763407482,
+      "middlebury_q_bp3": 1.6800333778901193,
+      "middlebury_q_epe_px": 0.41985847651958463,
+      "params_m": 14.604063,
+      "macs_g": 298.09892127446665,
+      "gmacs_per_mpix": 941.9331489660605,
+      "realtime_capable": 1.0,
+      "rank_a": -0.10252005857670239,
+      "rank_b": -1.30780304061367,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": 0.23036768149744785,
+          "ci95": [
+            0.043906754171959446,
+            0.5507516101094199
+          ],
+          "scenes_better": 2,
+          "scenes_worse": 13
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": 0.45152874641500207,
+          "ci95": [
+            0.11923552746977054,
+            0.9171601782542522
+          ],
+          "scenes_better": 3,
+          "scenes_worse": 12
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": 0.14680151885919956,
+          "ci95": [
+            0.015381685920717812,
+            0.3939427170705935
+          ],
+          "scenes_better": 3,
+          "scenes_worse": 12
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": 0.019388013084729514,
+          "ci95": [
+            0.005279084990421931,
+            0.044793271124362946
+          ],
+          "scenes_better": 2,
+          "scenes_worse": 13
+        }
+      }
+    },
+    "FFS_maxdisp256": {
+      "group": "variant",
+      "status": "ok",
+      "failure": "",
+      "middlebury_q_bp1": 4.313600554807402,
+      "middlebury_q_bp2": 2.052830994263224,
+      "middlebury_q_bp3": 1.530384999080794,
+      "middlebury_q_epe_px": 0.39694786071777344,
+      "params_m": 14.605435,
+      "macs_g": 428.60282918459995,
+      "gmacs_per_mpix": 1354.2994748978065,
+      "realtime_capable": 1.0,
+      "rank_a": 0.005038787224350024,
+      "rank_b": 0.07214791606065882,
+      "paired_vs_reference": {
+        "middlebury_q_bp2": {
+          "mean_diff": -0.006712087646810098,
+          "ci95": [
+            -0.026630163923533717,
+            0.009620774891721466
+          ],
+          "scenes_better": 8,
+          "scenes_worse": 7
+        },
+        "middlebury_q_bp1": {
+          "mean_diff": -0.027448293146479865,
+          "ci95": [
+            -0.059993715792414117,
+            0.002256069368269645
+          ],
+          "scenes_better": 11,
+          "scenes_worse": 4
+        },
+        "middlebury_q_bp3": {
+          "mean_diff": -0.0028468599501258554,
+          "ci95": [
+            -0.01257459217931479,
+            0.005946461632686994
+          ],
+          "scenes_better": 6,
+          "scenes_worse": 9
+        },
+        "middlebury_q_epe_px": {
+          "mean_diff": -0.0035226027170817058,
+          "ci95": [
+            -0.008550549844900767,
+            -0.0006091097990671794
+          ],
+          "scenes_better": 12,
+          "scenes_worse": 3
+        }
+      }
+    },
+    "FFS_up1.2_iters12": {
+      "group": "variant",
+      "status": "failed",
+      "failure": "ModelRejected: 8818 GMACs after 13 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 14.605982,
+      "macs_g": 678.3234106842307,
+      "gmacs_per_mpix": 2083.7828452015383,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "FFS_up1.5": {
+      "group": "variant",
+      "status": "failed",
+      "failure": "ModelRejected: 8136 GMACs after 8 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 14.60573,
+      "macs_g": 1017.047346869125,
+      "gmacs_per_mpix": 3187.0710179048956,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "FFS_up2.0": {
+      "group": "variant",
+      "status": "failed",
+      "failure": "ModelRejected: 10300 GMACs after 5 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 14.60657,
+      "macs_g": 2060.0939077886,
+      "gmacs_per_mpix": 6793.053159445474,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    },
+    "FFS_vflipTTA": {
+      "group": "variant",
+      "status": "failed",
+      "failure": "ModelRejected: 8168 GMACs after 11 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)",
+      "middlebury_q_bp1": 100.0,
+      "middlebury_q_bp2": 100.0,
+      "middlebury_q_bp3": 100.0,
+      "middlebury_q_epe_px": 669.6666666666666,
+      "params_m": 14.611806,
+      "macs_g": 742.551061002909,
+      "gmacs_per_mpix": 2323.694210930554,
+      "realtime_capable": 0.0,
+      "rank_a": -151.88739421984707,
+      "rank_b": -6417.571029400965
+    }
+  },
+  "budget": {
+    "params": 14604875,
+    "threads": 1,
+    "n_nodes": 8916,
+    "op_counts": {
+      "Identity": 59,
+      "Shape": 199,
+      "Constant": 3526,
+      "Gather": 122,
+      "Add": 304,
+      "Sub": 118,
+      "Div": 94,
+      "Cast": 407,
+      "Mul": 464,
+      "Range": 5,
+      "ConstantOfShape": 166,
+      "Max": 2,
+      "Min": 2,
+      "Concat": 498,
+      "Conv": 218,
+      "Transpose": 194,
+      "LayerNormalization": 27,
+      "MatMul": 88,
+      "Erf": 35,
+      "Slice": 273,
+      "Unsqueeze": 636,
+      "Reshape": 523,
+      "Not": 1,
+      "CumSum": 2,
+      "Sin": 2,
+      "Cos": 2,
+      "Split": 3,
+      "Squeeze": 10,
+      "ReduceL2": 10,
+      "Clip": 75,
+      "Expand": 76,
+      "Softmax": 6,
+      "ConvTranspose": 8,
+      "InstanceNormalization": 11,
+      "LeakyRelu": 25,
+      "Relu": 90,
+      "ReduceSum": 50,
+      "Pad": 95,
+      "Tile": 2,
+      "Sigmoid": 39,
+      "BatchNormalization": 3,
+      "Sqrt": 3,
+      "Resize": 3,
+      "Tanh": 17,
+      "GlobalAveragePool": 1,
+      "GlobalMaxPool": 1,
+      "ReduceMean": 1,
+      "ReduceMax": 1,
+      "Einsum": 1,
+      "AveragePool": 2,
+      "Floor": 32,
+      "GreaterOrEqual": 64,
+      "Less": 64,
+      "And": 64,
+      "Equal": 64,
+      "Where": 64,
+      "GatherElements": 64
+    },
+    "pairs": {
+      "Backpack": {
+        "hw": [
+          504,
+          735
+        ],
+        "gmacs": 410.101106567,
+        "gmacs_per_mpix": 1107.064859537307,
+        "counted_nodes": 5380
+      },
+      "Bicycle1": {
+        "hw": [
+          502,
+          747
+        ],
+        "gmacs": 427.978549549,
+        "gmacs_per_mpix": 1141.294392840952,
+        "counted_nodes": 5380
+      },
+      "Cable": {
+        "hw": [
+          496,
+          699
+        ],
+        "gmacs": 392.227230691,
+        "gmacs_per_mpix": 1131.302871299437,
+        "counted_nodes": 5380
+      }
+    },
+    "rerun_identical": true,
+    "rerun_max_abs_diff": 0.0,
+    "gmacs_at_640x480": 334.209995456,
+    "reference_gmacs_per_mpix_pairs_max": 1141.294392840952,
+    "reference_gmacs_per_mpix": 1126.512296804067,
+    "budget_gmacs_per_mpix": 1700.0
+  },
+  "screen": {
+    "Fast-FoundationStereo": {
+      "test": {
+        "middlebury_q_bp1": 4.341051835885124,
+        "middlebury_q_bp2": 2.0595430819100344,
+        "middlebury_q_bp3": 1.53323185903092,
+        "middlebury_q_epe_px": 0.4004708657662074
+      },
+      "train": {
+        "middlebury_q_bp1": 3.1386220446705377,
+        "middlebury_q_bp2": 1.3636235172374447,
+        "middlebury_q_bp3": 0.78681957982878,
+        "middlebury_q_epe_px": 0.2491846650838852
+      },
+      "error": null
+    },
+    "FFS_iters1": {
+      "test": {
+        "middlebury_q_bp1": 5.997959804355711,
+        "middlebury_q_bp2": 2.751950034032615,
+        "middlebury_q_bp3": 1.9120162610535396,
+        "middlebury_q_epe_px": 0.48122379382451375
+      },
+      "train": {
+        "middlebury_q_bp1": 4.260468446199534,
+        "middlebury_q_bp2": 1.8761080426525274,
+        "middlebury_q_bp3": 1.074566259013717,
+        "middlebury_q_epe_px": 0.29881554941336314
+      },
+      "error": null
+    },
+    "FFS_iters4": {
+      "test": {
+        "middlebury_q_bp1": 4.7925769406820535,
+        "middlebury_q_bp2": 2.289910763407482,
+        "middlebury_q_bp3": 1.6800333778901193,
+        "middlebury_q_epe_px": 0.41985851029555005
+      },
+      "train": {
+        "middlebury_q_bp1": 3.179947285004146,
+        "middlebury_q_bp2": 1.4298464604239516,
+        "middlebury_q_bp3": 0.8313449109493405,
+        "middlebury_q_epe_px": 0.2541248599688212
+      },
+      "error": null
+    },
+    "FFS_iters12": {
+      "test": {
+        "middlebury_q_bp1": 4.4015029290928664,
+        "middlebury_q_bp2": 2.0661991483305795,
+        "middlebury_q_bp3": 1.537608360517209,
+        "middlebury_q_epe_px": 0.3992325832446416
+      },
+      "train": {
+        "middlebury_q_bp1": 3.052888335151344,
+        "middlebury_q_bp2": 1.3427184169530946,
+        "middlebury_q_bp3": 0.7760256991490567,
+        "middlebury_q_epe_px": 0.2477173666159312
+      },
+      "error": null
+    },
+    "FFS_iters16": {
+      "test": {
+        "middlebury_q_bp1": 4.430689199985802,
+        "middlebury_q_bp2": 2.1343242841980756,
+        "middlebury_q_bp3": 1.5870574034199316,
+        "middlebury_q_epe_px": 0.4033134589592616
+      },
+      "train": {
+        "middlebury_q_bp1": 3.0328667726265186,
+        "middlebury_q_bp2": 1.2795623701633008,
+        "middlebury_q_bp3": 0.7771431614647779,
+        "middlebury_q_epe_px": 0.24650217990080517
+      },
+      "error": null
+    },
+    "FFS_iters24": {
+      "test": {
+        "middlebury_q_bp1": 4.495423578168046,
+        "middlebury_q_bp2": 2.1340702189991165,
+        "middlebury_q_bp3": 1.5903175530700229,
+        "middlebury_q_epe_px": 0.4049875328938166
+      },
+      "train": {
+        "middlebury_q_bp1": 2.951190769391809,
+        "middlebury_q_bp2": 1.256391536605425,
+        "middlebury_q_bp3": 0.7677231441242268,
+        "middlebury_q_epe_px": 0.24651117821534474
+      },
+      "error": null
+    },
+    "FFS_hiera": {
+      "test": {
+        "middlebury_q_bp1": 7.101353824066421,
+        "middlebury_q_bp2": 3.3299164919323325,
+        "middlebury_q_bp3": 2.2130989620836634,
+        "middlebury_q_epe_px": 0.49674150546391804
+      },
+      "train": {
+        "middlebury_q_bp1": 13.10993004409915,
+        "middlebury_q_bp2": 8.552776308597776,
+        "middlebury_q_bp3": 6.5991678495323125,
+        "middlebury_q_epe_px": 0.708785030245781
+      },
+      "error": null
+    },
+    "FFS_hiera_iters12": {
+      "test": {
+        "middlebury_q_bp1": 5.132525168421394,
+        "middlebury_q_bp2": 2.3860864877994956,
+        "middlebury_q_bp3": 1.7372958451084373,
+        "middlebury_q_epe_px": 0.4322894483804703
+      },
+      "train": {
+        "middlebury_q_bp1": 5.447602919948455,
+        "middlebury_q_bp2": 3.013114717740914,
+        "middlebury_q_bp3": 1.807993357405487,
+        "middlebury_q_epe_px": 0.35065394937992095
+      },
+      "error": null
+    },
+    "FFS_maxdisp256": {
+      "test": {
+        "middlebury_q_bp1": 4.313576883086823,
+        "middlebury_q_bp2": 2.052830994263224,
+        "middlebury_q_bp3": 1.530384999080794,
+        "middlebury_q_epe_px": 0.39694781303405763
+      },
+      "train": {
+        "middlebury_q_bp1": 3.1708978797813456,
+        "middlebury_q_bp2": 1.38873317132627,
+        "middlebury_q_bp3": 0.7891593563505345,
+        "middlebury_q_epe_px": 0.24934553106625876
+      },
+      "error": null
+    },
+    "FFS_up1.1": {
+      "test": {
+        "middlebury_q_bp1": 4.891847586188203,
+        "middlebury_q_bp2": 2.6183007706641392,
+        "middlebury_q_bp3": 1.9571959927556177,
+        "middlebury_q_epe_px": 0.4187826852003733
+      },
+      "train": {
+        "middlebury_q_bp1": 2.9648796442455208,
+        "middlebury_q_bp2": 1.5088835080011758,
+        "middlebury_q_bp3": 1.0241778350233217,
+        "middlebury_q_epe_px": 0.25500006874402364
+      },
+      "error": null
+    },
+    "FFS_up1.2": {
+      "test": {
+        "middlebury_q_bp1": 4.516921634243198,
+        "middlebury_q_bp2": 2.376773874463272,
+        "middlebury_q_bp3": 1.7334260680114009,
+        "middlebury_q_epe_px": 0.37647285759449006
+      },
+      "train": {
+        "middlebury_q_bp1": 2.6501474403919625,
+        "middlebury_q_bp2": 1.2966474031600412,
+        "middlebury_q_bp3": 0.869327585369325,
+        "middlebury_q_epe_px": 0.2380341559648514
+      },
+      "error": null
+    },
+    "FFS_up1.2_iters12": {
+      "test": {
+        "middlebury_q_bp1": 4.541394624772947,
+        "middlebury_q_bp2": 2.328844517797973,
+        "middlebury_q_bp3": 1.7340632212063503,
+        "middlebury_q_epe_px": 0.37429262399673463
+      },
+      "train": {
+        "middlebury_q_bp1": 2.670674949006136,
+        "middlebury_q_bp2": 1.2780415563942553,
+        "middlebury_q_bp3": 0.8606439902858986,
+        "middlebury_q_epe_px": 0.23826040426890055
+      },
+      "error": null
+    },
+    "FFS_up2.0": {
+      "test": {
+        "middlebury_q_bp1": 2.9092731146032134,
+        "middlebury_q_bp2": 1.7349640239163464,
+        "middlebury_q_bp3": 1.3369180140713628,
+        "middlebury_q_epe_px": 0.27742874523003896
+      },
+      "train": {
+        "middlebury_q_bp1": 2.0090630461120145,
+        "middlebury_q_bp2": 0.8467720605778664,
+        "middlebury_q_bp3": 0.51083911889403,
+        "middlebury_q_epe_px": 0.1798324356476466
+      },
+      "error": null
+    },
+    "FFS_vflipTTA": {
+      "test": {
+        "middlebury_q_bp1": 4.713393773041486,
+        "middlebury_q_bp2": 2.2821065787571535,
+        "middlebury_q_bp3": 1.6539723278600422,
+        "middlebury_q_epe_px": 0.3983323166767756
+      },
+      "train": {
+        "middlebury_q_bp1": 3.066310709276486,
+        "middlebury_q_bp2": 1.340450126187695,
+        "middlebury_q_bp3": 0.8021837348100214,
+        "middlebury_q_epe_px": 0.244102077682813
+      },
+      "error": null
+    },
+    "FFS_20-30-48": {
+      "test": {
+        "middlebury_q_bp1": 6.885641172525714,
+        "middlebury_q_bp2": 3.1349761691176354,
+        "middlebury_q_bp3": 2.1403980942041603,
+        "middlebury_q_epe_px": 0.4976323276758194
+      },
+      "train": {
+        "middlebury_q_bp1": 4.440389837756141,
+        "middlebury_q_bp2": 1.9647036745719337,
+        "middlebury_q_bp3": 1.2100205979283771,
+        "middlebury_q_epe_px": 0.31633455455303194
+      },
+      "error": null
+    },
+    "FFS_maxdisp256_iters12": {
+      "test": {
+        "middlebury_q_bp1": 4.408269003540066,
+        "middlebury_q_bp2": 2.059196205456428,
+        "middlebury_q_bp3": 1.5293207297279054,
+        "middlebury_q_epe_px": 0.3961453060309092
+      },
+      "train": {
+        "middlebury_q_bp1": 3.0925867491085293,
+        "middlebury_q_bp2": 1.3674765768624615,
+        "middlebury_q_bp3": 0.7829642277821847,
+        "middlebury_q_epe_px": 0.24792236884435018
+      },
+      "error": null
+    },
+    "FFS_up1.5": {
+      "test": {
+        "middlebury_q_bp1": 3.5949383008615303,
+        "middlebury_q_bp2": 1.9321730682967282,
+        "middlebury_q_bp3": 1.4420687465854585,
+        "middlebury_q_epe_px": 0.3172352910041809
+      },
+      "train": {
+        "middlebury_q_bp1": 1.988021807764391,
+        "middlebury_q_bp2": 0.9275172222640632,
+        "middlebury_q_bp3": 0.627028466234523,
+        "middlebury_q_epe_px": 0.19602327644824982
+      },
+      "error": null
+    },
+    "FFS_20-30-48_up1.5": {
+      "test": {
+        "middlebury_q_bp1": 5.374025885053686,
+        "middlebury_q_bp2": 2.7083713643779146,
+        "middlebury_q_bp3": 1.921764307900664,
+        "middlebury_q_epe_px": 0.4014147728681564
+      },
+      "train": {
+        "middlebury_q_bp1": 3.1386520503140836,
+        "middlebury_q_bp2": 1.5734484262152162,
+        "middlebury_q_bp3": 0.9610695253676592,
+        "middlebury_q_epe_px": 0.2455005317926407
+      },
+      "error": null
+    },
+    "FFS_20-30-48_up2.0": {
+      "test": {
+        "middlebury_q_bp1": 5.054547845251788,
+        "middlebury_q_bp2": 2.6978336583916436,
+        "middlebury_q_bp3": 1.7423863865197082,
+        "middlebury_q_epe_px": 0.34693823556105297
+      },
+      "train": {
+        "middlebury_q_bp1": 2.8183805718906614,
+        "middlebury_q_bp2": 1.7994079398745702,
+        "middlebury_q_bp3": 1.3893933101645393,
+        "middlebury_q_epe_px": 0.2817429309089979
+      },
+      "error": null
+    }
+  }
+}

@@ -13,14 +13,14 @@
           "realtime_capable": 1.0
         },
         "Fast-FoundationStereo": {
-          "middlebury_q_bp1": 100.0,
-          "middlebury_q_bp2": 100.0,
-          "middlebury_q_bp3": 100.0,
-          "middlebury_q_epe_px": 669.6666666666666,
+          "middlebury_q_bp1": 4.341048847953881,
+          "middlebury_q_bp2": 2.0595430819100344,
+          "middlebury_q_bp3": 1.53323185903092,
+          "middlebury_q_epe_px": 0.40047046343485515,
           "params_m": 14.604875,
-          "macs_g": 1000000.0,
-          "gmacs_per_mpix": 1000000.0,
-          "realtime_capable": 0.0
+          "macs_g": 367.13244663526666,
+          "gmacs_per_mpix": 1160.0653235117602,
+          "realtime_capable": 1.0
         }
       }
     }
