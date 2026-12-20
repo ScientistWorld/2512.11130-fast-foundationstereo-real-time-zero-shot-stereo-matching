@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening check rerun after fixing MAC counting (pre-packed weights): budget, official hidden test + train eval, shortcuts, variants through the hidden test."
+notes: "Headroom round 3: screen 13 same-compute resolution-vs-iterations variants on GPU, probe their MACs with the evaluator counter, run in-budget ones that beat the reference on train through the hidden test."

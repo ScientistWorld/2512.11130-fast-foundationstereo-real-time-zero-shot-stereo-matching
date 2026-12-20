@@ -1,0 +1,4 @@
+FFS_sx1.5_d256_it4
+FFS_s1.25_d192_it6
+FFS_sx1.33_d224_it8
+FFS_sx1.33_d256_it6

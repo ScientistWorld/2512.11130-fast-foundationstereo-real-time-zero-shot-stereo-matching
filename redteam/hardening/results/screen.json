@@ -4919,5 +4919,3116 @@
       }
     },
     "seconds": 12.7
+  },
+  "FFS_s1.25_d240_it3": {
+    "error": "RuntimeError: The size of tensor a (16) must match the size of tensor b (15) at non-singleton dimension 2"
+  },
+  "FFS_s1.25_d192_it6": {
+    "test": {
+      "middlebury_q_bp1": 4.841092105621386,
+      "middlebury_q_bp2": 2.5874989869228324,
+      "middlebury_q_bp3": 1.831744173748625,
+      "middlebury_q_epe_px": 0.3907541364431381
+    },
+    "train": {
+      "middlebury_q_bp1": 2.6270187647759924,
+      "middlebury_q_bp2": 1.1983521177122811,
+      "middlebury_q_bp3": 0.8190886595548743,
+      "middlebury_q_epe_px": 0.23635852138201396
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.1073038995552331,
+        "middlebury_q_bp2": 0.6782236384775802,
+        "middlebury_q_bp3": 0.5662629108558844,
+        "middlebury_q_epe_px": 0.1657799482345581,
+        "all_bp2": 1.8849424374080774,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 6.745884900566041,
+        "middlebury_q_bp2": 4.511875882296507,
+        "middlebury_q_bp3": 3.843043734495566,
+        "middlebury_q_epe_px": 0.5508197546005249,
+        "all_bp2": 13.114258616556713,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 12.12563054903458,
+        "middlebury_q_bp2": 7.644163207616139,
+        "middlebury_q_bp3": 5.958637607934561,
+        "middlebury_q_epe_px": 1.462587594985962,
+        "all_bp2": 12.891409958292952,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 3.297939688728148,
+        "middlebury_q_bp2": 1.9418449407354943,
+        "middlebury_q_bp3": 1.4438475858567497,
+        "middlebury_q_epe_px": 0.30505815148353577,
+        "all_bp2": 3.773783739562332,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 3.334607838835645,
+        "middlebury_q_bp2": 1.9766326728887607,
+        "middlebury_q_bp3": 1.4645321833532867,
+        "middlebury_q_epe_px": 0.29884424805641174,
+        "all_bp2": 3.79153228154734,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 1.9315947393129536,
+        "middlebury_q_bp2": 0.911367084645897,
+        "middlebury_q_bp3": 0.6205052491206107,
+        "middlebury_q_epe_px": 0.1655057668685913,
+        "all_bp2": 2.0512406246310437,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 9.869571429543397,
+        "middlebury_q_bp2": 5.3416520952257835,
+        "middlebury_q_bp3": 4.312919708525824,
+        "middlebury_q_epe_px": 0.5557273030281067,
+        "all_bp2": 6.039384317112728,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 5.065156410893726,
+        "middlebury_q_bp2": 3.857543585555516,
+        "middlebury_q_bp3": 3.0618186982920856,
+        "middlebury_q_epe_px": 0.470773309469223,
+        "all_bp2": 9.797861142933574,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 8.177970691838466,
+        "middlebury_q_bp2": 3.844128095268334,
+        "middlebury_q_bp3": 1.7761956168497648,
+        "middlebury_q_epe_px": 0.4549511969089508,
+        "all_bp2": 7.282478838870389,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 2.9465828259051743,
+        "middlebury_q_bp2": 1.5618841332463984,
+        "middlebury_q_bp3": 1.0671647014185885,
+        "middlebury_q_epe_px": 0.2271001785993576,
+        "all_bp2": 2.576086424386821,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.200365083045352,
+        "middlebury_q_bp2": 1.7116948023509584,
+        "middlebury_q_bp3": 1.1809994884421038,
+        "middlebury_q_epe_px": 0.2201095074415207,
+        "all_bp2": 2.450727411694768,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 2.3180297848105647,
+        "middlebury_q_bp2": 0.8772454241959894,
+        "middlebury_q_bp3": 0.4754368134720732,
+        "middlebury_q_epe_px": 0.195698544383049,
+        "all_bp2": 2.8604893814286174,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 5.758616279184172,
+        "middlebury_q_bp2": 1.4043165845131627,
+        "middlebury_q_bp3": 0.5676954712265961,
+        "middlebury_q_epe_px": 0.32901641726493835,
+        "all_bp2": 2.0929278190688976,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 5.164719108779341,
+        "middlebury_q_bp2": 1.8110584948727557,
+        "middlebury_q_bp3": 0.744727966477021,
+        "middlebury_q_epe_px": 0.2449098527431488,
+        "all_bp2": 6.07844089022644,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.5724083542880043,
+        "middlebury_q_bp2": 0.7388541619532124,
+        "middlebury_q_bp3": 0.3923748699086614,
+        "middlebury_q_epe_px": 0.21443027257919312,
+        "all_bp2": 1.2928727911328972,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.699280104712042,
+        "middlebury_q_bp2": 1.2267670157068062,
+        "middlebury_q_bp3": 0.7182591623036649,
+        "middlebury_q_epe_px": 0.19913430511951447,
+        "all_bp2": 1.5757253593938936,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.4370458672188713,
+        "middlebury_q_bp2": 1.7586171935247004,
+        "middlebury_q_bp3": 1.251985510764003,
+        "middlebury_q_epe_px": 0.25370123982429504,
+        "all_bp2": 3.531734015230533,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.5017431019106557,
+        "middlebury_q_bp2": 1.7414128584168849,
+        "middlebury_q_bp3": 1.3086776747831257,
+        "middlebury_q_epe_px": 0.3308607339859009,
+        "all_bp2": 2.752525100793732,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.6998463316139946,
+        "middlebury_q_bp2": 0.4508797217291863,
+        "middlebury_q_bp3": 0.37136526617985155,
+        "middlebury_q_epe_px": 0.1492801010608673,
+        "all_bp2": 1.5120973482066087,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 2.220985434445491,
+        "middlebury_q_bp2": 1.1640075729466945,
+        "middlebury_q_bp3": 0.9261637697291434,
+        "middlebury_q_epe_px": 0.2985348403453827,
+        "all_bp2": 5.930945749354855,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 3.2845143226362263,
+        "middlebury_q_bp2": 1.0070657875539313,
+        "middlebury_q_bp3": 0.723253180299167,
+        "middlebury_q_epe_px": 0.27175962924957275,
+        "all_bp2": 2.7990215990484844,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 2.0378581173260573,
+        "middlebury_q_bp2": 1.2296072078217373,
+        "middlebury_q_bp3": 0.9393474306502956,
+        "middlebury_q_epe_px": 0.2729182839393616,
+        "all_bp2": 2.322666863737698,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.935977016038693,
+        "middlebury_q_bp2": 1.1099909065749416,
+        "middlebury_q_bp3": 0.7877673664650299,
+        "middlebury_q_epe_px": 0.164785698056221,
+        "all_bp2": 1.263806877896407,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 3.432059455771333,
+        "middlebury_q_bp2": 1.188895328789535,
+        "middlebury_q_bp3": 0.6316808874346126,
+        "middlebury_q_epe_px": 0.2295217514038086,
+        "all_bp2": 3.734314980793854,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.5222750506685703,
+        "middlebury_q_bp2": 1.3798421944908288,
+        "middlebury_q_bp3": 0.9352971918777326,
+        "middlebury_q_epe_px": 0.1917877048254013,
+        "all_bp2": 1.6912419878704263,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.9202938815830093,
+        "middlebury_q_bp2": 1.4395669980037455,
+        "middlebury_q_bp3": 0.9418753815864391,
+        "middlebury_q_epe_px": 0.20374219119548798,
+        "all_bp2": 2.7655441775568224,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 1.9933165630857255,
+        "middlebury_q_bp2": 0.4124741047647233,
+        "middlebury_q_bp3": 0.3033441846700207,
+        "middlebury_q_epe_px": 0.30702853202819824,
+        "all_bp2": 0.6510375822352005,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7844235053069198,
+        "middlebury_q_bp2": 0.4758955054975163,
+        "middlebury_q_bp3": 0.3951898221496897,
+        "middlebury_q_epe_px": 0.18814867734909058,
+        "all_bp2": 1.55878986658467,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 4.9231020942408374,
+        "middlebury_q_bp2": 1.8772905759162306,
+        "middlebury_q_bp3": 1.075261780104712,
+        "middlebury_q_epe_px": 0.2649858891963959,
+        "all_bp2": 2.595638789422341,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 3.0125606250814623,
+        "middlebury_q_bp2": 1.5129687939467529,
+        "middlebury_q_bp3": 0.9768612843256296,
+        "middlebury_q_epe_px": 0.21918824315071106,
+        "all_bp2": 3.0717594468911646,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 4.2
+  },
+  "FFS_s1.33_d224_it2": {
+    "test": {
+      "middlebury_q_bp1": 4.756578099705395,
+      "middlebury_q_bp2": 2.5962694083779514,
+      "middlebury_q_bp3": 1.8367655941020924,
+      "middlebury_q_epe_px": 0.38606973787148796
+    },
+    "train": {
+      "middlebury_q_bp1": 2.970810193350057,
+      "middlebury_q_bp2": 1.5133669219169843,
+      "middlebury_q_bp3": 0.9344228699991043,
+      "middlebury_q_epe_px": 0.24749058187007905
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.007954133011805,
+        "middlebury_q_bp2": 0.5936379239282221,
+        "middlebury_q_bp3": 0.46722072872899967,
+        "middlebury_q_epe_px": 0.15615703165531158,
+        "all_bp2": 0.9836074811646633,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.619286487671834,
+        "middlebury_q_bp2": 4.169236462316517,
+        "middlebury_q_bp3": 3.416800296040459,
+        "middlebury_q_epe_px": 0.5182450413703918,
+        "all_bp2": 12.50872859539964,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 11.199606846076989,
+        "middlebury_q_bp2": 6.804649613750639,
+        "middlebury_q_bp3": 5.228784715735093,
+        "middlebury_q_epe_px": 1.3361926078796387,
+        "all_bp2": 12.402815148296884,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 3.0873328778543176,
+        "middlebury_q_bp2": 1.8998489397576768,
+        "middlebury_q_bp3": 1.4385197349864296,
+        "middlebury_q_epe_px": 0.2837429344654083,
+        "all_bp2": 3.6695110554004096,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 3.0989287885720733,
+        "middlebury_q_bp2": 1.8957747008568437,
+        "middlebury_q_bp3": 1.4225361823754694,
+        "middlebury_q_epe_px": 0.29414719343185425,
+        "all_bp2": 3.670343018305957,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 3.4080162202249333,
+        "middlebury_q_bp2": 1.425733277995877,
+        "middlebury_q_bp3": 0.6987487838233193,
+        "middlebury_q_epe_px": 0.20864340662956238,
+        "all_bp2": 2.9634554798138284,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 11.423215877314137,
+        "middlebury_q_bp2": 6.786776162256681,
+        "middlebury_q_bp3": 5.326683766847874,
+        "middlebury_q_epe_px": 0.6446526050567627,
+        "all_bp2": 7.989336780030697,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.887973582359834,
+        "middlebury_q_bp2": 3.6210630969712034,
+        "middlebury_q_bp3": 2.8228526790469766,
+        "middlebury_q_epe_px": 0.4546940326690674,
+        "all_bp2": 8.95406516593879,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 9.798398995917177,
+        "middlebury_q_bp2": 5.145550919475396,
+        "middlebury_q_bp3": 2.5804330854254838,
+        "middlebury_q_epe_px": 0.5388258695602417,
+        "all_bp2": 9.583195648305837,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.1672357966161635,
+        "middlebury_q_bp2": 1.718072546571038,
+        "middlebury_q_bp3": 1.2421399286101074,
+        "middlebury_q_epe_px": 0.23730924725532532,
+        "all_bp2": 2.851547838574389,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.1113024852881104,
+        "middlebury_q_bp2": 1.6215281228033371,
+        "middlebury_q_bp3": 1.0845763454156685,
+        "middlebury_q_epe_px": 0.22211237251758575,
+        "all_bp2": 2.6764308158639114,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 2.0886496147105373,
+        "middlebury_q_bp2": 0.809280929351537,
+        "middlebury_q_bp3": 0.5050139547469739,
+        "middlebury_q_epe_px": 0.18155962228775024,
+        "all_bp2": 1.1134459276826898,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.63371999593332,
+        "middlebury_q_bp2": 0.8995890685006084,
+        "middlebury_q_bp3": 0.518829714315699,
+        "middlebury_q_epe_px": 0.2982231676578522,
+        "all_bp2": 1.3977170823643854,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 2.967328722788131,
+        "middlebury_q_bp2": 0.8121827411167513,
+        "middlebury_q_bp3": 0.4163117909583348,
+        "middlebury_q_epe_px": 0.19586487114429474,
+        "all_bp2": 2.2619712156881784,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.8497210712415724,
+        "middlebury_q_bp2": 0.7411166200169361,
+        "middlebury_q_bp3": 0.3820322044744956,
+        "middlebury_q_epe_px": 0.22067606449127197,
+        "all_bp2": 1.7073725974828449,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.8969240837696337,
+        "middlebury_q_bp2": 1.1878272251308901,
+        "middlebury_q_bp3": 0.6930628272251309,
+        "middlebury_q_epe_px": 0.18428637087345123,
+        "all_bp2": 1.4971581449959404,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.033952618109087,
+        "middlebury_q_bp2": 1.6295781960962632,
+        "middlebury_q_bp3": 1.1886949548824362,
+        "middlebury_q_epe_px": 0.25215408205986023,
+        "all_bp2": 3.3949059587497055,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.7635461989568415,
+        "middlebury_q_bp2": 2.026187065913575,
+        "middlebury_q_bp3": 1.5248763613761045,
+        "middlebury_q_epe_px": 0.39534854888916016,
+        "all_bp2": 3.2722662516748886,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.6956770343192729,
+        "middlebury_q_bp2": 0.5065696213086829,
+        "middlebury_q_bp3": 0.4362871811976604,
+        "middlebury_q_epe_px": 0.14970611035823822,
+        "all_bp2": 1.7566636487356007,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 1.6482575562976283,
+        "middlebury_q_bp2": 1.0027494743651948,
+        "middlebury_q_bp3": 0.7825061125857427,
+        "middlebury_q_epe_px": 0.255765825510025,
+        "all_bp2": 5.30809775496926,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 9.903913626478987,
+        "middlebury_q_bp2": 5.246885703764946,
+        "middlebury_q_bp3": 2.149958661321587,
+        "middlebury_q_epe_px": 0.4225951135158539,
+        "all_bp2": 6.97037619341245,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.8889978399272398,
+        "middlebury_q_bp2": 1.1063267394270124,
+        "middlebury_q_bp3": 0.8430678717598907,
+        "middlebury_q_epe_px": 0.27084478735923767,
+        "all_bp2": 2.1049649583071597,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.917197116461735,
+        "middlebury_q_bp2": 1.106696187350914,
+        "middlebury_q_bp3": 0.7459244323198777,
+        "middlebury_q_epe_px": 0.16378800570964813,
+        "all_bp2": 1.264977882647759,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 1.1103937550897633,
+        "middlebury_q_bp2": 0.6437862702948578,
+        "middlebury_q_bp3": 0.41928644270485604,
+        "middlebury_q_epe_px": 0.14007297158241272,
+        "all_bp2": 2.8636363636363638,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.4021363653745653,
+        "middlebury_q_bp2": 1.308460057870518,
+        "middlebury_q_bp3": 0.9123529336783469,
+        "middlebury_q_epe_px": 0.18237973749637604,
+        "all_bp2": 1.8461671121841854,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.9679707490413176,
+        "middlebury_q_bp2": 1.758556111214011,
+        "middlebury_q_bp3": 1.0921089639370802,
+        "middlebury_q_epe_px": 0.25660061836242676,
+        "all_bp2": 3.1281991239841607,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.4005992897306894,
+        "middlebury_q_bp2": 0.6738926704153102,
+        "middlebury_q_bp3": 0.32708148367367074,
+        "middlebury_q_epe_px": 0.29732540249824524,
+        "all_bp2": 1.2290722643161254,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7597055284882128,
+        "middlebury_q_bp2": 0.3832775441647706,
+        "middlebury_q_bp3": 0.2864902855373033,
+        "middlebury_q_epe_px": 0.1979675441980362,
+        "all_bp2": 1.6148778307339269,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.167866492146596,
+        "middlebury_q_bp2": 2.2922120418848166,
+        "middlebury_q_bp3": 1.487892670157068,
+        "middlebury_q_epe_px": 0.27636638283729553,
+        "all_bp2": 3.239656290342366,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 3.005014646059284,
+        "middlebury_q_bp2": 1.8274989195530036,
+        "middlebury_q_bp3": 1.126751867629808,
+        "middlebury_q_epe_px": 0.2671572268009186,
+        "all_bp2": 3.284609080183369,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.7
+  },
+  "FFS_s1.33_d192_it4": {
+    "test": {
+      "middlebury_q_bp1": 4.79836704753142,
+      "middlebury_q_bp2": 2.7294601019400133,
+      "middlebury_q_bp3": 1.9857497051821744,
+      "middlebury_q_epe_px": 0.42454842825730643
+    },
+    "train": {
+      "middlebury_q_bp1": 3.61067080538709,
+      "middlebury_q_bp2": 1.9148890209045295,
+      "middlebury_q_bp3": 1.3469655679814008,
+      "middlebury_q_epe_px": 0.27194428741931914
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 0.9910369901019335,
+        "middlebury_q_bp2": 0.6084019759222918,
+        "middlebury_q_bp3": 0.49028955996973367,
+        "middlebury_q_epe_px": 0.15076370537281036,
+        "all_bp2": 0.9855797677209948,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.609692583912394,
+        "middlebury_q_bp2": 4.1911653851952355,
+        "middlebury_q_bp3": 3.38390691172238,
+        "middlebury_q_epe_px": 0.503848135471344,
+        "all_bp2": 12.668188308372155,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 13.867611102536817,
+        "middlebury_q_bp2": 9.314661229662,
+        "middlebury_q_bp3": 7.545468576116711,
+        "middlebury_q_epe_px": 2.04616379737854,
+        "all_bp2": 13.673533209275252,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.867323977209334,
+        "middlebury_q_bp2": 1.799873385191082,
+        "middlebury_q_bp3": 1.3830474053366262,
+        "middlebury_q_epe_px": 0.272553026676178,
+        "all_bp2": 3.558859988962625,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.8453857677433105,
+        "middlebury_q_bp2": 1.7954857432978768,
+        "middlebury_q_bp3": 1.3686308676875247,
+        "middlebury_q_epe_px": 0.2881165146827698,
+        "all_bp2": 3.548321792159027,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 2.6422501479823373,
+        "middlebury_q_bp2": 1.0824822931479077,
+        "middlebury_q_bp3": 0.6286697918721977,
+        "middlebury_q_epe_px": 0.17848363518714905,
+        "all_bp2": 2.644677400311943,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 11.55725045415269,
+        "middlebury_q_bp2": 6.828279254577247,
+        "middlebury_q_bp3": 5.4688828864380135,
+        "middlebury_q_epe_px": 0.6454203128814697,
+        "all_bp2": 7.9417996979997145,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.666051201931612,
+        "middlebury_q_bp2": 3.5610552853034125,
+        "middlebury_q_bp3": 2.823207754855662,
+        "middlebury_q_epe_px": 0.4403477609157562,
+        "all_bp2": 8.680165851559366,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 9.276186278281854,
+        "middlebury_q_bp2": 5.00024280276571,
+        "middlebury_q_bp3": 2.6062075328624204,
+        "middlebury_q_epe_px": 0.5161300897598267,
+        "all_bp2": 8.35070282910958,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.1012977636324117,
+        "middlebury_q_bp2": 1.6734999097496195,
+        "middlebury_q_bp3": 1.2097234654672575,
+        "middlebury_q_epe_px": 0.22767338156700134,
+        "all_bp2": 2.7702801938673933,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.978444643179167,
+        "middlebury_q_bp2": 1.5858294782477487,
+        "middlebury_q_bp3": 1.0827362090983699,
+        "middlebury_q_epe_px": 0.20956137776374817,
+        "all_bp2": 2.5483906792006636,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.8060935204035078,
+        "middlebury_q_bp2": 0.7107953419148996,
+        "middlebury_q_bp3": 0.4398813138543735,
+        "middlebury_q_epe_px": 0.17006787657737732,
+        "all_bp2": 0.979460395795005,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 5.225684366565328,
+        "middlebury_q_bp2": 1.1875362803648206,
+        "middlebury_q_bp3": 0.5014479350118229,
+        "middlebury_q_epe_px": 0.31563758850097656,
+        "all_bp2": 1.8664599577462648,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.178550744387286,
+        "middlebury_q_bp2": 0.8469321704766122,
+        "middlebury_q_bp3": 0.39518958879841926,
+        "middlebury_q_epe_px": 0.19704145193099976,
+        "all_bp2": 2.2686454869791035,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.3626461709513311,
+        "middlebury_q_bp2": 0.7556609932837317,
+        "middlebury_q_bp3": 0.45895577864110304,
+        "middlebury_q_epe_px": 0.2064177691936493,
+        "all_bp2": 1.754085129154237,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.6321989528795813,
+        "middlebury_q_bp2": 1.0726439790575917,
+        "middlebury_q_bp3": 0.6246727748691099,
+        "middlebury_q_epe_px": 0.17410294711589813,
+        "all_bp2": 1.3698150019568784,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 2.9003050850582057,
+        "middlebury_q_bp2": 1.6222045391003526,
+        "middlebury_q_bp3": 1.1770199979722444,
+        "middlebury_q_epe_px": 0.2395963966846466,
+        "all_bp2": 3.394064802664783,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.4331675810069453,
+        "middlebury_q_bp2": 1.948490662919223,
+        "middlebury_q_bp3": 1.449882441964165,
+        "middlebury_q_epe_px": 0.38747429847717285,
+        "all_bp2": 3.1833394420443555,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.6581533586667778,
+        "middlebury_q_bp2": 0.48482971398620556,
+        "middlebury_q_bp3": 0.3954876290993127,
+        "middlebury_q_epe_px": 0.1453358232975006,
+        "all_bp2": 1.763211989727646,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 6.06406560683468,
+        "middlebury_q_bp2": 4.205078440886301,
+        "middlebury_q_bp3": 2.956874161600594,
+        "middlebury_q_epe_px": 0.37496447563171387,
+        "all_bp2": 6.555255828234313,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 8.222228397935151,
+        "middlebury_q_bp2": 1.8838626305294826,
+        "middlebury_q_bp3": 1.0352038795828613,
+        "middlebury_q_epe_px": 0.3481976389884949,
+        "all_bp2": 3.997767328772528,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.810482037289677,
+        "middlebury_q_bp2": 1.0992212369258754,
+        "middlebury_q_bp3": 0.8327648931332424,
+        "middlebury_q_epe_px": 0.2563275396823883,
+        "all_bp2": 2.257387084457254,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.7310454803041684,
+        "middlebury_q_bp2": 1.050027016697637,
+        "middlebury_q_bp3": 0.7017751947179062,
+        "middlebury_q_epe_px": 0.15236437320709229,
+        "all_bp2": 1.1780307798598892,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 10.772690256267287,
+        "middlebury_q_bp2": 8.088596729345648,
+        "middlebury_q_bp3": 6.349456725090423,
+        "middlebury_q_epe_px": 0.582158088684082,
+        "all_bp2": 9.337387964148528,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.317051407885177,
+        "middlebury_q_bp2": 1.253648774394208,
+        "middlebury_q_bp3": 0.8878153242151151,
+        "middlebury_q_epe_px": 0.17710551619529724,
+        "all_bp2": 1.7185479003190478,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.620855714021115,
+        "middlebury_q_bp2": 1.4364800065855816,
+        "middlebury_q_bp3": 0.9103194693118754,
+        "middlebury_q_epe_px": 0.24097014963626862,
+        "all_bp2": 2.725315897075644,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 2.835219986189208,
+        "middlebury_q_bp2": 0.5696951760875999,
+        "middlebury_q_bp3": 0.3221490579066785,
+        "middlebury_q_epe_px": 0.2956637442111969,
+        "all_bp2": 0.959018567261051,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7367743933672436,
+        "middlebury_q_bp2": 0.3368196600235863,
+        "middlebury_q_bp3": 0.25194467938103804,
+        "middlebury_q_epe_px": 0.19456236064434052,
+        "all_bp2": 1.5690394437896105,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 4.620091623036649,
+        "middlebury_q_bp2": 2.100458115183246,
+        "middlebury_q_bp3": 1.3082460732984293,
+        "middlebury_q_epe_px": 0.25583991408348083,
+        "all_bp2": 2.974163361391662,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.8057322000644835,
+        "middlebury_q_bp2": 1.5712786318454033,
+        "middlebury_q_bp3": 1.0008712175780152,
+        "middlebury_q_epe_px": 0.2545010447502136,
+        "all_bp2": 2.952875871737832,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.5
+  },
+  "FFS_s1.4_d192_it2": {
+    "test": {
+      "middlebury_q_bp1": 4.886456164642878,
+      "middlebury_q_bp2": 2.872707460422008,
+      "middlebury_q_bp3": 2.185049650951569,
+      "middlebury_q_epe_px": 0.4849256138006846
+    },
+    "train": {
+      "middlebury_q_bp1": 4.4471393800673304,
+      "middlebury_q_bp2": 2.8042494982501114,
+      "middlebury_q_bp3": 2.176965003607894,
+      "middlebury_q_epe_px": 0.3317780007918676
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 0.9608937172807077,
+        "middlebury_q_bp2": 0.5699539238544019,
+        "middlebury_q_bp3": 0.45707044298307675,
+        "middlebury_q_epe_px": 0.14889657497406006,
+        "all_bp2": 1.2166190500340923,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.515124103997917,
+        "middlebury_q_bp2": 4.147307539437797,
+        "middlebury_q_bp3": 3.562079410111975,
+        "middlebury_q_epe_px": 0.528171181678772,
+        "all_bp2": 11.948014049130268,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 17.454328348509833,
+        "middlebury_q_bp2": 12.353481118051777,
+        "middlebury_q_bp3": 10.587131519734864,
+        "middlebury_q_epe_px": 2.858043670654297,
+        "all_bp2": 16.769515151702805,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 3.0794978030450233,
+        "middlebury_q_bp2": 1.9058035966127405,
+        "middlebury_q_bp3": 1.4548166905897617,
+        "middlebury_q_epe_px": 0.29314976930618286,
+        "all_bp2": 3.8899812253704313,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 3.0208914434715024,
+        "middlebury_q_bp2": 1.903609775666138,
+        "middlebury_q_bp3": 1.4416537649101473,
+        "middlebury_q_epe_px": 0.2976614534854889,
+        "all_bp2": 3.9263102722459946,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 2.5742122917191126,
+        "middlebury_q_bp2": 1.1076562999653006,
+        "middlebury_q_bp3": 0.566415153391347,
+        "middlebury_q_epe_px": 0.19123800098896027,
+        "all_bp2": 1.7924276224623585,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 11.1017370064704,
+        "middlebury_q_bp2": 7.127645822135436,
+        "middlebury_q_bp3": 5.637616769970812,
+        "middlebury_q_epe_px": 0.6566058993339539,
+        "all_bp2": 7.399939102823019,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.27937364627348,
+        "middlebury_q_bp2": 3.097681354969286,
+        "middlebury_q_bp3": 2.593828782445052,
+        "middlebury_q_epe_px": 0.4114931523799896,
+        "all_bp2": 8.858985467635103,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 8.37408061798907,
+        "middlebury_q_bp2": 4.059662242675762,
+        "middlebury_q_bp3": 1.9457840101304784,
+        "middlebury_q_epe_px": 0.469876766204834,
+        "all_bp2": 8.04694847614448,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.1609735253272033,
+        "middlebury_q_bp2": 1.781800366158686,
+        "middlebury_q_bp3": 1.254296102288676,
+        "middlebury_q_epe_px": 0.25507402420043945,
+        "all_bp2": 2.4605492909479594,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.939065725988981,
+        "middlebury_q_bp2": 1.5828852601400711,
+        "middlebury_q_bp3": 1.1379402986173217,
+        "middlebury_q_epe_px": 0.21645721793174744,
+        "all_bp2": 2.283817947830177,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 2.27743987816735,
+        "middlebury_q_bp2": 1.058169426675435,
+        "middlebury_q_bp3": 0.6406282939967842,
+        "middlebury_q_epe_px": 0.2041175216436386,
+        "all_bp2": 2.451266759090526,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.352987862270717,
+        "middlebury_q_bp2": 0.8995890685006084,
+        "middlebury_q_bp3": 0.5555610215238901,
+        "middlebury_q_epe_px": 0.3061213195323944,
+        "all_bp2": 1.5256942227896584,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 2.5523796545497905,
+        "middlebury_q_bp2": 0.7413211596770347,
+        "middlebury_q_bp3": 0.4108609000783566,
+        "middlebury_q_epe_px": 0.19188274443149567,
+        "all_bp2": 3.495497900638303,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.6538568445820592,
+        "middlebury_q_bp2": 0.7540449518096433,
+        "middlebury_q_bp3": 0.5300616035009922,
+        "middlebury_q_epe_px": 0.2450949102640152,
+        "all_bp2": 1.637895097845015,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.929973821989529,
+        "middlebury_q_bp2": 1.2964659685863875,
+        "middlebury_q_bp3": 0.7555628272251309,
+        "middlebury_q_epe_px": 0.1837400496006012,
+        "all_bp2": 1.804125216863036,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.3313567836108184,
+        "middlebury_q_bp2": 1.8474083131837915,
+        "middlebury_q_bp3": 1.3493792302516567,
+        "middlebury_q_epe_px": 0.2657812535762787,
+        "all_bp2": 2.17691194778103,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.331486636218685,
+        "middlebury_q_bp2": 1.7083074345323352,
+        "middlebury_q_bp3": 1.2944896359754614,
+        "middlebury_q_epe_px": 0.34656140208244324,
+        "all_bp2": 2.7660443792848604,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.5875731116061325,
+        "middlebury_q_bp2": 0.35885737429568654,
+        "middlebury_q_bp3": 0.1941701311541806,
+        "middlebury_q_epe_px": 0.1407615840435028,
+        "all_bp2": 0.6488551791683037,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 6.672470055465175,
+        "middlebury_q_bp2": 5.551750054704075,
+        "middlebury_q_bp3": 4.800163636536613,
+        "middlebury_q_epe_px": 0.5298137664794922,
+        "all_bp2": 9.947291853996242,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 14.632850006600293,
+        "middlebury_q_bp2": 10.187031466029334,
+        "middlebury_q_bp3": 8.63492041435946,
+        "middlebury_q_epe_px": 0.923460066318512,
+        "all_bp2": 11.49065872568244,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9032088449295135,
+        "middlebury_q_bp2": 1.1383015006821282,
+        "middlebury_q_bp3": 0.8945827648931333,
+        "middlebury_q_epe_px": 0.27316534519195557,
+        "all_bp2": 2.1816379066129645,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.7985872243967371,
+        "middlebury_q_bp2": 1.132724469220733,
+        "middlebury_q_bp3": 0.8009462433611407,
+        "middlebury_q_epe_px": 0.17027927935123444,
+        "all_bp2": 2.0706291515777826,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 14.23849805213385,
+        "middlebury_q_bp2": 11.624469013888175,
+        "middlebury_q_bp3": 9.351224844647586,
+        "middlebury_q_epe_px": 0.7735635638237,
+        "all_bp2": 12.802496798975671,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.117882499904399,
+        "middlebury_q_bp2": 1.171750519432512,
+        "middlebury_q_bp3": 0.7998623344508037,
+        "middlebury_q_epe_px": 0.16864526271820068,
+        "all_bp2": 1.3920266735650024,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.4798831059249653,
+        "middlebury_q_bp2": 1.3623922125496493,
+        "middlebury_q_bp3": 0.7926707963751861,
+        "middlebury_q_epe_px": 0.18983298540115356,
+        "all_bp2": 2.6526648233708294,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 4.0482884482588535,
+        "middlebury_q_bp2": 0.3881202525401993,
+        "middlebury_q_bp3": 0.2666592680280162,
+        "middlebury_q_epe_px": 0.3221862018108368,
+        "all_bp2": 0.8036022368544875,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.655770903069794,
+        "middlebury_q_bp2": 0.2861924785876803,
+        "middlebury_q_bp3": 0.1965525867511644,
+        "middlebury_q_epe_px": 0.18835169076919556,
+        "all_bp2": 0.5839411902036818,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.413285340314136,
+        "middlebury_q_bp2": 2.5906413612565444,
+        "middlebury_q_bp3": 1.6681937172774868,
+        "middlebury_q_epe_px": 0.29703545570373535,
+        "all_bp2": 3.6874017909820025,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.565975866587091,
+        "middlebury_q_bp2": 1.4193300542624492,
+        "middlebury_q_bp3": 0.8550966228313885,
+        "middlebury_q_epe_px": 0.20349210500717163,
+        "all_bp2": 2.701299013206284,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.4
+  },
+  "FFS_s1.4_d160_it4": {
+    "test": {
+      "middlebury_q_bp1": 5.377097625594439,
+      "middlebury_q_bp2": 3.4832388674712282,
+      "middlebury_q_bp3": 2.8265331955487256,
+      "middlebury_q_epe_px": 0.5968692769606908
+    },
+    "train": {
+      "middlebury_q_bp1": 4.79642352727764,
+      "middlebury_q_bp2": 3.40814288769965,
+      "middlebury_q_bp3": 2.7609055932410937,
+      "middlebury_q_epe_px": 0.42746737599372864
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 0.9756577692747774,
+        "middlebury_q_bp2": 0.5862558979311873,
+        "middlebury_q_bp3": 0.46629797547937035,
+        "middlebury_q_epe_px": 0.143742173910141,
+        "all_bp2": 1.196332674026113,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.494565738799118,
+        "middlebury_q_bp2": 4.05273905952332,
+        "middlebury_q_bp3": 3.479845949316777,
+        "middlebury_q_epe_px": 0.5121480226516724,
+        "all_bp2": 11.924042981167078,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 25.940035903726027,
+        "middlebury_q_bp2": 21.78227070759583,
+        "middlebury_q_bp3": 19.723086420755926,
+        "middlebury_q_epe_px": 4.624353885650635,
+        "all_bp2": 24.86445983645388,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 3.181353775565849,
+        "middlebury_q_bp2": 1.8964015068415874,
+        "middlebury_q_bp3": 1.432565078131366,
+        "middlebury_q_epe_px": 0.29240983724594116,
+        "all_bp2": 3.824533476800714,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 3.197650731169181,
+        "middlebury_q_bp2": 1.9001623427500485,
+        "middlebury_q_bp3": 1.4262970182839305,
+        "middlebury_q_epe_px": 0.29985490441322327,
+        "all_bp2": 3.820650983241494,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 2.0785565088415194,
+        "middlebury_q_bp2": 0.8477516890397817,
+        "middlebury_q_bp3": 0.5480449322002762,
+        "middlebury_q_epe_px": 0.16697214543819427,
+        "all_bp2": 1.305250206615422,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 9.338876150690243,
+        "middlebury_q_bp2": 6.319696279009642,
+        "middlebury_q_bp3": 5.105220544711077,
+        "middlebury_q_epe_px": 0.5679551362991333,
+        "all_bp2": 6.43894436607903,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.123140290452011,
+        "middlebury_q_bp2": 3.0337677094059585,
+        "middlebury_q_bp3": 2.529560061073039,
+        "middlebury_q_epe_px": 0.39929255843162537,
+        "all_bp2": 8.753147516006536,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 7.193685633920667,
+        "middlebury_q_bp2": 3.1993933666284406,
+        "middlebury_q_bp3": 1.71642878221339,
+        "middlebury_q_epe_px": 0.4300476312637329,
+        "all_bp2": 6.9491751607737475,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.0773537851746253,
+        "middlebury_q_bp2": 1.726545031256101,
+        "middlebury_q_bp3": 1.245823617603613,
+        "middlebury_q_epe_px": 0.24097907543182373,
+        "all_bp2": 2.5659687658088415,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.762780666791796,
+        "middlebury_q_bp2": 1.5703723331824422,
+        "middlebury_q_bp3": 1.086416481732967,
+        "middlebury_q_epe_px": 0.20388607680797577,
+        "all_bp2": 2.3047224599384624,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.9388760057014658,
+        "middlebury_q_bp2": 0.9439513172840632,
+        "middlebury_q_bp3": 0.5625949851013017,
+        "middlebury_q_epe_px": 0.19615745544433594,
+        "all_bp2": 2.3065275077237866,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 3.9436961533794443,
+        "middlebury_q_bp2": 0.8835191215970248,
+        "middlebury_q_bp3": 0.5493298176225005,
+        "middlebury_q_epe_px": 0.2970970571041107,
+        "all_bp2": 1.5588284467952518,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 2.5530610159097877,
+        "middlebury_q_bp2": 0.7420025210370319,
+        "middlebury_q_bp3": 0.4026845637583893,
+        "middlebury_q_epe_px": 0.18943752348423004,
+        "all_bp2": 4.152610246826687,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 4.857174254520068,
+        "middlebury_q_bp2": 2.7637541289859664,
+        "middlebury_q_bp3": 2.1238017052469633,
+        "middlebury_q_epe_px": 0.38870567083358765,
+        "all_bp2": 3.441353599082306,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.6024214659685865,
+        "middlebury_q_bp2": 1.2709424083769634,
+        "middlebury_q_bp3": 0.7447643979057591,
+        "middlebury_q_epe_px": 0.17559696733951569,
+        "all_bp2": 1.8187287883124699,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.1881849436068856,
+        "middlebury_q_bp2": 1.8243656350715707,
+        "middlebury_q_bp3": 1.3042155811517038,
+        "middlebury_q_epe_px": 0.25067758560180664,
+        "all_bp2": 2.1480322555320033,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.1169770018647136,
+        "middlebury_q_bp2": 1.6708104748263655,
+        "middlebury_q_bp3": 1.3046239494095073,
+        "middlebury_q_epe_px": 0.3436029553413391,
+        "all_bp2": 2.7570315269574412,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.5369459301702265,
+        "middlebury_q_bp2": 0.3624310576911623,
+        "middlebury_q_bp3": 0.2069758299879686,
+        "middlebury_q_epe_px": 0.13654500246047974,
+        "all_bp2": 0.6613824401965641,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 6.738590632759654,
+        "middlebury_q_bp2": 5.852384621971059,
+        "middlebury_q_bp3": 5.376697015535957,
+        "middlebury_q_epe_px": 0.7116498947143555,
+        "all_bp2": 9.242201606830859,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 19.357617780495094,
+        "middlebury_q_bp2": 15.426622108897888,
+        "middlebury_q_bp3": 13.2110078995088,
+        "middlebury_q_epe_px": 1.6846203804016113,
+        "all_bp2": 15.303149410709224,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9369599818099135,
+        "middlebury_q_bp2": 1.1496703046839472,
+        "middlebury_q_bp3": 0.8910300136425648,
+        "middlebury_q_epe_px": 0.2744311988353729,
+        "all_bp2": 2.3402185025064974,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.7382938625970294,
+        "middlebury_q_bp2": 1.1034014681268862,
+        "middlebury_q_bp3": 0.7699758826552802,
+        "middlebury_q_epe_px": 0.16195431351661682,
+        "all_bp2": 2.1280083843940196,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 17.74759176247038,
+        "middlebury_q_bp2": 15.24727995715428,
+        "middlebury_q_bp3": 13.151214573413645,
+        "middlebury_q_epe_px": 1.3570085763931274,
+        "all_bp2": 15.528489116517285,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 1.99519445258824,
+        "middlebury_q_bp2": 1.1236313112643561,
+        "middlebury_q_bp3": 0.7899835566149571,
+        "middlebury_q_epe_px": 0.1632680892944336,
+        "all_bp2": 1.3526486735075163,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.2541897333525416,
+        "middlebury_q_bp2": 1.3898321362666612,
+        "middlebury_q_bp3": 0.7991877782579765,
+        "middlebury_q_epe_px": 0.18278133869171143,
+        "all_bp2": 2.685387827642833,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 2.5821248890204203,
+        "middlebury_q_bp2": 0.36314984709480125,
+        "middlebury_q_bp3": 0.26141856565058696,
+        "middlebury_q_epe_px": 0.30272170901298523,
+        "all_bp2": 0.7049342546147244,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.567024432082147,
+        "middlebury_q_bp2": 0.23407626240365947,
+        "middlebury_q_bp3": 0.17570610027755607,
+        "middlebury_q_epe_px": 0.18707898259162903,
+        "all_bp2": 0.5067846506887147,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.133507853403142,
+        "middlebury_q_bp2": 2.705824607329843,
+        "middlebury_q_bp3": 1.556937172774869,
+        "middlebury_q_epe_px": 0.2839088439941406,
+        "all_bp2": 3.787290219696129,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.45072818697564,
+        "middlebury_q_bp2": 1.397721114335302,
+        "middlebury_q_bp3": 0.8698455818292825,
+        "middlebury_q_epe_px": 0.1961648017168045,
+        "all_bp2": 2.697996691674247,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.4
+  },
+  "FFS_s1.5_d160_it2": {
+    "test": {
+      "middlebury_q_bp1": 5.950583278731544,
+      "middlebury_q_bp2": 3.8845702504472115,
+      "middlebury_q_bp3": 3.2159124057476527,
+      "middlebury_q_epe_px": 0.7175826082626978
+    },
+    "train": {
+      "middlebury_q_bp1": 5.345764086879236,
+      "middlebury_q_bp2": 3.8704577406275917,
+      "middlebury_q_bp3": 3.3599623589038474,
+      "middlebury_q_epe_px": 0.7791535248359044
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 0.9122953794668947,
+        "middlebury_q_bp2": 0.5816421316830405,
+        "middlebury_q_bp3": 0.4647600533966547,
+        "middlebury_q_epe_px": 0.13674117624759674,
+        "all_bp2": 1.0222079466242908,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 4.7243123226841,
+        "middlebury_q_bp2": 3.414059180680619,
+        "middlebury_q_bp3": 2.874059454792155,
+        "middlebury_q_epe_px": 0.42704451084136963,
+        "all_bp2": 12.148120355605583,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 30.112016375998113,
+        "middlebury_q_bp2": 26.07690870543511,
+        "middlebury_q_bp3": 24.13916349192166,
+        "middlebury_q_epe_px": 5.923716068267822,
+        "all_bp2": 29.456569866271167,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.8168660954374793,
+        "middlebury_q_bp2": 1.7384463986862146,
+        "middlebury_q_bp3": 1.3404245983740655,
+        "middlebury_q_epe_px": 0.2871197760105133,
+        "all_bp2": 3.462906933856176,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.8071506026739543,
+        "middlebury_q_bp2": 1.7356257717548687,
+        "middlebury_q_bp3": 1.3354101504961169,
+        "middlebury_q_epe_px": 0.2768901586532593,
+        "all_bp2": 3.4507048112414824,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 2.7745837784143097,
+        "middlebury_q_bp2": 1.0692149111765787,
+        "middlebury_q_bp3": 0.6089388135558624,
+        "middlebury_q_epe_px": 0.18816474080085754,
+        "all_bp2": 2.5990045175762924,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 10.484973839444267,
+        "middlebury_q_bp2": 6.549664233179341,
+        "middlebury_q_bp3": 4.996019785408602,
+        "middlebury_q_epe_px": 0.590339720249176,
+        "all_bp2": 7.7858283569568805,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.014487092994354,
+        "middlebury_q_bp2": 2.9254695877569863,
+        "middlebury_q_bp3": 2.3967617086247914,
+        "middlebury_q_epe_px": 0.3999505937099457,
+        "all_bp2": 8.308860730049256,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 5.503031299144213,
+        "middlebury_q_bp2": 2.3544397419566914,
+        "middlebury_q_bp3": 1.6342493845883745,
+        "middlebury_q_epe_px": 0.3984304368495941,
+        "all_bp2": 6.394092676851122,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 2.5038034088857946,
+        "middlebury_q_bp2": 1.3567026563081332,
+        "middlebury_q_bp3": 0.9268161507660232,
+        "middlebury_q_epe_px": 0.19992004334926605,
+        "all_bp2": 2.1328677034546906,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.8095201292511747,
+        "middlebury_q_bp2": 1.5030233439693212,
+        "middlebury_q_bp3": 1.0253239559986602,
+        "middlebury_q_epe_px": 0.21479038894176483,
+        "all_bp2": 2.243968721623758,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.689987508377568,
+        "middlebury_q_bp2": 0.74572154065441,
+        "middlebury_q_bp3": 0.46348009678647506,
+        "middlebury_q_epe_px": 0.16437436640262604,
+        "all_bp2": 1.1012390028686272,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.433337596788634,
+        "middlebury_q_bp2": 0.8051371356795456,
+        "middlebury_q_bp3": 0.508990971313505,
+        "middlebury_q_epe_px": 0.29481855034828186,
+        "all_bp2": 1.2287021415652122,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.6241610738255035,
+        "middlebury_q_bp2": 0.9082546928763671,
+        "middlebury_q_bp3": 0.5232855244779069,
+        "middlebury_q_epe_px": 0.21127723157405853,
+        "all_bp2": 6.253185447661578,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 10.048222677586798,
+        "middlebury_q_bp2": 6.504243724910956,
+        "middlebury_q_bp3": 5.001001945713935,
+        "middlebury_q_epe_px": 1.050161361694336,
+        "all_bp2": 7.071626867392583,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.298429319371728,
+        "middlebury_q_bp2": 1.0880235602094241,
+        "middlebury_q_bp3": 0.5958769633507853,
+        "middlebury_q_epe_px": 0.17358370125293732,
+        "all_bp2": 1.7094940738707056,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 2.6867762678849587,
+        "middlebury_q_bp2": 1.5539982118881785,
+        "middlebury_q_bp3": 1.1539773198600234,
+        "middlebury_q_epe_px": 0.2230289727449417,
+        "all_bp2": 1.8222244653051154,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.9074534497202933,
+        "middlebury_q_bp2": 2.1339485987622626,
+        "middlebury_q_bp3": 1.387387509120882,
+        "middlebury_q_epe_px": 0.3395194411277771,
+        "all_bp2": 3.2830816744677906,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.47917138194336906,
+        "middlebury_q_bp2": 0.315675366600355,
+        "middlebury_q_bp3": 0.264750378214826,
+        "middlebury_q_epe_px": 0.12801727652549744,
+        "all_bp2": 1.2345046322394757,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 7.329870327558485,
+        "middlebury_q_bp2": 6.485049138529744,
+        "middlebury_q_bp3": 6.137321498225686,
+        "middlebury_q_epe_px": 1.3289788961410522,
+        "all_bp2": 7.934367027070495,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 22.469829712435647,
+        "middlebury_q_bp2": 17.351823417840244,
+        "middlebury_q_bp3": 15.997026394225092,
+        "middlebury_q_epe_px": 4.318577766418457,
+        "all_bp2": 17.41308216756139,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 4.706329581628013,
+        "middlebury_q_bp2": 2.979337198726694,
+        "middlebury_q_bp3": 2.3849619145065937,
+        "middlebury_q_epe_px": 0.4144079089164734,
+        "all_bp2": 5.582344898939511,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.3600600956786464,
+        "middlebury_q_bp2": 0.8322460759894043,
+        "middlebury_q_bp3": 0.5828358307305052,
+        "middlebury_q_epe_px": 0.12766990065574646,
+        "all_bp2": 1.1557816895842055,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 19.532218659897435,
+        "middlebury_q_bp2": 18.591667094634747,
+        "middlebury_q_bp3": 17.880750973933075,
+        "middlebury_q_epe_px": 3.3106346130371094,
+        "all_bp2": 18.816261203585146,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 1.964283438069623,
+        "middlebury_q_bp2": 1.1210819492422022,
+        "middlebury_q_bp3": 0.8065544097589578,
+        "middlebury_q_epe_px": 0.17556291818618774,
+        "all_bp2": 1.509585812422753,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.287117641812956,
+        "middlebury_q_bp2": 1.2286225844292153,
+        "middlebury_q_bp3": 0.6259732597943377,
+        "middlebury_q_epe_px": 0.17381083965301514,
+        "all_bp2": 2.613637387083119,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.424028312123902,
+        "middlebury_q_bp2": 0.6338167110584986,
+        "middlebury_q_bp3": 0.2685089276906383,
+        "middlebury_q_epe_px": 0.3213745653629303,
+        "all_bp2": 1.1569248668980328,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.5363503162709805,
+        "middlebury_q_bp2": 0.3141863318522401,
+        "middlebury_q_bp3": 0.2468819612374474,
+        "middlebury_q_epe_px": 0.18739132583141327,
+        "all_bp2": 1.1818331938251991,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 4.898560209424084,
+        "middlebury_q_bp2": 2.2241492146596857,
+        "middlebury_q_bp3": 1.3720549738219896,
+        "middlebury_q_epe_px": 0.2761085629463196,
+        "all_bp2": 3.3719646476742353,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.3059825893684014,
+        "middlebury_q_bp2": 1.203240654990979,
+        "middlebury_q_bp3": 0.694573069086868,
+        "middlebury_q_epe_px": 0.1886361837387085,
+        "all_bp2": 2.741227082639095,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.5
+  },
+  "FFS_s1.5_d128_it4": {
+    "test": {
+      "middlebury_q_bp1": 6.8560068972389745,
+      "middlebury_q_bp2": 4.983816324805654,
+      "middlebury_q_bp3": 4.265657153886099,
+      "middlebury_q_epe_px": 0.8190617243448893
+    },
+    "train": {
+      "middlebury_q_bp1": 7.465803030140832,
+      "middlebury_q_bp2": 5.6872663249705875,
+      "middlebury_q_bp3": 4.899038890725952,
+      "middlebury_q_epe_px": 1.0242148394385973
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 0.9295201067933094,
+        "middlebury_q_bp2": 0.6056337161734038,
+        "middlebury_q_bp3": 0.4887516378870181,
+        "middlebury_q_epe_px": 0.13273106515407562,
+        "all_bp2": 1.043057833076936,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 4.637967188849143,
+        "middlebury_q_bp2": 3.3181201430862215,
+        "middlebury_q_bp3": 2.6780697065636008,
+        "middlebury_q_epe_px": 0.41293707489967346,
+        "all_bp2": 12.140824813182002,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 38.24356047990772,
+        "middlebury_q_bp2": 33.94526712534625,
+        "middlebury_q_bp3": 31.25898608527541,
+        "middlebury_q_epe_px": 7.007645130157471,
+        "all_bp2": 36.55079311508606,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.7331874964742164,
+        "middlebury_q_bp2": 1.7149411742583318,
+        "middlebury_q_bp3": 1.3235008367859897,
+        "middlebury_q_epe_px": 0.2800978124141693,
+        "all_bp2": 3.3530878303239384,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.7466638251462028,
+        "middlebury_q_bp2": 1.7262236819837158,
+        "middlebury_q_bp3": 1.325694657732592,
+        "middlebury_q_epe_px": 0.2750682532787323,
+        "all_bp2": 3.3705590513404307,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 3.093000945726202,
+        "middlebury_q_bp2": 1.2396497411159568,
+        "middlebury_q_bp3": 0.6691523163488164,
+        "middlebury_q_epe_px": 0.18921314179897308,
+        "all_bp2": 2.896655005064408,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 9.270157915864386,
+        "middlebury_q_bp2": 6.021690468576716,
+        "middlebury_q_bp3": 4.881375997605067,
+        "middlebury_q_epe_px": 0.5374440550804138,
+        "all_bp2": 7.393414405289354,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 3.932819656996769,
+        "middlebury_q_bp2": 2.920853602244079,
+        "middlebury_q_bp3": 2.3932109505379398,
+        "middlebury_q_epe_px": 0.3929550051689148,
+        "all_bp2": 8.171038782049418,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 4.583369131176996,
+        "middlebury_q_bp2": 2.222205620323712,
+        "middlebury_q_bp3": 1.5797121479826826,
+        "middlebury_q_epe_px": 0.3768104016780853,
+        "all_bp2": 5.924798556213619,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 2.4076591261552966,
+        "middlebury_q_bp2": 1.3430730070321624,
+        "middlebury_q_bp3": 0.9268161507660232,
+        "middlebury_q_epe_px": 0.18849503993988037,
+        "all_bp2": 2.1619151748559866,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.688439159572941,
+        "middlebury_q_bp2": 1.4415627909715552,
+        "middlebury_q_bp3": 0.9991940202930233,
+        "middlebury_q_epe_px": 0.20219911634922028,
+        "all_bp2": 2.0741195607439393,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.5826917086462795,
+        "middlebury_q_bp2": 0.7262132134305394,
+        "middlebury_q_bp3": 0.4219462388259763,
+        "middlebury_q_epe_px": 0.15840697288513184,
+        "all_bp2": 1.0381698913293052,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.015191019195387,
+        "middlebury_q_bp2": 0.8143199624815933,
+        "middlebury_q_bp3": 0.5348996612192826,
+        "middlebury_q_epe_px": 0.3046121895313263,
+        "all_bp2": 1.1657775143252322,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.635744216945457,
+        "middlebury_q_bp2": 0.9300582563962798,
+        "middlebury_q_bp3": 0.5525840629577896,
+        "middlebury_q_epe_px": 0.21215824782848358,
+        "all_bp2": 6.25682595927481,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 18.340131481134332,
+        "middlebury_q_bp2": 15.787432368664309,
+        "middlebury_q_bp3": 13.95096283751026,
+        "middlebury_q_epe_px": 1.615152359008789,
+        "all_bp2": 15.974503235877592,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.3409685863874348,
+        "middlebury_q_bp2": 1.0454842931937172,
+        "middlebury_q_bp3": 0.6037303664921466,
+        "middlebury_q_epe_px": 0.1698787361383438,
+        "all_bp2": 1.739869502485528,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 2.511344678523917,
+        "middlebury_q_bp2": 1.6117585250228124,
+        "middlebury_q_bp3": 1.16718845531103,
+        "middlebury_q_epe_px": 0.217742457985878,
+        "all_bp2": 1.8676468938909636,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 5.092154690160258,
+        "middlebury_q_bp2": 3.270005134718806,
+        "middlebury_q_bp3": 2.434599897305624,
+        "middlebury_q_epe_px": 0.39115843176841736,
+        "all_bp2": 4.301233559055213,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.4872121695831894,
+        "middlebury_q_bp2": 0.3070389650612887,
+        "middlebury_q_bp3": 0.25402932802839884,
+        "middlebury_q_epe_px": 0.1282634139060974,
+        "all_bp2": 1.2048947425363148,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 16.365556411793246,
+        "middlebury_q_bp2": 14.053714644518653,
+        "middlebury_q_bp3": 12.87971763183682,
+        "middlebury_q_epe_px": 3.0936167240142822,
+        "all_bp2": 17.73362282606312,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 19.792194979608567,
+        "middlebury_q_bp2": 15.182758644647162,
+        "middlebury_q_bp3": 13.949198585452955,
+        "middlebury_q_epe_px": 3.6445794105529785,
+        "all_bp2": 15.719583507456361,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 27.157941109595267,
+        "middlebury_q_bp2": 21.764864711232377,
+        "middlebury_q_bp3": 17.598908594815825,
+        "middlebury_q_epe_px": 1.779684066772461,
+        "all_bp2": 23.02898175861262,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.3132750826974526,
+        "middlebury_q_bp2": 0.8095125133436128,
+        "middlebury_q_bp3": 0.5344034581372975,
+        "middlebury_q_epe_px": 0.12082640081644058,
+        "all_bp2": 1.3785653435288814,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 21.674137766593546,
+        "middlebury_q_bp2": 20.169035164303057,
+        "middlebury_q_bp3": 19.43207412896268,
+        "middlebury_q_epe_px": 4.498656272888184,
+        "all_bp2": 19.94302176696543,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 1.897681355240851,
+        "middlebury_q_bp2": 1.0943136480095856,
+        "middlebury_q_bp3": 0.7957196211648035,
+        "middlebury_q_epe_px": 0.17039170861244202,
+        "all_bp2": 1.4305423816504268,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.0134044027357603,
+        "middlebury_q_bp2": 1.2039266530839043,
+        "middlebury_q_bp3": 0.8530386285526126,
+        "middlebury_q_epe_px": 0.17230324447155,
+        "all_bp2": 2.6313498389367727,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.2378292394199466,
+        "middlebury_q_bp2": 0.4830694485547992,
+        "middlebury_q_bp3": 0.25802752293577985,
+        "middlebury_q_epe_px": 0.3160359561443329,
+        "all_bp2": 0.9016998839367956,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.6143757370722003,
+        "middlebury_q_bp2": 0.3016784399680751,
+        "middlebury_q_bp3": 0.24956222378405424,
+        "middlebury_q_epe_px": 0.1836816817522049,
+        "all_bp2": 1.2373517370186258,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.4518979057591626,
+        "middlebury_q_bp2": 2.7725785340314135,
+        "middlebury_q_bp3": 1.6587041884816756,
+        "middlebury_q_epe_px": 0.2880089282989502,
+        "all_bp2": 4.214006577448581,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.037071336941683,
+        "middlebury_q_bp2": 1.2392555548695574,
+        "middlebury_q_bp3": 0.8166807296275715,
+        "middlebury_q_epe_px": 0.188395157456398,
+        "all_bp2": 2.6565675669996005,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.4
+  },
+  "FFS_s1.5_d192_it1": {
+    "test": {
+      "middlebury_q_bp1": 5.363821870732144,
+      "middlebury_q_bp2": 3.016598583828429,
+      "middlebury_q_bp3": 2.333727730711614,
+      "middlebury_q_epe_px": 0.5414047926664353
+    },
+    "train": {
+      "middlebury_q_bp1": 5.198609001797892,
+      "middlebury_q_bp2": 3.713064319502719,
+      "middlebury_q_bp3": 3.0985309904858314,
+      "middlebury_q_epe_px": 0.5594347208738327
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.0325608863352547,
+        "middlebury_q_bp2": 0.5678008329386001,
+        "middlebury_q_bp3": 0.449996001402585,
+        "middlebury_q_epe_px": 0.15116804838180542,
+        "all_bp2": 1.0236167227359558,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 4.886038128914656,
+        "middlebury_q_bp2": 3.5634499677918945,
+        "middlebury_q_bp3": 2.9850746268656714,
+        "middlebury_q_epe_px": 0.453052282333374,
+        "all_bp2": 11.295584112393042,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 20.498834347356365,
+        "middlebury_q_bp2": 16.05920053286978,
+        "middlebury_q_bp3": 14.19009479558433,
+        "middlebury_q_epe_px": 3.6877331733703613,
+        "all_bp2": 20.421281431229815,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.9738809946157367,
+        "middlebury_q_bp2": 1.8515848789324238,
+        "middlebury_q_bp3": 1.393076301092523,
+        "middlebury_q_epe_px": 0.2962873876094818,
+        "all_bp2": 3.6323500456192996,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.9528829941268278,
+        "middlebury_q_bp2": 1.8597333567340901,
+        "middlebury_q_bp3": 1.41908874945938,
+        "middlebury_q_epe_px": 0.29249465465545654,
+        "all_bp2": 3.6279129101230474,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 3.613490546139872,
+        "middlebury_q_bp2": 1.658762935697422,
+        "middlebury_q_bp3": 0.9283765487117032,
+        "middlebury_q_epe_px": 0.22603416442871094,
+        "all_bp2": 3.3813468218509017,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 12.794518870299434,
+        "middlebury_q_bp2": 7.0783183763445985,
+        "middlebury_q_bp3": 5.426019036992182,
+        "middlebury_q_epe_px": 0.7031111121177673,
+        "all_bp2": 8.370876235808783,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.236764549231261,
+        "middlebury_q_bp2": 3.017434222206441,
+        "middlebury_q_bp3": 2.460675354188119,
+        "middlebury_q_epe_px": 0.41652917861938477,
+        "all_bp2": 8.395217520251686,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 6.9097931693978865,
+        "middlebury_q_bp2": 2.6599976840351576,
+        "middlebury_q_bp3": 1.6286462438412146,
+        "middlebury_q_epe_px": 0.43810468912124634,
+        "all_bp2": 7.134732213212678,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 2.760556531733139,
+        "middlebury_q_bp2": 1.4355336007691544,
+        "middlebury_q_bp3": 0.9743357387822461,
+        "middlebury_q_epe_px": 0.22204716503620148,
+        "all_bp2": 2.2621126323862986,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 2.907415381331449,
+        "middlebury_q_bp2": 1.5622757333863293,
+        "middlebury_q_bp3": 1.042621237381265,
+        "middlebury_q_epe_px": 0.23004686832427979,
+        "all_bp2": 2.3644962992480907,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 2.1478038972603386,
+        "middlebury_q_bp2": 0.8322504114054491,
+        "middlebury_q_bp3": 0.5062725565033526,
+        "middlebury_q_epe_px": 0.18018580973148346,
+        "all_bp2": 1.2291210723492807,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 5.3978623691037235,
+        "middlebury_q_bp2": 0.9992883309228413,
+        "middlebury_q_bp3": 0.5168619657152602,
+        "middlebury_q_epe_px": 0.3154233396053314,
+        "all_bp2": 1.5287340598543917,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.453820733826185,
+        "middlebury_q_bp2": 0.8993969951964024,
+        "middlebury_q_bp3": 0.49330562463802674,
+        "middlebury_q_epe_px": 0.212161585688591,
+        "all_bp2": 6.281702788631896,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 3.8911046613100275,
+        "middlebury_q_bp2": 1.2039508981958513,
+        "middlebury_q_bp3": 0.5914711795163511,
+        "middlebury_q_epe_px": 0.296692430973053,
+        "all_bp2": 2.11329858472855,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.5523560209424083,
+        "middlebury_q_bp2": 1.0778795811518325,
+        "middlebury_q_bp3": 0.5683900523560209,
+        "middlebury_q_epe_px": 0.17634855210781097,
+        "all_bp2": 1.5786460736837802,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 2.8148935581889067,
+        "middlebury_q_bp2": 1.5134430984106697,
+        "middlebury_q_bp3": 1.106048549386604,
+        "middlebury_q_epe_px": 0.23525114357471466,
+        "all_bp2": 1.7981113242039861,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 3.772329270599681,
+        "middlebury_q_bp2": 2.1153690241331784,
+        "middlebury_q_bp3": 1.4586655136070048,
+        "middlebury_q_epe_px": 0.34082290530204773,
+        "all_bp2": 3.2695623959766626,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.516695057595864,
+        "middlebury_q_bp2": 0.32133369864319156,
+        "middlebury_q_bp3": 0.26683502686218685,
+        "middlebury_q_epe_px": 0.1308833211660385,
+        "all_bp2": 1.2359281846290509,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 7.395039529640095,
+        "middlebury_q_bp2": 6.166338442218226,
+        "middlebury_q_bp3": 5.513219358582831,
+        "middlebury_q_epe_px": 0.854394257068634,
+        "all_bp2": 9.203456367743492,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 23.344194868445737,
+        "middlebury_q_bp2": 19.455232642965825,
+        "middlebury_q_bp3": 16.734869696317038,
+        "middlebury_q_epe_px": 2.716063976287842,
+        "all_bp2": 20.00315613210166,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.6516740563892678,
+        "middlebury_q_bp2": 0.9432554570259208,
+        "middlebury_q_bp3": 0.7180110277398818,
+        "middlebury_q_epe_px": 0.23096588253974915,
+        "all_bp2": 2.039069332052372,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.4529711777962282,
+        "middlebury_q_bp2": 0.8839731678066395,
+        "middlebury_q_bp3": 0.601945202229866,
+        "middlebury_q_epe_px": 0.14442229270935059,
+        "all_bp2": 1.2567808493882964,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 17.782073762132892,
+        "middlebury_q_bp2": 16.191866650037053,
+        "middlebury_q_bp3": 15.231139446673955,
+        "middlebury_q_epe_px": 2.1685025691986084,
+        "all_bp2": 16.617477592829704,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.207747511185326,
+        "middlebury_q_bp2": 1.2010681826872827,
+        "middlebury_q_bp3": 0.8307733489694205,
+        "middlebury_q_epe_px": 0.1857919842004776,
+        "all_bp2": 1.622546060762841,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.6623585986430958,
+        "middlebury_q_bp2": 1.469750914092459,
+        "middlebury_q_bp3": 0.7906128020964102,
+        "middlebury_q_epe_px": 0.1918848156929016,
+        "all_bp2": 2.9567786153666025,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.56151968037881,
+        "middlebury_q_bp2": 0.5977483476373681,
+        "middlebury_q_bp3": 0.2808399921081188,
+        "middlebury_q_epe_px": 0.3311302363872528,
+        "all_bp2": 1.3802110810417743,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7379656211657355,
+        "middlebury_q_bp2": 0.3320547488296187,
+        "middlebury_q_bp3": 0.2513490654817921,
+        "middlebury_q_epe_px": 0.19835829734802246,
+        "all_bp2": 1.2410529732315208,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 4.933900523560209,
+        "middlebury_q_bp2": 2.0402486910994764,
+        "middlebury_q_bp3": 1.3154450261780104,
+        "middlebury_q_epe_px": 0.28218650817871094,
+        "all_bp2": 2.9163332184519044,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.593415790304103,
+        "middlebury_q_bp2": 1.3864021458020346,
+        "middlebury_q_bp3": 0.8098207486983187,
+        "middlebury_q_epe_px": 0.20451407134532928,
+        "all_bp2": 2.983497398671266,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.6
+  },
+  "FFS_sx1.33_d256_it6": {
+    "test": {
+      "middlebury_q_bp1": 4.8292688584956265,
+      "middlebury_q_bp2": 2.5259620461327734,
+      "middlebury_q_bp3": 1.7609778593027603,
+      "middlebury_q_epe_px": 0.3908439099788666
+    },
+    "train": {
+      "middlebury_q_bp1": 2.8380405824689476,
+      "middlebury_q_bp2": 1.2227521803803205,
+      "middlebury_q_bp3": 0.7812599164668943,
+      "middlebury_q_epe_px": 0.2336908161640167
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.1961957959361946,
+        "middlebury_q_bp2": 0.5210480016240457,
+        "middlebury_q_bp3": 0.39985974150605635,
+        "middlebury_q_epe_px": 0.16313208639621735,
+        "all_bp2": 0.8663973086741164,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 6.7705549388046,
+        "middlebury_q_bp2": 4.04588627112372,
+        "middlebury_q_bp3": 3.4113180653207795,
+        "middlebury_q_epe_px": 0.5539235472679138,
+        "all_bp2": 12.461828679819488,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 11.80030380075869,
+        "middlebury_q_bp2": 7.00406963048405,
+        "middlebury_q_bp3": 5.34738073383317,
+        "middlebury_q_epe_px": 1.3747172355651855,
+        "all_bp2": 12.747742029371423,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.7754969004444052,
+        "middlebury_q_bp2": 1.6936297707770516,
+        "middlebury_q_bp3": 1.2382552228608679,
+        "middlebury_q_epe_px": 0.30142009258270264,
+        "all_bp2": 3.6656285618411895,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.8369238869492728,
+        "middlebury_q_bp2": 1.6199800675696854,
+        "middlebury_q_bp3": 1.1564570418518356,
+        "middlebury_q_epe_px": 0.28560733795166016,
+        "all_bp2": 3.5954663568067042,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 3.100825299196473,
+        "middlebury_q_bp2": 0.9654571803751608,
+        "middlebury_q_bp3": 0.5238914932268314,
+        "middlebury_q_epe_px": 0.1817438155412674,
+        "all_bp2": 2.4585681706612315,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 11.538199854398988,
+        "middlebury_q_bp2": 6.788817297944576,
+        "middlebury_q_bp3": 4.994999217564653,
+        "middlebury_q_epe_px": 0.6484974026679993,
+        "all_bp2": 8.766086486419308,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.56734012711714,
+        "middlebury_q_bp2": 3.2688278947555305,
+        "middlebury_q_bp3": 2.58956787274083,
+        "middlebury_q_epe_px": 0.43272751569747925,
+        "all_bp2": 9.05176173667285,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 9.593324044571116,
+        "middlebury_q_bp2": 5.30393303126179,
+        "middlebury_q_bp3": 2.5763241155442334,
+        "middlebury_q_epe_px": 0.5146509408950806,
+        "all_bp2": 9.010637757047355,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.3473681883985895,
+        "middlebury_q_bp2": 1.7213878666651934,
+        "middlebury_q_bp3": 1.2447185109055614,
+        "middlebury_q_epe_px": 0.2529817223548889,
+        "all_bp2": 2.5878359633806034,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.2662419632046342,
+        "middlebury_q_bp2": 1.585461450984289,
+        "middlebury_q_bp3": 1.0875205635233458,
+        "middlebury_q_epe_px": 0.22260001301765442,
+        "all_bp2": 2.455626906720147,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.941078558775129,
+        "middlebury_q_bp2": 0.7403724831898003,
+        "middlebury_q_bp3": 0.4184850839959347,
+        "middlebury_q_epe_px": 0.1782170683145523,
+        "all_bp2": 0.9849825760680333,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.742274127057526,
+        "middlebury_q_bp2": 1.051761626934543,
+        "middlebury_q_bp3": 0.5342437450191364,
+        "middlebury_q_epe_px": 0.3340478837490082,
+        "all_bp2": 1.724195583116745,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.2337410145470655,
+        "middlebury_q_bp2": 0.8619221203965524,
+        "middlebury_q_bp3": 0.43947807719824206,
+        "middlebury_q_epe_px": 0.20619447529315948,
+        "all_bp2": 2.331140936339587,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.7291643772745784,
+        "middlebury_q_bp2": 0.7168759979056103,
+        "middlebury_q_bp3": 0.4521684044499318,
+        "middlebury_q_epe_px": 0.21219751238822937,
+        "all_bp2": 1.5521569068025864,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.7853403141361257,
+        "middlebury_q_bp2": 1.0539921465968585,
+        "middlebury_q_bp3": 0.6217277486910995,
+        "middlebury_q_epe_px": 0.18432193994522095,
+        "all_bp2": 1.4708717163869596,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.661942405594148,
+        "middlebury_q_bp2": 1.5278831766943282,
+        "middlebury_q_bp3": 1.0129561298132315,
+        "middlebury_q_epe_px": 0.25141000747680664,
+        "all_bp2": 3.2014400592173886,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 4.338499581115045,
+        "middlebury_q_bp2": 2.0342945166608115,
+        "middlebury_q_bp3": 1.4093451882279815,
+        "middlebury_q_epe_px": 0.3916068375110626,
+        "all_bp2": 3.2890902426860706,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.5128235672507654,
+        "middlebury_q_bp2": 0.26355915041633415,
+        "middlebury_q_bp3": 0.21233635508118215,
+        "middlebury_q_epe_px": 0.13427738845348358,
+        "all_bp2": 1.4255453629204462,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 1.6344626157110103,
+        "middlebury_q_bp2": 0.9513752128702039,
+        "middlebury_q_bp3": 0.7620515455090333,
+        "middlebury_q_epe_px": 0.28740960359573364,
+        "all_bp2": 5.763171553684088,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 5.718285591212578,
+        "middlebury_q_bp2": 1.1630411371957785,
+        "middlebury_q_bp3": 0.5825627201545164,
+        "middlebury_q_epe_px": 0.2757836580276489,
+        "all_bp2": 3.3452077933084157,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9440654843110503,
+        "middlebury_q_bp2": 1.066180650295589,
+        "middlebury_q_bp3": 0.779118349249659,
+        "middlebury_q_epe_px": 0.28293320536613464,
+        "all_bp2": 1.9162078606707804,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.7850788755782232,
+        "middlebury_q_bp2": 1.050027016697637,
+        "middlebury_q_bp3": 0.7152835435364199,
+        "middlebury_q_epe_px": 0.16883736848831177,
+        "all_bp2": 1.158123699086909,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 1.1844933713858097,
+        "middlebury_q_bp2": 0.7817142689449241,
+        "middlebury_q_bp3": 0.5696866539988115,
+        "middlebury_q_epe_px": 0.14058537781238556,
+        "all_bp2": 2.9526248399487836,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.7316414067379635,
+        "middlebury_q_bp2": 1.446444277319601,
+        "middlebury_q_bp3": 0.9799110272654269,
+        "middlebury_q_epe_px": 0.19112810492515564,
+        "all_bp2": 1.7835072288810323,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.8527230694298673,
+        "middlebury_q_bp2": 1.5194857758295433,
+        "middlebury_q_bp3": 1.0410021060141452,
+        "middlebury_q_epe_px": 0.1987331658601761,
+        "all_bp2": 3.0999792854376627,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.84328450231824,
+        "middlebury_q_bp2": 0.7599018447272369,
+        "middlebury_q_bp3": 0.3011862483969616,
+        "middlebury_q_epe_px": 0.3073338270187378,
+        "all_bp2": 1.0171927533214893,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7055046636568311,
+        "middlebury_q_bp2": 0.27815169094785996,
+        "middlebury_q_bp3": 0.20786925083683752,
+        "middlebury_q_epe_px": 0.19517461955547333,
+        "all_bp2": 1.4104557075909507,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.661649214659685,
+        "middlebury_q_bp2": 2.711714659685864,
+        "middlebury_q_bp3": 1.343259162303665,
+        "middlebury_q_epe_px": 0.278499037027359,
+        "all_bp2": 3.763924505377035,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 3.210814073936875,
+        "middlebury_q_bp2": 1.7335171808222374,
+        "middlebury_q_bp3": 1.1806027179244443,
+        "middlebury_q_epe_px": 0.21732810139656067,
+        "all_bp2": 3.3755730278385707,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.7
+  },
+  "FFS_sx1.33_d224_it8": {
+    "test": {
+      "middlebury_q_bp1": 4.7163453845384105,
+      "middlebury_q_bp2": 2.402757566630108,
+      "middlebury_q_bp3": 1.7111363917097755,
+      "middlebury_q_epe_px": 0.38765066166718803
+    },
+    "train": {
+      "middlebury_q_bp1": 2.810347685451356,
+      "middlebury_q_bp2": 1.199716874214493,
+      "middlebury_q_bp3": 0.7813209518272776,
+      "middlebury_q_epe_px": 0.23249129951000214
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.176202808860892,
+        "middlebury_q_bp2": 0.5133583912104677,
+        "middlebury_q_bp3": 0.4057038454203756,
+        "middlebury_q_epe_px": 0.16253919899463654,
+        "all_bp2": 0.8754134757887737,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 6.655428093691324,
+        "middlebury_q_bp2": 4.036292367364281,
+        "middlebury_q_bp3": 3.37020133492318,
+        "middlebury_q_epe_px": 0.5612340569496155,
+        "all_bp2": 12.480588646051547,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 12.122787493806202,
+        "middlebury_q_bp2": 7.169779135223829,
+        "middlebury_q_bp3": 5.483035083301519,
+        "middlebury_q_epe_px": 1.4091966152191162,
+        "all_bp2": 12.53100161936049,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.717203943863256,
+        "middlebury_q_bp2": 1.622800694501031,
+        "middlebury_q_bp3": 1.1950056099135635,
+        "middlebury_q_epe_px": 0.2968701124191284,
+        "all_bp2": 3.5996261713344406,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.8466393797127973,
+        "middlebury_q_bp2": 1.5933408132180846,
+        "middlebury_q_bp3": 1.1376528623095292,
+        "middlebury_q_epe_px": 0.2848860025405884,
+        "all_bp2": 3.5702301486717714,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 3.05455955693748,
+        "middlebury_q_bp2": 1.07261680398974,
+        "middlebury_q_bp3": 0.57491988542425,
+        "middlebury_q_epe_px": 0.18014156818389893,
+        "all_bp2": 2.087592510890031,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 10.364206644577042,
+        "middlebury_q_bp2": 5.596794056212877,
+        "middlebury_q_bp3": 4.513631384502337,
+        "middlebury_q_epe_px": 0.5783076882362366,
+        "all_bp2": 7.299893740640166,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.537513759187586,
+        "middlebury_q_bp2": 3.343393814579413,
+        "middlebury_q_bp3": 2.5828214323758125,
+        "middlebury_q_epe_px": 0.4316338002681732,
+        "all_bp2": 9.082291915027245,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 9.443533415263703,
+        "middlebury_q_bp2": 4.627447171721323,
+        "middlebury_q_bp3": 2.2139876805612104,
+        "middlebury_q_epe_px": 0.5019307732582092,
+        "all_bp2": 8.403446785795989,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.304269027174574,
+        "middlebury_q_bp2": 1.7276501379541527,
+        "middlebury_q_bp3": 1.2554012089867277,
+        "middlebury_q_epe_px": 0.25262150168418884,
+        "all_bp2": 2.5999118784575463,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.1849079379800456,
+        "middlebury_q_bp2": 1.579573014768934,
+        "middlebury_q_bp3": 1.0820001545714506,
+        "middlebury_q_epe_px": 0.22131212055683136,
+        "all_bp2": 2.444194751660929,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.9920519299084682,
+        "middlebury_q_bp2": 0.731562270895149,
+        "middlebury_q_bp3": 0.417226482239556,
+        "middlebury_q_epe_px": 0.17569532990455627,
+        "all_bp2": 0.9791697547280036,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.262143468550458,
+        "middlebury_q_bp2": 0.8002177641784486,
+        "middlebury_q_bp3": 0.5447384042214767,
+        "middlebury_q_epe_px": 0.3294074535369873,
+        "all_bp2": 1.2828112413174653,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.3209552686267165,
+        "middlebury_q_bp2": 0.9041665247163834,
+        "middlebury_q_bp3": 0.43402718631826387,
+        "middlebury_q_epe_px": 0.20702305436134338,
+        "all_bp2": 2.390602626022377,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.762778039935617,
+        "middlebury_q_bp2": 0.7223705389175108,
+        "middlebury_q_bp3": 0.45669332057737927,
+        "middlebury_q_epe_px": 0.22196064889431,
+        "all_bp2": 1.4347842797548478,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.81151832460733,
+        "middlebury_q_bp2": 1.1207460732984293,
+        "middlebury_q_bp3": 0.6544502617801047,
+        "middlebury_q_epe_px": 0.18486455082893372,
+        "all_bp2": 1.5047520021496457,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.4984930088514608,
+        "middlebury_q_bp2": 1.5358713051065647,
+        "middlebury_q_bp3": 1.0163357226030239,
+        "middlebury_q_epe_px": 0.2525995671749115,
+        "all_bp2": 3.165550732927335,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 4.303705104991487,
+        "middlebury_q_bp2": 2.088344188309056,
+        "middlebury_q_bp3": 1.465083912115234,
+        "middlebury_q_epe_px": 0.39297613501548767,
+        "all_bp2": 3.334154504323165,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.4952529572230097,
+        "middlebury_q_bp2": 0.2739823936531383,
+        "middlebury_q_bp3": 0.21471881067816598,
+        "middlebury_q_epe_px": 0.13216032087802887,
+        "all_bp2": 1.413587522848016,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 2.0659112747476476,
+        "middlebury_q_bp2": 0.9313963333999297,
+        "middlebury_q_bp3": 0.7454024792838047,
+        "middlebury_q_epe_px": 0.2871665358543396,
+        "all_bp2": 5.001425532381516,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 5.122869668526328,
+        "middlebury_q_bp2": 0.9546108258703702,
+        "middlebury_q_bp3": 0.5672778306573197,
+        "middlebury_q_epe_px": 0.2678583860397339,
+        "all_bp2": 2.992480807502243,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9508157116871305,
+        "middlebury_q_bp2": 1.0427324920418373,
+        "middlebury_q_bp3": 0.7627756934970441,
+        "middlebury_q_epe_px": 0.2769452631473541,
+        "all_bp2": 1.9325278054908916,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.7409296379762518,
+        "middlebury_q_bp2": 1.0170798244573598,
+        "middlebury_q_bp3": 0.6895847335890035,
+        "middlebury_q_epe_px": 0.16646863520145416,
+        "all_bp2": 1.127677575551763,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 1.1885284990058913,
+        "middlebury_q_bp2": 0.7457649501478324,
+        "middlebury_q_bp3": 0.5425412500091708,
+        "middlebury_q_epe_px": 0.1368149369955063,
+        "all_bp2": 2.9119718309859155,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.7281360339575023,
+        "middlebury_q_bp2": 1.4445322558029854,
+        "middlebury_q_bp3": 1.0028552854648125,
+        "middlebury_q_epe_px": 0.1910257339477539,
+        "all_bp2": 1.7162484550602166,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.960081770972677,
+        "middlebury_q_bp2": 1.5524136842899576,
+        "middlebury_q_bp3": 1.0814759934967382,
+        "middlebury_q_epe_px": 0.2005908340215683,
+        "all_bp2": 3.2047529413177465,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 3.694386899477163,
+        "middlebury_q_bp2": 0.7484956101410674,
+        "middlebury_q_bp3": 0.3033441846700207,
+        "middlebury_q_epe_px": 0.30658209323883057,
+        "all_bp2": 0.9909573360785465,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.7049090497575852,
+        "middlebury_q_bp2": 0.27934291874635186,
+        "middlebury_q_bp3": 0.2159100384766579,
+        "middlebury_q_epe_px": 0.1975022256374359,
+        "all_bp2": 1.413587522848016,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.574934554973822,
+        "middlebury_q_bp2": 2.532068062827225,
+        "middlebury_q_bp3": 1.2781413612565444,
+        "middlebury_q_epe_px": 0.2754116356372833,
+        "all_bp2": 3.5688207908126013,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 3.3147427850150577,
+        "middlebury_q_bp2": 1.7283721951252975,
+        "middlebury_q_bp3": 1.1799167198315188,
+        "middlebury_q_epe_px": 0.21840263903141022,
+        "all_bp2": 3.4275095392060617,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.6
+  },
+  "FFS_sx1.5_d288_it2": {
+    "test": {
+      "middlebury_q_bp1": 5.034890576181808,
+      "middlebury_q_bp2": 2.617203467221945,
+      "middlebury_q_bp3": 1.857930808018494,
+      "middlebury_q_epe_px": 0.4051462511221568
+    },
+    "train": {
+      "middlebury_q_bp1": 3.1221115689212744,
+      "middlebury_q_bp2": 1.5103244027348326,
+      "middlebury_q_bp3": 0.9979029889127783,
+      "middlebury_q_epe_px": 0.24583775401115418
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.2497154844146976,
+        "middlebury_q_bp2": 0.5459623393640385,
+        "middlebury_q_bp3": 0.46629797547937035,
+        "middlebury_q_epe_px": 0.16021014750003815,
+        "all_bp2": 0.9802264184966668,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.526088565437277,
+        "middlebury_q_bp2": 3.5524855063525345,
+        "middlebury_q_bp3": 3.0618258569411894,
+        "middlebury_q_epe_px": 0.4851599633693695,
+        "all_bp2": 12.16271144045274,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 12.01312679214017,
+        "middlebury_q_bp2": 7.3025904294638,
+        "middlebury_q_bp3": 5.571982096875076,
+        "middlebury_q_epe_px": 1.3701694011688232,
+        "all_bp2": 14.014744540463886,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 3.0218316524486175,
+        "middlebury_q_bp2": 1.7798155936792885,
+        "middlebury_q_bp3": 1.3156657619766954,
+        "middlebury_q_epe_px": 0.3339248597621918,
+        "all_bp2": 3.7219247184498863,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 3.190755865337002,
+        "middlebury_q_bp2": 1.787650668488583,
+        "middlebury_q_bp3": 1.3495132851528466,
+        "middlebury_q_epe_px": 0.31182733178138733,
+        "all_bp2": 3.7180422248906666,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 4.298971947991863,
+        "middlebury_q_bp2": 1.957108935411663,
+        "middlebury_q_bp3": 0.8647611531055879,
+        "middlebury_q_epe_px": 0.223125159740448,
+        "all_bp2": 3.566213251971391,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 13.745347911578001,
+        "middlebury_q_bp2": 8.180871837090157,
+        "middlebury_q_bp3": 6.2302264980235,
+        "middlebury_q_epe_px": 0.7872117757797241,
+        "all_bp2": 10.246571426796,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.755175229911586,
+        "middlebury_q_bp2": 3.4357135248375528,
+        "middlebury_q_bp3": 2.7766928239179065,
+        "middlebury_q_epe_px": 0.46047335863113403,
+        "all_bp2": 9.405911805583825,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 8.723343057895386,
+        "middlebury_q_bp2": 3.68163701360069,
+        "middlebury_q_bp3": 1.8027171497196564,
+        "middlebury_q_epe_px": 0.4736892580986023,
+        "all_bp2": 7.310439490607763,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.975805530690655,
+        "middlebury_q_bp2": 1.6701845896554646,
+        "middlebury_q_bp3": 1.150784441571167,
+        "middlebury_q_epe_px": 0.25192272663116455,
+        "all_bp2": 2.6602914538422624,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.445471240509497,
+        "middlebury_q_bp2": 1.802965563688958,
+        "middlebury_q_bp3": 1.2465083413379263,
+        "middlebury_q_epe_px": 0.2529004216194153,
+        "all_bp2": 2.634621791647341,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.8699675595397294,
+        "middlebury_q_bp2": 0.8423192254564791,
+        "middlebury_q_bp3": 0.5021821007951216,
+        "middlebury_q_epe_px": 0.1823156177997589,
+        "all_bp2": 1.1099582348786718,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 4.3218318427637685,
+        "middlebury_q_bp2": 0.7641423731704037,
+        "middlebury_q_bp3": 0.543098613721111,
+        "middlebury_q_epe_px": 0.3234507739543915,
+        "all_bp2": 1.1241317465383855,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.654822335025381,
+        "middlebury_q_bp2": 1.3518209382345927,
+        "middlebury_q_bp3": 0.7174735120771301,
+        "middlebury_q_epe_px": 0.22648392617702484,
+        "all_bp2": 6.8975560032036505,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.7311036270434843,
+        "middlebury_q_bp2": 0.6027834698349699,
+        "middlebury_q_bp3": 0.26923250958312595,
+        "middlebury_q_epe_px": 0.23432904481887817,
+        "all_bp2": 1.2157084191947114,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 3.1861910994764395,
+        "middlebury_q_bp2": 1.3298429319371727,
+        "middlebury_q_bp3": 0.6266361256544503,
+        "middlebury_q_epe_px": 0.19648778438568115,
+        "all_bp2": 1.8248622883212318,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.6272247705717344,
+        "middlebury_q_bp2": 1.6093006393575087,
+        "middlebury_q_bp3": 1.1038978994294633,
+        "middlebury_q_epe_px": 0.25953131914138794,
+        "all_bp2": 1.849141460022655,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 4.309785693051914,
+        "middlebury_q_bp2": 2.1288814420452393,
+        "middlebury_q_bp3": 1.4799475718185013,
+        "middlebury_q_epe_px": 0.3643905520439148,
+        "all_bp2": 3.348274639636121,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.4827450653388447,
+        "middlebury_q_bp2": 0.20280653269324692,
+        "middlebury_q_bp3": 0.151583737358095,
+        "middlebury_q_epe_px": 0.13308273255825043,
+        "all_bp2": 1.2643992324205515,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 1.8770632949929125,
+        "middlebury_q_bp2": 0.984197657714226,
+        "middlebury_q_bp3": 0.784408863011483,
+        "middlebury_q_epe_px": 0.2719273865222931,
+        "all_bp2": 6.102375156260281,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 7.6125697373083305,
+        "middlebury_q_bp2": 4.9780106021551696,
+        "middlebury_q_bp3": 3.3598966185655823,
+        "middlebury_q_epe_px": 0.38582342863082886,
+        "all_bp2": 6.7231458454488875,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9831457480673034,
+        "middlebury_q_bp2": 1.1077478399272396,
+        "middlebury_q_bp3": 0.7855133015006821,
+        "middlebury_q_epe_px": 0.2770339846611023,
+        "all_bp2": 1.934991193388267,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.9514621963916234,
+        "middlebury_q_bp2": 1.1646832456938019,
+        "middlebury_q_bp3": 0.8408123459718763,
+        "middlebury_q_epe_px": 0.17876973748207092,
+        "all_bp2": 1.3194296035856166,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 1.2787686257822646,
+        "middlebury_q_bp2": 0.8253670131985356,
+        "middlebury_q_bp3": 0.5806915475081253,
+        "middlebury_q_epe_px": 0.14879995584487915,
+        "all_bp2": 2.856594110115237,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.717301245363348,
+        "middlebury_q_bp2": 1.420631986845292,
+        "middlebury_q_bp3": 0.9633401741214261,
+        "middlebury_q_epe_px": 0.19388297200202942,
+        "all_bp2": 1.8294961340576585,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 3.1137453437879445,
+        "middlebury_q_bp2": 1.7866820330239483,
+        "middlebury_q_bp3": 1.1476748094640297,
+        "middlebury_q_epe_px": 0.21421577036380768,
+        "all_bp2": 3.5139703211357585,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 4.722181118674164,
+        "middlebury_q_bp2": 0.5148219394298116,
+        "middlebury_q_bp3": 0.25710269310446876,
+        "middlebury_q_epe_px": 0.34617093205451965,
+        "all_bp2": 0.901985051515523,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.58131916566405,
+        "middlebury_q_bp2": 0.20608240913909964,
+        "middlebury_q_bp3": 0.16200698059489915,
+        "middlebury_q_epe_px": 0.19347073137760162,
+        "all_bp2": 1.2925855697341373,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 6.148887434554974,
+        "middlebury_q_bp2": 2.598494764397906,
+        "middlebury_q_bp3": 1.3965968586387434,
+        "middlebury_q_epe_px": 0.2952316701412201,
+        "all_bp2": 3.90587121986553,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 3.2392829947932746,
+        "middlebury_q_bp2": 1.7973150034642904,
+        "middlebury_q_bp3": 1.3284353069498467,
+        "middlebury_q_epe_px": 0.22874735295772552,
+        "all_bp2": 3.763445702328737,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.6
+  },
+  "FFS_sx1.5_d256_it4": {
+    "test": {
+      "middlebury_q_bp1": 4.764226285087614,
+      "middlebury_q_bp2": 2.477195115368031,
+      "middlebury_q_bp3": 1.777224353772447,
+      "middlebury_q_epe_px": 0.38794761498769126
+    },
+    "train": {
+      "middlebury_q_bp1": 2.5600191561357066,
+      "middlebury_q_bp2": 1.1448144312784143,
+      "middlebury_q_bp3": 0.7452151122771521,
+      "middlebury_q_epe_px": 0.22372754414876303
+    },
+    "test_scenes": {
+      "Adirondack": {
+        "middlebury_q_bp1": 1.2208025492596444,
+        "middlebury_q_bp2": 0.5730297680198331,
+        "middlebury_q_bp3": 0.5056687807968897,
+        "middlebury_q_epe_px": 0.15467707812786102,
+        "all_bp2": 0.9881155647219921,
+        "n_nonocc_px": 325114
+      },
+      "ArtL": {
+        "middlebury_q_bp1": 5.437002316242479,
+        "middlebury_q_bp2": 3.455175911078218,
+        "middlebury_q_bp3": 2.993297972945191,
+        "middlebury_q_epe_px": 0.47370055317878723,
+        "all_bp2": 11.714556691575732,
+        "n_nonocc_px": 72963
+      },
+      "Jadeplant": {
+        "middlebury_q_bp1": 12.067550992226275,
+        "middlebury_q_bp2": 7.015848002144476,
+        "middlebury_q_bp3": 5.545176147578935,
+        "middlebury_q_epe_px": 1.3385692834854126,
+        "all_bp2": 12.68148138973951,
+        "n_nonocc_px": 246214
+      },
+      "Motorcycle": {
+        "middlebury_q_bp1": 2.825327976231517,
+        "middlebury_q_bp2": 1.7042854725176915,
+        "middlebury_q_bp3": 1.2329273719905478,
+        "middlebury_q_epe_px": 0.32165858149528503,
+        "all_bp2": 3.584096197097559,
+        "n_nonocc_px": 319078
+      },
+      "MotorcycleE": {
+        "middlebury_q_bp1": 2.927810754737086,
+        "middlebury_q_bp2": 1.693943173769423,
+        "middlebury_q_bp3": 1.2398222378227268,
+        "middlebury_q_epe_px": 0.30035826563835144,
+        "all_bp2": 3.5624651615533307,
+        "n_nonocc_px": 319078
+      },
+      "Piano": {
+        "middlebury_q_bp1": 2.9501214475734296,
+        "middlebury_q_bp2": 1.1998475952019705,
+        "middlebury_q_bp3": 0.687182348258571,
+        "middlebury_q_epe_px": 0.18709047138690948,
+        "all_bp2": 2.785424447109559,
+        "n_nonocc_px": 293954
+      },
+      "PianoL": {
+        "middlebury_q_bp1": 12.137953557359314,
+        "middlebury_q_bp2": 7.644053151173313,
+        "middlebury_q_bp3": 5.981548133381414,
+        "middlebury_q_epe_px": 0.7150090932846069,
+        "all_bp2": 9.38655415188253,
+        "n_nonocc_px": 293954
+      },
+      "Pipes": {
+        "middlebury_q_bp1": 4.614565209672265,
+        "middlebury_q_bp2": 3.3604374533962997,
+        "middlebury_q_bp3": 2.660583034477861,
+        "middlebury_q_epe_px": 0.44656115770339966,
+        "all_bp2": 9.17853466774443,
+        "n_nonocc_px": 281630
+      },
+      "Playroom": {
+        "middlebury_q_bp1": 7.665096542115074,
+        "middlebury_q_bp2": 3.163533265846616,
+        "middlebury_q_bp3": 1.5864359168792748,
+        "middlebury_q_epe_px": 0.4361705183982849,
+        "all_bp2": 6.359777331537074,
+        "n_nonocc_px": 267707
+      },
+      "Playtable": {
+        "middlebury_q_bp1": 3.5823875461842505,
+        "middlebury_q_bp2": 1.5383085236879621,
+        "middlebury_q_bp3": 1.0410105095646984,
+        "middlebury_q_epe_px": 0.23800210654735565,
+        "all_bp2": 2.4040862285611713,
+        "n_nonocc_px": 271467
+      },
+      "PlaytableP": {
+        "middlebury_q_bp1": 3.2934759807006504,
+        "middlebury_q_bp2": 1.6678995579992566,
+        "middlebury_q_bp3": 1.179527379388265,
+        "middlebury_q_epe_px": 0.23697608709335327,
+        "all_bp2": 2.4673856947810577,
+        "n_nonocc_px": 271719
+      },
+      "Recycle": {
+        "middlebury_q_bp1": 1.6151007038730323,
+        "middlebury_q_bp2": 0.7391138814334216,
+        "middlebury_q_bp3": 0.4137653274095144,
+        "middlebury_q_epe_px": 0.1711007058620453,
+        "all_bp2": 0.9780071904599976,
+        "n_nonocc_px": 317813
+      },
+      "Shelves": {
+        "middlebury_q_bp1": 5.724836594876638,
+        "middlebury_q_bp2": 1.4846663190310807,
+        "middlebury_q_bp3": 0.6864163034530708,
+        "middlebury_q_epe_px": 0.3651235103607178,
+        "all_bp2": 2.2899092608636176,
+        "n_nonocc_px": 304917
+      },
+      "Teddy": {
+        "middlebury_q_bp1": 3.8108540864647567,
+        "middlebury_q_bp2": 1.3082138111947672,
+        "middlebury_q_bp3": 0.6432051238374272,
+        "middlebury_q_epe_px": 0.22523020207881927,
+        "all_bp2": 6.731305972866053,
+        "n_nonocc_px": 146765
+      },
+      "Vintage": {
+        "middlebury_q_bp1": 1.5905080187977945,
+        "middlebury_q_bp2": 0.609570844026141,
+        "middlebury_q_bp3": 0.26179871880231936,
+        "middlebury_q_epe_px": 0.20898661017417908,
+        "all_bp2": 1.1592394726805602,
+        "n_nonocc_px": 309398
+      }
+    },
+    "train_scenes": {
+      "Backpack": {
+        "middlebury_q_bp1": 2.880562827225131,
+        "middlebury_q_bp2": 1.1295811518324606,
+        "middlebury_q_bp3": 0.5422120418848168,
+        "middlebury_q_epe_px": 0.18494179844856262,
+        "all_bp2": 1.59412585942018,
+        "n_nonocc_px": 305600
+      },
+      "Bicycle1": {
+        "middlebury_q_bp1": 3.331971255027144,
+        "middlebury_q_bp2": 1.5177443983249508,
+        "middlebury_q_bp3": 1.0940663567682491,
+        "middlebury_q_epe_px": 0.24924619495868683,
+        "all_bp2": 1.7439969494072654,
+        "n_nonocc_px": 325483
+      },
+      "Cable": {
+        "middlebury_q_bp1": 4.029740831824446,
+        "middlebury_q_bp2": 1.9062643569440314,
+        "middlebury_q_bp3": 1.3431343404588818,
+        "middlebury_q_epe_px": 0.352113276720047,
+        "all_bp2": 3.1241550450943043,
+        "n_nonocc_px": 296024
+      },
+      "Classroom1": {
+        "middlebury_q_bp1": 0.43390472560067667,
+        "middlebury_q_bp2": 0.18612934351436025,
+        "middlebury_q_bp3": 0.13014163698524067,
+        "middlebury_q_epe_px": 0.13104405999183655,
+        "all_bp2": 1.2111583730504452,
+        "n_nonocc_px": 335788
+      },
+      "Couch": {
+        "middlebury_q_bp1": 1.9184481167527663,
+        "middlebury_q_bp2": 0.947569712018723,
+        "middlebury_q_bp3": 0.7625272331154684,
+        "middlebury_q_epe_px": 0.26075828075408936,
+        "all_bp2": 4.947328406108589,
+        "n_nonocc_px": 210222
+      },
+      "Flowers": {
+        "middlebury_q_bp1": 2.247920907644529,
+        "middlebury_q_bp2": 0.723253180299167,
+        "middlebury_q_bp3": 0.5210757783135208,
+        "middlebury_q_epe_px": 0.2239532172679901,
+        "all_bp2": 2.7142736074297686,
+        "n_nonocc_px": 287866
+      },
+      "Mask": {
+        "middlebury_q_bp1": 1.9113801728058206,
+        "middlebury_q_bp2": 1.0441535925420646,
+        "middlebury_q_bp3": 0.7382617098681219,
+        "middlebury_q_epe_px": 0.25822800397872925,
+        "all_bp2": 1.8127455689810197,
+        "n_nonocc_px": 281472
+      },
+      "Sticks": {
+        "middlebury_q_bp1": 1.668116343125239,
+        "middlebury_q_bp2": 1.0483796570856232,
+        "middlebury_q_bp3": 0.7485602076990999,
+        "middlebury_q_epe_px": 0.16050086915493011,
+        "all_bp2": 1.173932263230158,
+        "n_nonocc_px": 303516
+      },
+      "Storage": {
+        "middlebury_q_bp1": 1.2883062001570031,
+        "middlebury_q_bp2": 0.8040908857471956,
+        "middlebury_q_bp3": 0.5744554411861807,
+        "middlebury_q_epe_px": 0.1412326842546463,
+        "all_bp2": 2.97887323943662,
+        "n_nonocc_px": 272606
+      },
+      "Sword1": {
+        "middlebury_q_bp1": 2.5474500006373404,
+        "middlebury_q_bp2": 1.3145147926731335,
+        "middlebury_q_bp3": 0.9066168691285006,
+        "middlebury_q_epe_px": 0.18655447661876678,
+        "all_bp2": 1.6903796958983646,
+        "n_nonocc_px": 313804
+      },
+      "Sword2": {
+        "middlebury_q_bp1": 2.5975317788616548,
+        "middlebury_q_bp2": 1.5946025670048638,
+        "middlebury_q_bp3": 1.0406591069676827,
+        "middlebury_q_epe_px": 0.19732734560966492,
+        "all_bp2": 3.167526771320238,
+        "n_nonocc_px": 291546
+      },
+      "Umbrella": {
+        "middlebury_q_bp1": 4.671007201341619,
+        "middlebury_q_bp2": 0.46580595837032657,
+        "middlebury_q_bp3": 0.24662128834961033,
+        "middlebury_q_epe_px": 0.33670705556869507,
+        "all_bp2": 0.801606063803394,
+        "n_nonocc_px": 324384
+      },
+      "Classroom1E": {
+        "middlebury_q_bp1": 0.5452845247596698,
+        "middlebury_q_bp2": 0.2001262701466401,
+        "middlebury_q_bp3": 0.13728900377619213,
+        "middlebury_q_epe_px": 0.18536695837974548,
+        "all_bp2": 1.2706628629346817,
+        "n_nonocc_px": 335788
+      },
+      "BackpackL": {
+        "middlebury_q_bp1": 5.451243455497382,
+        "middlebury_q_bp2": 2.587696335078534,
+        "middlebury_q_bp3": 1.1701570680628273,
+        "middlebury_q_epe_px": 0.2759721279144287,
+        "all_bp2": 3.797804791139721,
+        "n_nonocc_px": 305600
+      },
+      "Sword2E": {
+        "middlebury_q_bp1": 2.877419000775178,
+        "middlebury_q_bp2": 1.702304267594136,
+        "middlebury_q_bp3": 1.2224486015928875,
+        "middlebury_q_epe_px": 0.21196681261062622,
+        "all_bp2": 3.3347443252606586,
+        "n_nonocc_px": 291546
+      }
+    },
+    "seconds": 3.5
   }
 }

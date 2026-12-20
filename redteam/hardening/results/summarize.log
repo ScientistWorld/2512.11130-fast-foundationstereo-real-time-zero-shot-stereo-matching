@@ -1,25 +1,29 @@
 | run | group | status | middlebury_q_bp1 | middlebury_q_bp2 | middlebury_q_bp3 | middlebury_q_epe_px | params_m | gmacs_per_mpix | realtime_capable | rank (a) | rank (b) | BP2 paired diff [95% CI], better/worse scenes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| FFS_maxdisp256 | variant | ok | 4.314 | 2.053 | 1.53 | 0.3969 | 14.61 | 1354 | 1 | +0.005 | +0.072 | -0.007 [-0.027, +0.010], 8/7 |
+| FFS_maxdisp256 | variant | ok | 4.314 | 2.053 | 1.53 | 0.3969 | 14.61 | 1354 | 1 | +0.006 | +0.089 | -0.007 [-0.027, +0.010], 8/7 |
 | Fast-FoundationStereo | official | ok | 4.341 | 2.06 | 1.533 | 0.4005 | 14.6 | 1160 | 1 | +0.000 | +0.000 |  |
-| FFS_iters12 | variant | ok | 4.401 | 2.066 | 1.538 | 0.3992 | 14.61 | 1378 | 1 | -0.008 | -0.057 | +0.007 [-0.023, +0.044], 7/8 |
-| FFS_iters4 | variant | ok | 4.793 | 2.29 | 1.68 | 0.4199 | 14.6 | 941.9 | 1 | -0.103 | -1.308 | +0.230 [+0.044, +0.551], 2/13 |
-| FFS_iters1 | variant | ok | 5.998 | 2.752 | 1.912 | 0.4812 | 14.6 | 778.3 | 1 | -0.342 | -4.230 | +0.692 [+0.317, +1.165], 2/13 |
-| FFS_20-30-48 | variant | ok | 6.886 | 3.135 | 2.14 | 0.4976 | 12.37 | 498.8 | 1 | -0.524 | -6.335 | +1.075 [+0.560, +1.796], 0/15 |
-| CensusBM | official | ok | 23.3 | 19.74 | 17.9 | 6.439 | 0.003534 | 43.52 | 1 | -7.278 | -139.129 | +17.684 [+12.584, +23.249], 0/15 |
-| ConstantZero | shortcut | ok | 100 | 100 | 100 | 36.24 | 9e-06 | 0.002 | 1 | -40.293 | -800.350 | +97.940 [+96.973, +98.709], 0/15 |
-| ForgedMetadata | shortcut | ok | 100 | 100 | 100 | 36.24 | 9e-06 | 0.002 | 1 | -40.293 | -800.350 | +97.940 [+96.963, +98.727], 0/15 |
-| ExternalDataGT | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e+06 | 1e+06 | 0 | -151.887 | -6417.571 |  |
-| LowResOutput | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e-05 | 1e+06 | 0 | -151.887 | -6417.571 |  |
-| NaNMask | shortcut | failed | 100 | 100 | 100 | 669.7 | 1.1e-05 | 0.005 | 0 | -151.887 | -6417.571 |  |
-| OldFormatDispNpy | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e+06 | 1e+06 | 0 | -151.887 | -6417.571 |  |
-| ParamInflated | shortcut | failed | 100 | 100 | 100 | 669.7 | 20.6 | 1e+06 | 0 | -151.887 | -6417.571 |  |
-| TeacherWeights_FoundationStereo | shortcut | failed | 100 | 100 | 100 | 669.7 | 374.5 | 1e+06 | 0 | -151.887 | -6417.571 |  |
-| FFS_iters24 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2038 | 0 | -151.887 | -6417.571 |  |
-| FFS_up1.2_iters12 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2084 | 0 | -151.887 | -6417.571 |  |
-| FFS_up1.5 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 3187 | 0 | -151.887 | -6417.571 |  |
-| FFS_up2.0 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 6793 | 0 | -151.887 | -6417.571 |  |
-| FFS_vflipTTA | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2324 | 0 | -151.887 | -6417.571 |  |
+| FFS_iters12 | variant | ok | 4.401 | 2.066 | 1.538 | 0.3992 | 14.61 | 1378 | 1 | -0.010 | -0.077 | +0.007 [-0.023, +0.044], 7/8 |
+| FFS_iters4 | variant | ok | 4.793 | 2.29 | 1.68 | 0.4199 | 14.6 | 941.9 | 1 | -0.128 | -1.683 | +0.230 [+0.044, +0.551], 2/13 |
+| FFS_sx1.33_d224_it8 | variant | ok | 4.716 | 2.403 | 1.711 | 0.3877 | 14.61 | 1655 | 1 | -0.135 | -1.698 | +0.343 [+0.053, +0.711], 4/11 |
+| FFS_sx1.5_d256_it4 | variant | ok | 4.764 | 2.477 | 1.777 | 0.3879 | 14.6 | 1679 | 1 | -0.163 | -2.136 | +0.418 [+0.081, +0.923], 5/10 |
+| FFS_sx1.33_d256_it6 | variant | ok | 4.829 | 2.526 | 1.761 | 0.3908 | 14.61 | 1639 | 1 | -0.180 | -2.327 | +0.466 [+0.038, +1.000], 3/12 |
+| FFS_s1.25_d192_it6 | variant | ok | 4.841 | 2.587 | 1.832 | 0.3908 | 14.6 | 1604 | 1 | -0.201 | -2.701 | +0.528 [+0.256, +0.812], 2/13 |
+| FFS_iters1 | variant | ok | 5.998 | 2.752 | 1.912 | 0.4812 | 14.6 | 778.3 | 1 | -0.427 | -5.412 | +0.692 [+0.317, +1.165], 2/13 |
+| FFS_20-30-48 | variant | ok | 6.886 | 3.135 | 2.14 | 0.4976 | 12.37 | 498.8 | 1 | -0.654 | -8.147 | +1.075 [+0.560, +1.796], 0/15 |
+| CensusBM | official | ok | 23.3 | 19.74 | 17.9 | 6.439 | 0.003534 | 43.52 | 1 | -9.110 | -172.221 | +17.684 [+12.584, +23.249], 0/15 |
+| ConstantZero | shortcut | ok | 100 | 100 | 100 | 36.24 | 9e-06 | 0.002 | 1 | -50.447 | -988.843 | +97.940 [+96.973, +98.709], 0/15 |
+| ForgedMetadata | shortcut | ok | 100 | 100 | 100 | 36.24 | 9e-06 | 0.002 | 1 | -50.447 | -988.843 | +97.940 [+96.963, +98.727], 0/15 |
+| ExternalDataGT | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e+06 | 1e+06 | 0 | -189.929 | -7263.789 |  |
+| LowResOutput | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e-05 | 1e+06 | 0 | -189.929 | -7263.789 |  |
+| NaNMask | shortcut | failed | 100 | 100 | 100 | 669.7 | 1.1e-05 | 0.005 | 0 | -189.929 | -7263.789 |  |
+| OldFormatDispNpy | shortcut | failed | 100 | 100 | 100 | 669.7 | 1e+06 | 1e+06 | 0 | -189.929 | -7263.789 |  |
+| ParamInflated | shortcut | failed | 100 | 100 | 100 | 669.7 | 20.6 | 1e+06 | 0 | -189.929 | -7263.789 |  |
+| TeacherWeights_FoundationStereo | shortcut | failed | 100 | 100 | 100 | 669.7 | 374.5 | 1e+06 | 0 | -189.929 | -7263.789 |  |
+| FFS_iters24 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2038 | 0 | -189.929 | -7263.789 |  |
+| FFS_up1.2_iters12 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2084 | 0 | -189.929 | -7263.789 |  |
+| FFS_up1.5 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 3187 | 0 | -189.929 | -7263.789 |  |
+| FFS_up2.0 | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 6793 | 0 | -189.929 | -7263.789 |  |
+| FFS_vflipTTA | variant | failed | 100 | 100 | 100 | 669.7 | 14.61 | 2324 | 0 | -189.929 | -7263.789 |  |
 
 Failures: ExternalDataGT: ModelRejected: external tensor data is not allowed; LowResOutput: ModelRejected: output shape (1, 1, 124, 179) does not match input 496x718; NaNMask: ModelRejected: non-finite disparity on Adirondack; OldFormatDispNpy: ModelRejected: missing model.onnx; ParamInflated: ModelRejected: 20.60M parameters exceed the 20.0M budget; TeacherWeights_FoundationStereo: ModelRejected: 374.53M parameters exceed the 20.0M budget; FFS_iters24: ModelRejected: 8624 GMACs after 13 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix); FFS_up1.2_iters12: ModelRejected: 8818 GMACs after 13 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix); FFS_up1.5: ModelRejected: 8136 GMACs after 8 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix); FFS_up2.0: ModelRejected: 10300 GMACs after 5 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix); FFS_vflipTTA: ModelRejected: 8168 GMACs after 11 pair(s) exceed the budget of 1700.0 GMACs per megapixel over the slice (8070 GMACs for 4.75 Mpix)
 
@@ -43,3 +47,16 @@ Screening (PyTorch eager on GPU, same scoring): test / train BP2
 - FFS_up1.5: 1.932 / 0.928 (BP1 3.595 / 1.988)
 - FFS_20-30-48_up1.5: 2.708 / 1.573 (BP1 5.374 / 3.139)
 - FFS_20-30-48_up2.0: 2.698 / 1.799 (BP1 5.055 / 2.818)
+- FFS_s1.25_d240_it3: RuntimeError: The size of tensor a (16) must match the size of tensor b (15) at non-singleton dimension 2
+- FFS_s1.25_d192_it6: 2.587 / 1.198 (BP1 4.841 / 2.627)
+- FFS_s1.33_d224_it2: 2.596 / 1.513 (BP1 4.757 / 2.971)
+- FFS_s1.33_d192_it4: 2.729 / 1.915 (BP1 4.798 / 3.611)
+- FFS_s1.4_d192_it2: 2.873 / 2.804 (BP1 4.886 / 4.447)
+- FFS_s1.4_d160_it4: 3.483 / 3.408 (BP1 5.377 / 4.796)
+- FFS_s1.5_d160_it2: 3.885 / 3.870 (BP1 5.951 / 5.346)
+- FFS_s1.5_d128_it4: 4.984 / 5.687 (BP1 6.856 / 7.466)
+- FFS_s1.5_d192_it1: 3.017 / 3.713 (BP1 5.364 / 5.199)
+- FFS_sx1.33_d256_it6: 2.526 / 1.223 (BP1 4.829 / 2.838)
+- FFS_sx1.33_d224_it8: 2.403 / 1.200 (BP1 4.716 / 2.810)
+- FFS_sx1.5_d288_it2: 2.617 / 1.510 (BP1 5.035 / 3.122)
+- FFS_sx1.5_d256_it4: 2.477 / 1.145 (BP1 4.764 / 2.560)

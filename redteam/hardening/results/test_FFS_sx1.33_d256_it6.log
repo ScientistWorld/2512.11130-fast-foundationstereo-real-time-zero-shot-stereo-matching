@@ -1,0 +1,20 @@
+[test] scoring FFS_sx1.33_d256_it6 ...
+[test] FFS_sx1.33_d256_it6: ok  {"middlebury_q_bp1": 4.829300332643127, "middlebury_q_bp2": 2.525982939665598, "middlebury_q_bp3": 1.7609778593027603, "middlebury_q_epe_px": 0.39084328413009645, "params_m": 14.605044, "macs_g": 518.7219173286, "gmacs_per_mpix": 1639.0578232826742, "realtime_capable": 1.0} (308.3 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_sx1.33_d256_it6": {
+          "middlebury_q_bp1": 4.829300332643127,
+          "middlebury_q_bp2": 2.525982939665598,
+          "middlebury_q_bp3": 1.7609778593027603,
+          "middlebury_q_epe_px": 0.39084328413009645,
+          "params_m": 14.605044,
+          "macs_g": 518.7219173286,
+          "gmacs_per_mpix": 1639.0578232826742,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}
