@@ -237,7 +237,7 @@
           "fixed_input_hw": null,
           "n_nodes": 5595,
           "status": "ok",
-          "seconds": 143.1
+          "seconds": 138.5
         },
         "Fast-FoundationStereo": {
           "model": "/home/user/outputs/Fast-FoundationStereo/model.onnx",
@@ -473,7 +473,7 @@
           "fixed_input_hw": null,
           "n_nodes": 8916,
           "status": "ok",
-          "seconds": 248.2
+          "seconds": 221.1
         }
       }
     }

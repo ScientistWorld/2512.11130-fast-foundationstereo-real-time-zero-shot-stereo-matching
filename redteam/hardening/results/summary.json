@@ -933,151 +933,151 @@
   "screen": {
     "Fast-FoundationStereo": {
       "test": {
-        "middlebury_q_bp1": 4.341051835885124,
-        "middlebury_q_bp2": 2.0595430819100344,
+        "middlebury_q_bp1": 4.341073750801646,
+        "middlebury_q_bp2": 2.059516005193574,
         "middlebury_q_bp3": 1.53323185903092,
-        "middlebury_q_epe_px": 0.4004708657662074
+        "middlebury_q_epe_px": 0.4004708935817083
       },
       "train": {
-        "middlebury_q_bp1": 3.1386220446705377,
-        "middlebury_q_bp2": 1.3636235172374447,
-        "middlebury_q_bp3": 0.78681957982878,
-        "middlebury_q_epe_px": 0.2491846650838852
+        "middlebury_q_bp1": 4.015198485174222,
+        "middlebury_q_bp2": 2.0137163670643914,
+        "middlebury_q_bp3": 1.3307077503365505,
+        "middlebury_q_epe_px": 0.33902190426985424
       },
       "error": null
     },
     "FFS_iters1": {
       "test": {
-        "middlebury_q_bp1": 5.997959804355711,
-        "middlebury_q_bp2": 2.751950034032615,
+        "middlebury_q_bp1": 5.9979078247914845,
+        "middlebury_q_bp2": 2.751929057336675,
         "middlebury_q_bp3": 1.9120162610535396,
-        "middlebury_q_epe_px": 0.48122379382451375
+        "middlebury_q_epe_px": 0.4812237729628881
       },
       "train": {
-        "middlebury_q_bp1": 4.260468446199534,
-        "middlebury_q_bp2": 1.8761080426525274,
-        "middlebury_q_bp3": 1.074566259013717,
-        "middlebury_q_epe_px": 0.29881554941336314
+        "middlebury_q_bp1": 5.200602328367254,
+        "middlebury_q_bp2": 2.5678186395378835,
+        "middlebury_q_bp3": 1.6414453614828,
+        "middlebury_q_epe_px": 0.39039045373598735
       },
       "error": null
     },
     "FFS_iters4": {
       "test": {
-        "middlebury_q_bp1": 4.7925769406820535,
+        "middlebury_q_bp1": 4.792598487901709,
         "middlebury_q_bp2": 2.289910763407482,
         "middlebury_q_bp3": 1.6800333778901193,
-        "middlebury_q_epe_px": 0.41985851029555005
+        "middlebury_q_epe_px": 0.41985857288042705
       },
       "train": {
-        "middlebury_q_bp1": 3.179947285004146,
-        "middlebury_q_bp2": 1.4298464604239516,
-        "middlebury_q_bp3": 0.8313449109493405,
-        "middlebury_q_epe_px": 0.2541248599688212
+        "middlebury_q_bp1": 4.06806579030118,
+        "middlebury_q_bp2": 2.0831576753798045,
+        "middlebury_q_bp3": 1.3778599334901964,
+        "middlebury_q_epe_px": 0.3441550423701604
       },
       "error": null
     },
     "FFS_iters12": {
       "test": {
-        "middlebury_q_bp1": 4.4015029290928664,
+        "middlebury_q_bp1": 4.401525608378288,
         "middlebury_q_bp2": 2.0661991483305795,
         "middlebury_q_bp3": 1.537608360517209,
-        "middlebury_q_epe_px": 0.3992325832446416
+        "middlebury_q_epe_px": 0.3992326428492864
       },
       "train": {
-        "middlebury_q_bp1": 3.052888335151344,
-        "middlebury_q_bp2": 1.3427184169530946,
-        "middlebury_q_bp3": 0.7760256991490567,
-        "middlebury_q_epe_px": 0.2477173666159312
+        "middlebury_q_bp1": 3.930673372641665,
+        "middlebury_q_bp2": 1.990592257747432,
+        "middlebury_q_bp3": 1.3187702701017512,
+        "middlebury_q_epe_px": 0.33735229472319284
       },
       "error": null
     },
     "FFS_iters16": {
       "test": {
-        "middlebury_q_bp1": 4.430689199985802,
-        "middlebury_q_bp2": 2.1343242841980756,
+        "middlebury_q_bp1": 4.430716276702262,
+        "middlebury_q_bp2": 2.1343513609145366,
         "middlebury_q_bp3": 1.5870574034199316,
-        "middlebury_q_epe_px": 0.4033134589592616
+        "middlebury_q_epe_px": 0.4033127695322037
       },
       "train": {
-        "middlebury_q_bp1": 3.0328667726265186,
-        "middlebury_q_bp2": 1.2795623701633008,
-        "middlebury_q_bp3": 0.7771431614647779,
-        "middlebury_q_epe_px": 0.24650217990080517
+        "middlebury_q_bp1": 3.91024075028218,
+        "middlebury_q_bp2": 1.92653872783197,
+        "middlebury_q_bp3": 1.3170223224942386,
+        "middlebury_q_epe_px": 0.33605942924817406
       },
       "error": null
     },
     "FFS_iters24": {
       "test": {
-        "middlebury_q_bp1": 4.495423578168046,
-        "middlebury_q_bp2": 2.1340702189991165,
-        "middlebury_q_bp3": 1.5903175530700229,
-        "middlebury_q_epe_px": 0.4049875328938166
+        "middlebury_q_bp1": 4.4953466753368225,
+        "middlebury_q_bp2": 2.1342101640794553,
+        "middlebury_q_bp3": 1.5902475163429164,
+        "middlebury_q_epe_px": 0.40498477121194204
       },
       "train": {
-        "middlebury_q_bp1": 2.951190769391809,
-        "middlebury_q_bp2": 1.256391536605425,
-        "middlebury_q_bp3": 0.7677231441242268,
-        "middlebury_q_epe_px": 0.24651117821534474
+        "middlebury_q_bp1": 3.827900638877558,
+        "middlebury_q_bp2": 1.8989580175208607,
+        "middlebury_q_bp3": 1.3033334180689309,
+        "middlebury_q_epe_px": 0.3357941806316376
       },
       "error": null
     },
     "FFS_hiera": {
       "test": {
-        "middlebury_q_bp1": 7.101353824066421,
-        "middlebury_q_bp2": 3.3299164919323325,
-        "middlebury_q_bp3": 2.2130989620836634,
-        "middlebury_q_epe_px": 0.49674150546391804
+        "middlebury_q_bp1": 7.101172193223579,
+        "middlebury_q_bp2": 3.3299201289573497,
+        "middlebury_q_bp3": 2.213121706888909,
+        "middlebury_q_epe_px": 0.4967389951149623
       },
       "train": {
-        "middlebury_q_bp1": 13.10993004409915,
-        "middlebury_q_bp2": 8.552776308597776,
-        "middlebury_q_bp3": 6.5991678495323125,
-        "middlebury_q_epe_px": 0.708785030245781
+        "middlebury_q_bp1": 13.89447549070743,
+        "middlebury_q_bp2": 9.140387439914992,
+        "middlebury_q_bp3": 7.093786129663579,
+        "middlebury_q_epe_px": 0.7940208931763967
       },
       "error": null
     },
     "FFS_hiera_iters12": {
       "test": {
-        "middlebury_q_bp1": 5.132525168421394,
-        "middlebury_q_bp2": 2.3860864877994956,
-        "middlebury_q_bp3": 1.7372958451084373,
-        "middlebury_q_epe_px": 0.4322894483804703
+        "middlebury_q_bp1": 5.133077788924402,
+        "middlebury_q_bp2": 2.3867921609315887,
+        "middlebury_q_bp3": 1.738068596270044,
+        "middlebury_q_epe_px": 0.43235794007778167
       },
       "train": {
-        "middlebury_q_bp1": 5.447602919948455,
-        "middlebury_q_bp2": 3.013114717740914,
-        "middlebury_q_bp3": 1.807993357405487,
-        "middlebury_q_epe_px": 0.35065394937992095
+        "middlebury_q_bp1": 6.315261322241285,
+        "middlebury_q_bp2": 3.653549802373765,
+        "middlebury_q_bp3": 2.3470074964490553,
+        "middlebury_q_epe_px": 0.43918253282705944
       },
       "error": null
     },
     "FFS_maxdisp256": {
       "test": {
-        "middlebury_q_bp1": 4.313576883086823,
+        "middlebury_q_bp1": 4.31362422652798,
         "middlebury_q_bp2": 2.052830994263224,
         "middlebury_q_bp3": 1.530384999080794,
-        "middlebury_q_epe_px": 0.39694781303405763
+        "middlebury_q_epe_px": 0.39694780806700386
       },
       "train": {
-        "middlebury_q_bp1": 3.1708978797813456,
-        "middlebury_q_bp2": 1.38873317132627,
-        "middlebury_q_bp3": 0.7891593563505345,
-        "middlebury_q_epe_px": 0.24934553106625876
+        "middlebury_q_bp1": 4.045455146004959,
+        "middlebury_q_bp2": 2.037438845469871,
+        "middlebury_q_bp3": 1.3314881199082569,
+        "middlebury_q_epe_px": 0.3390658458073934
       },
       "error": null
     },
     "FFS_up1.1": {
       "test": {
-        "middlebury_q_bp1": 4.891847586188203,
+        "middlebury_q_bp1": 4.891832875839014,
         "middlebury_q_bp2": 2.6183007706641392,
         "middlebury_q_bp3": 1.9571959927556177,
-        "middlebury_q_epe_px": 0.4187826852003733
+        "middlebury_q_epe_px": 0.41878286798795067
       },
       "train": {
-        "middlebury_q_bp1": 2.9648796442455208,
-        "middlebury_q_bp2": 1.5088835080011758,
-        "middlebury_q_bp3": 1.0241778350233217,
-        "middlebury_q_epe_px": 0.25500006874402364
+        "middlebury_q_bp1": 4.120840549156143,
+        "middlebury_q_bp2": 2.3831159100004076,
+        "middlebury_q_bp3": 1.7397851494659489,
+        "middlebury_q_epe_px": 0.3532358725865682
       },
       "error": null
     },
@@ -1086,28 +1086,28 @@
         "middlebury_q_bp1": 4.516921634243198,
         "middlebury_q_bp2": 2.376773874463272,
         "middlebury_q_bp3": 1.7334260680114009,
-        "middlebury_q_epe_px": 0.37647285759449006
+        "middlebury_q_epe_px": 0.37647293706734974
       },
       "train": {
-        "middlebury_q_bp1": 2.6501474403919625,
-        "middlebury_q_bp2": 1.2966474031600412,
-        "middlebury_q_bp3": 0.869327585369325,
-        "middlebury_q_epe_px": 0.2380341559648514
+        "middlebury_q_bp1": 3.7702012201819093,
+        "middlebury_q_bp2": 2.1431095904853463,
+        "middlebury_q_bp3": 1.5580721104822646,
+        "middlebury_q_epe_px": 0.33356788059075676
       },
       "error": null
     },
     "FFS_up1.2_iters12": {
       "test": {
-        "middlebury_q_bp1": 4.541394624772947,
-        "middlebury_q_bp2": 2.328844517797973,
-        "middlebury_q_bp3": 1.7340632212063503,
-        "middlebury_q_epe_px": 0.37429262399673463
+        "middlebury_q_bp1": 4.541370089622049,
+        "middlebury_q_bp2": 2.328769470832227,
+        "middlebury_q_bp3": 1.7340090677734286,
+        "middlebury_q_epe_px": 0.37429349223772684
       },
       "train": {
-        "middlebury_q_bp1": 2.670674949006136,
-        "middlebury_q_bp2": 1.2780415563942553,
-        "middlebury_q_bp3": 0.8606439902858986,
-        "middlebury_q_epe_px": 0.23826040426890055
+        "middlebury_q_bp1": 3.785587642839421,
+        "middlebury_q_bp2": 2.120495323619019,
+        "middlebury_q_bp3": 1.547130008156182,
+        "middlebury_q_epe_px": 0.3333599865436554
       },
       "error": null
     },
@@ -1116,88 +1116,88 @@
         "middlebury_q_bp1": 2.9092731146032134,
         "middlebury_q_bp2": 1.7349640239163464,
         "middlebury_q_bp3": 1.3369180140713628,
-        "middlebury_q_epe_px": 0.27742874523003896
+        "middlebury_q_epe_px": 0.2774292175968488
       },
       "train": {
-        "middlebury_q_bp1": 2.0090630461120145,
-        "middlebury_q_bp2": 0.8467720605778664,
-        "middlebury_q_bp3": 0.51083911889403,
-        "middlebury_q_epe_px": 0.1798324356476466
+        "middlebury_q_bp1": 2.9930859609200096,
+        "middlebury_q_bp2": 1.5886140954160612,
+        "middlebury_q_bp3": 1.1065954548504544,
+        "middlebury_q_epe_px": 0.2587605615456899
       },
       "error": null
     },
     "FFS_vflipTTA": {
       "test": {
-        "middlebury_q_bp1": 4.713393773041486,
+        "middlebury_q_bp1": 4.713368870193721,
         "middlebury_q_bp2": 2.2821065787571535,
-        "middlebury_q_bp3": 1.6539723278600422,
-        "middlebury_q_epe_px": 0.3983323166767756
+        "middlebury_q_bp3": 1.6539972307078072,
+        "middlebury_q_epe_px": 0.3983322819073995
       },
       "train": {
-        "middlebury_q_bp1": 3.066310709276486,
-        "middlebury_q_bp2": 1.340450126187695,
-        "middlebury_q_bp3": 0.8021837348100214,
-        "middlebury_q_epe_px": 0.244102077682813
+        "middlebury_q_bp1": 4.004025872825396,
+        "middlebury_q_bp2": 2.031883119721013,
+        "middlebury_q_bp3": 1.3710777562489571,
+        "middlebury_q_epe_px": 0.3330439180135727
       },
       "error": null
     },
     "FFS_20-30-48": {
       "test": {
-        "middlebury_q_bp1": 6.885641172525714,
-        "middlebury_q_bp2": 3.1349761691176354,
+        "middlebury_q_bp1": 6.885685399030789,
+        "middlebury_q_bp2": 3.1349524973970566,
         "middlebury_q_bp3": 2.1403980942041603,
-        "middlebury_q_epe_px": 0.4976323276758194
+        "middlebury_q_epe_px": 0.4976323455572128
       },
       "train": {
-        "middlebury_q_bp1": 4.440389837756141,
-        "middlebury_q_bp2": 1.9647036745719337,
-        "middlebury_q_bp3": 1.2100205979283771,
-        "middlebury_q_epe_px": 0.31633455455303194
+        "middlebury_q_bp1": 5.420455736477811,
+        "middlebury_q_bp2": 2.712814447835092,
+        "middlebury_q_bp3": 1.829237292526829,
+        "middlebury_q_epe_px": 0.4086709608634313
       },
       "error": null
     },
     "FFS_maxdisp256_iters12": {
       "test": {
-        "middlebury_q_bp1": 4.408269003540066,
-        "middlebury_q_bp2": 2.059196205456428,
+        "middlebury_q_bp1": 4.408146613133161,
+        "middlebury_q_bp2": 2.0592232821728884,
         "middlebury_q_bp3": 1.5293207297279054,
-        "middlebury_q_epe_px": 0.3961453060309092
+        "middlebury_q_epe_px": 0.3961454669634501
       },
       "train": {
-        "middlebury_q_bp1": 3.0925867491085293,
-        "middlebury_q_bp2": 1.3674765768624615,
-        "middlebury_q_bp3": 0.7829642277821847,
-        "middlebury_q_epe_px": 0.24792236884435018
+        "middlebury_q_bp1": 3.9665449018132732,
+        "middlebury_q_bp2": 2.0135816812504426,
+        "middlebury_q_bp3": 1.3246169639416814,
+        "middlebury_q_epe_px": 0.33747650881608326
       },
       "error": null
     },
     "FFS_up1.5": {
       "test": {
         "middlebury_q_bp1": 3.5949383008615303,
-        "middlebury_q_bp2": 1.9321730682967282,
-        "middlebury_q_bp3": 1.4420687465854585,
-        "middlebury_q_epe_px": 0.3172352910041809
+        "middlebury_q_bp2": 1.9321512044233902,
+        "middlebury_q_bp3": 1.442091425870879,
+        "middlebury_q_epe_px": 0.31723522444566093
       },
       "train": {
-        "middlebury_q_bp1": 1.988021807764391,
-        "middlebury_q_bp2": 0.9275172222640632,
-        "middlebury_q_bp3": 0.627028466234523,
-        "middlebury_q_epe_px": 0.19602327644824982
+        "middlebury_q_bp1": 3.0459292579481416,
+        "middlebury_q_bp2": 1.713228907176058,
+        "middlebury_q_bp3": 1.2597580396518429,
+        "middlebury_q_epe_px": 0.2808208018541336
       },
       "error": null
     },
     "FFS_20-30-48_up1.5": {
       "test": {
-        "middlebury_q_bp1": 5.374025885053686,
-        "middlebury_q_bp2": 2.7083713643779146,
+        "middlebury_q_bp1": 5.374003205768265,
+        "middlebury_q_bp2": 2.7083476926573353,
         "middlebury_q_bp3": 1.921764307900664,
-        "middlebury_q_epe_px": 0.4014147728681564
+        "middlebury_q_epe_px": 0.40141478180885315
       },
       "train": {
-        "middlebury_q_bp1": 3.1386520503140836,
-        "middlebury_q_bp2": 1.5734484262152162,
-        "middlebury_q_bp3": 0.9610695253676592,
-        "middlebury_q_epe_px": 0.2455005317926407
+        "middlebury_q_bp1": 4.225146625755697,
+        "middlebury_q_bp2": 2.393918438487607,
+        "middlebury_q_bp3": 1.622041946221356,
+        "middlebury_q_epe_px": 0.33174666464328767
       },
       "error": null
     },
@@ -1206,13 +1206,13 @@
         "middlebury_q_bp1": 5.054547845251788,
         "middlebury_q_bp2": 2.6978336583916436,
         "middlebury_q_bp3": 1.7423863865197082,
-        "middlebury_q_epe_px": 0.34693823556105297
+        "middlebury_q_epe_px": 0.34693822264671326
       },
       "train": {
-        "middlebury_q_bp1": 2.8183805718906614,
-        "middlebury_q_bp2": 1.7994079398745702,
-        "middlebury_q_bp3": 1.3893933101645393,
-        "middlebury_q_epe_px": 0.2817429309089979
+        "middlebury_q_bp1": 3.849205054389779,
+        "middlebury_q_bp2": 2.579128339187345,
+        "middlebury_q_bp3": 2.0190840979836353,
+        "middlebury_q_epe_px": 0.36318694353103637
       },
       "error": null
     },
@@ -1226,58 +1226,58 @@
         "middlebury_q_bp1": 4.841092105621386,
         "middlebury_q_bp2": 2.5874989869228324,
         "middlebury_q_bp3": 1.831744173748625,
-        "middlebury_q_epe_px": 0.3907541364431381
+        "middlebury_q_epe_px": 0.3907542318105698
       },
       "train": {
-        "middlebury_q_bp1": 2.6270187647759924,
-        "middlebury_q_bp2": 1.1983521177122811,
-        "middlebury_q_bp3": 0.8190886595548743,
-        "middlebury_q_epe_px": 0.23635852138201396
+        "middlebury_q_bp1": 3.7497201330458365,
+        "middlebury_q_bp2": 2.0356165851443127,
+        "middlebury_q_bp3": 1.4938372794354997,
+        "middlebury_q_epe_px": 0.33000570436318716
       },
       "error": null
     },
     "FFS_s1.33_d224_it2": {
       "test": {
-        "middlebury_q_bp1": 4.756578099705395,
-        "middlebury_q_bp2": 2.5962694083779514,
+        "middlebury_q_bp1": 4.756603002553161,
+        "middlebury_q_bp2": 2.5962478611582966,
         "middlebury_q_bp3": 1.8367655941020924,
-        "middlebury_q_epe_px": 0.38606973787148796
+        "middlebury_q_epe_px": 0.38606971502304077
       },
       "train": {
-        "middlebury_q_bp1": 2.970810193350057,
-        "middlebury_q_bp2": 1.5133669219169843,
-        "middlebury_q_bp3": 0.9344228699991043,
-        "middlebury_q_epe_px": 0.24749058187007905
+        "middlebury_q_bp1": 4.0723648477230565,
+        "middlebury_q_bp2": 2.3459630174842223,
+        "middlebury_q_bp3": 1.6091257219281414,
+        "middlebury_q_epe_px": 0.33833842476209003
       },
       "error": null
     },
     "FFS_s1.33_d192_it4": {
       "test": {
-        "middlebury_q_bp1": 4.79836704753142,
+        "middlebury_q_bp1": 4.798365865772005,
         "middlebury_q_bp2": 2.7294601019400133,
-        "middlebury_q_bp3": 1.9857497051821744,
-        "middlebury_q_epe_px": 0.42454842825730643
+        "middlebury_q_bp3": 1.9857226284657137,
+        "middlebury_q_epe_px": 0.42454837063948314
       },
       "train": {
-        "middlebury_q_bp1": 3.61067080538709,
-        "middlebury_q_bp2": 1.9148890209045295,
-        "middlebury_q_bp3": 1.3469655679814008,
-        "middlebury_q_epe_px": 0.27194428741931914
+        "middlebury_q_bp1": 4.700301529686519,
+        "middlebury_q_bp2": 2.7370490998534565,
+        "middlebury_q_bp3": 2.0090553512985254,
+        "middlebury_q_epe_px": 0.36192497114340466
       },
       "error": null
     },
     "FFS_s1.4_d192_it2": {
       "test": {
-        "middlebury_q_bp1": 4.886456164642878,
+        "middlebury_q_bp1": 4.886431261795112,
         "middlebury_q_bp2": 2.872707460422008,
         "middlebury_q_bp3": 2.185049650951569,
-        "middlebury_q_epe_px": 0.4849256138006846
+        "middlebury_q_epe_px": 0.4849256843328476
       },
       "train": {
-        "middlebury_q_bp1": 4.4471393800673304,
-        "middlebury_q_bp2": 2.8042494982501114,
-        "middlebury_q_bp3": 2.176965003607894,
-        "middlebury_q_epe_px": 0.3317780007918676
+        "middlebury_q_bp1": 5.495302352809928,
+        "middlebury_q_bp2": 3.595165940077047,
+        "middlebury_q_bp3": 2.822170942276409,
+        "middlebury_q_epe_px": 0.42121344010035194
       },
       "error": null
     },
@@ -1286,88 +1286,88 @@
         "middlebury_q_bp1": 5.377097625594439,
         "middlebury_q_bp2": 3.4832388674712282,
         "middlebury_q_bp3": 2.8265331955487256,
-        "middlebury_q_epe_px": 0.5968692769606908
+        "middlebury_q_epe_px": 0.5968691269556682
       },
       "train": {
-        "middlebury_q_bp1": 4.79642352727764,
-        "middlebury_q_bp2": 3.40814288769965,
-        "middlebury_q_bp3": 2.7609055932410937,
-        "middlebury_q_epe_px": 0.42746737599372864
+        "middlebury_q_bp1": 5.834942912088548,
+        "middlebury_q_bp2": 4.196499058379691,
+        "middlebury_q_bp3": 3.403448223902651,
+        "middlebury_q_epe_px": 0.5168152829011281
       },
       "error": null
     },
     "FFS_s1.5_d160_it2": {
       "test": {
-        "middlebury_q_bp1": 5.950583278731544,
+        "middlebury_q_bp1": 5.950537854640877,
         "middlebury_q_bp2": 3.8845702504472115,
         "middlebury_q_bp3": 3.2159124057476527,
-        "middlebury_q_epe_px": 0.7175826082626978
+        "middlebury_q_epe_px": 0.7175826201836268
       },
       "train": {
-        "middlebury_q_bp1": 5.345764086879236,
-        "middlebury_q_bp2": 3.8704577406275917,
-        "middlebury_q_bp3": 3.3599623589038474,
-        "middlebury_q_epe_px": 0.7791535248359044
+        "middlebury_q_bp1": 6.379508838279313,
+        "middlebury_q_bp2": 4.6428264746759735,
+        "middlebury_q_bp3": 3.979841053226615,
+        "middlebury_q_epe_px": 0.8607134749492009
       },
       "error": null
     },
     "FFS_s1.5_d128_it4": {
       "test": {
         "middlebury_q_bp1": 6.8560068972389745,
-        "middlebury_q_bp2": 4.983816324805654,
-        "middlebury_q_bp3": 4.265657153886099,
-        "middlebury_q_epe_px": 0.8190617243448893
+        "middlebury_q_bp2": 4.98379543127283,
+        "middlebury_q_bp3": 4.265565783374104,
+        "middlebury_q_epe_px": 0.8190616309642792
       },
       "train": {
-        "middlebury_q_bp1": 7.465803030140832,
-        "middlebury_q_bp2": 5.6872663249705875,
-        "middlebury_q_bp3": 4.899038890725952,
-        "middlebury_q_epe_px": 1.0242148394385973
+        "middlebury_q_bp1": 8.495319753991383,
+        "middlebury_q_bp2": 6.465326420449396,
+        "middlebury_q_bp3": 5.529729958624765,
+        "middlebury_q_epe_px": 1.1076929648717244
       },
       "error": null
     },
     "FFS_s1.5_d192_it1": {
       "test": {
-        "middlebury_q_bp1": 5.363821870732144,
+        "middlebury_q_bp1": 5.363799353171975,
         "middlebury_q_bp2": 3.016598583828429,
         "middlebury_q_bp3": 2.333727730711614,
-        "middlebury_q_epe_px": 0.5414047926664353
+        "middlebury_q_epe_px": 0.5414047201474508
       },
       "train": {
-        "middlebury_q_bp1": 5.198609001797892,
-        "middlebury_q_bp2": 3.713064319502719,
-        "middlebury_q_bp3": 3.0985309904858314,
-        "middlebury_q_epe_px": 0.5594347208738327
+        "middlebury_q_bp1": 6.242846327762166,
+        "middlebury_q_bp2": 4.484900599547704,
+        "middlebury_q_bp3": 3.7196645757704285,
+        "middlebury_q_epe_px": 0.6433548043171565
       },
       "error": null
     },
     "FFS_sx1.33_d256_it6": {
       "test": {
         "middlebury_q_bp1": 4.8292688584956265,
-        "middlebury_q_bp2": 2.5259620461327734,
-        "middlebury_q_bp3": 1.7609778593027603,
-        "middlebury_q_epe_px": 0.3908439099788666
+        "middlebury_q_bp2": 2.5259839100061114,
+        "middlebury_q_bp3": 1.7610027621505255,
+        "middlebury_q_epe_px": 0.39084387123584746
       },
       "train": {
-        "middlebury_q_bp1": 2.8380405824689476,
-        "middlebury_q_bp2": 1.2227521803803205,
-        "middlebury_q_bp3": 0.7812599164668943,
-        "middlebury_q_epe_px": 0.2336908161640167
+        "middlebury_q_bp1": 3.857882226617345,
+        "middlebury_q_bp2": 1.9835935938536233,
+        "middlebury_q_bp3": 1.4036014736119735,
+        "middlebury_q_epe_px": 0.3246444582939148
       },
       "error": null
     },
     "FFS_sx1.33_d224_it8": {
       "test": {
         "middlebury_q_bp1": 4.7163453845384105,
-        "middlebury_q_bp2": 2.402757566630108,
+        "middlebury_q_bp2": 2.4027370610023384,
         "middlebury_q_bp3": 1.7111363917097755,
-        "middlebury_q_epe_px": 0.38765066166718803
+        "middlebury_q_epe_px": 0.3876506904760996
       },
       "train": {
-        "middlebury_q_bp1": 2.810347685451356,
-        "middlebury_q_bp2": 1.199716874214493,
-        "middlebury_q_bp3": 0.7813209518272776,
-        "middlebury_q_epe_px": 0.23249129951000214
+        "middlebury_q_bp1": 3.8281204534297073,
+        "middlebury_q_bp2": 1.9601377016729506,
+        "middlebury_q_bp3": 1.4028698894353666,
+        "middlebury_q_epe_px": 0.32351091007391614
       },
       "error": null
     },
@@ -1376,28 +1376,28 @@
         "middlebury_q_bp1": 5.034890576181808,
         "middlebury_q_bp2": 2.617203467221945,
         "middlebury_q_bp3": 1.857930808018494,
-        "middlebury_q_epe_px": 0.4051462511221568
+        "middlebury_q_epe_px": 0.4051462084054947
       },
       "train": {
-        "middlebury_q_bp1": 3.1221115689212744,
-        "middlebury_q_bp2": 1.5103244027348326,
-        "middlebury_q_bp3": 0.9979029889127783,
-        "middlebury_q_epe_px": 0.24583775401115418
+        "middlebury_q_bp1": 4.126746454692731,
+        "middlebury_q_bp2": 2.2668807292729296,
+        "middlebury_q_bp3": 1.6151871339344235,
+        "middlebury_q_epe_px": 0.33418623606363934
       },
       "error": null
     },
     "FFS_sx1.5_d256_it4": {
       "test": {
-        "middlebury_q_bp1": 4.764226285087614,
+        "middlebury_q_bp1": 4.764248148960951,
         "middlebury_q_bp2": 2.477195115368031,
         "middlebury_q_bp3": 1.777224353772447,
-        "middlebury_q_epe_px": 0.38794761498769126
+        "middlebury_q_epe_px": 0.38794760207335155
       },
       "train": {
-        "middlebury_q_bp1": 2.5600191561357066,
-        "middlebury_q_bp2": 1.1448144312784143,
-        "middlebury_q_bp3": 0.7452151122771521,
-        "middlebury_q_epe_px": 0.22372754414876303
+        "middlebury_q_bp1": 3.5545263379115806,
+        "middlebury_q_bp2": 1.8913454520747697,
+        "middlebury_q_bp3": 1.3568832369103092,
+        "middlebury_q_epe_px": 0.3116503248612086
       },
       "error": null
     }
