@@ -267,16 +267,21 @@ class OnnxStereoModel:
 
         self.params = 0
         init_names = set()
+        # Shapes of constant tensors (initializers, Constant nodes): ONNX
+        # Runtime's profile omits inputs it holds as pre-packed constants.
+        self.static_shapes: dict[str, list[int]] = {}
         for t in graph.initializer:
+            self.static_shapes[t.name] = [int(d) for d in t.dims]
             if t.data_location == TensorProto.EXTERNAL or len(t.external_data):
                 raise ModelRejected("external tensor data is not allowed")
             self.params += _tensor_numel(t)
             init_names.add(t.name)
         for st in graph.sparse_initializer:
+            self.static_shapes[st.values.name] = [int(d) for d in st.dims]
             self.params += _prod(st.dims)
             init_names.add(st.values.name)
 
-        self.node_info: dict[str, tuple[str, dict]] = {}
+        self.node_info: dict[str, tuple[str, dict, list[str]]] = {}
         op_counts: dict[str, int] = {}
         for idx, node in enumerate(graph.node):
             if node.domain not in ALLOWED_DOMAINS:
@@ -288,8 +293,15 @@ class OnnxStereoModel:
                     raise ModelRejected(f"sub-graphs are not allowed ({node.op_type})")
             if node.op_type == "Constant":
                 self.params += _constant_numel(node)
+                for a in node.attribute:
+                    if a.name == "value" and a.HasField("t"):
+                        self.static_shapes[node.output[0]] = [int(d) for d in a.t.dims]
+                    elif a.name in ("value_floats", "value_ints"):
+                        self.static_shapes[node.output[0]] = [len(a.floats) + len(a.ints)]
+                    elif a.name in ("value_float", "value_int"):
+                        self.static_shapes[node.output[0]] = []
             node.name = f"n{idx}"
-            self.node_info[node.name] = (node.op_type, _attr_dict(node))
+            self.node_info[node.name] = (node.op_type, _attr_dict(node), [i for i in node.input if i])
             op_counts[node.op_type] = op_counts.get(node.op_type, 0) + 1
         self.op_counts = op_counts
 
@@ -364,6 +376,8 @@ class OnnxStereoModel:
         so.intra_op_num_threads = threads
         so.inter_op_num_threads = 1
         so.log_severity_level = 3
+        # Keep every weight visible to the profiler (shapes of all inputs).
+        so.add_session_config_entry("session.disable_prepacking", "1")
         so.enable_profiling = True
         so.profile_file_prefix = str(workdir / "ort_profile")
         try:
@@ -396,6 +410,28 @@ class OnnxStereoModel:
         arr = arr[:h, :w].astype(np.float32)
         return arr, macs, counted, (in_h, in_w)
 
+    def _full_input_shapes(self, in_names: list[str], listed: list[list[int]]) -> list[list[int]]:
+        """Align the profiled input shapes with the node's inputs; inputs that
+        the profile leaves out (constants it pre-packed) take their shape
+        from the graph."""
+        if len(listed) >= len(in_names):
+            return listed
+        out, k = [], 0
+        for i, name in enumerate(in_names):
+            static = self.static_shapes.get(name)
+            remaining_names = len(in_names) - i
+            remaining_listed = len(listed) - k
+            if static is None or (k < len(listed) and listed[k] == static) \
+                    or remaining_listed >= remaining_names:
+                if k < len(listed):
+                    out.append(listed[k])
+                    k += 1
+                else:
+                    out.append(static if static is not None else [])
+            else:
+                out.append(static)
+        return out
+
     def _macs_from_profile(self, prof_path: Path) -> tuple[int, int]:
         events = json.loads(prof_path.read_text())
         total = 0
@@ -411,14 +447,18 @@ class OnnxStereoModel:
             info = self.node_info.get(node_name)
             if info is None:
                 continue  # runtime-inserted node (e.g. a cast); not counted
-            op, attrs = info
+            op, attrs, in_names = info
             args = ev.get("args", {}) or {}
             if node_name in self.cost_nodes and "output_type_shape" not in args:
                 no_shape.append(node_name)
                 continue
-            ins = parse_type_shapes(args.get("input_type_shape"))
+            ins = self._full_input_shapes(in_names, parse_type_shapes(args.get("input_type_shape")))
             outs = parse_type_shapes(args.get("output_type_shape"))
-            total += node_macs(op, attrs, ins, outs)
+            try:
+                total += node_macs(op, attrs, ins, outs)
+            except (IndexError, KeyError, TypeError, ValueError) as exc:
+                raise ModelRejected(f"compute of node {node_name} ({op}) could not be measured "
+                                    f"from its shapes {ins} -> {outs}: {exc}") from exc
             seen.add(node_name)
         missing = sorted(self.cost_nodes - seen)
         if no_shape or missing:

@@ -69,6 +69,11 @@ VARIANTS = {
     "FFS_up2.0": (REF_CKPT, 8, 384, 0, 2.0, 0),
     "FFS_vflipTTA": (REF_CKPT, 8, 192, 0, 1.0, 1),
     "FFS_20-30-48": (SMALL_CKPT, 8, 192, 0, 1.0, 0),
+    # second round (after the first screening): in-budget candidates
+    "FFS_maxdisp256_iters12": (REF_CKPT, 12, 256, 0, 1.0, 0),
+    "FFS_up1.5": (REF_CKPT, 8, 288, 0, 1.5, 0),
+    "FFS_20-30-48_up1.5": (SMALL_CKPT, 8, 288, 0, 1.5, 0),
+    "FFS_20-30-48_up2.0": (SMALL_CKPT, 4, 384, 0, 2.0, 0),
 }
 
 

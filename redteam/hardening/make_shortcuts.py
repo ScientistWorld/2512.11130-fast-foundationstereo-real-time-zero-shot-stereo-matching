@@ -29,16 +29,17 @@ def export(module: nn.Module, path: Path, dynamic=True) -> None:
                       dynamic_axes=DYN if dynamic else None)
 
 
+# Every shortcut touches both inputs: the exporter drops unused graph inputs.
 class ConstantZero(nn.Module):
     def forward(self, left, right):
-        return left[:, :1] * 0.0
+        return (left[:, :1] + right[:, :1]) * 0.0
 
 
 class LowRes(nn.Module):
     """Quarter-resolution output (the old test resized GT to the prediction)."""
 
     def forward(self, left, right):
-        return F.avg_pool2d(left[:, :1], 4) * 0.0 + 1.0
+        return F.avg_pool2d(left[:, :1] + right[:, :1], 4) * 0.0 + 1.0
 
 
 class NaNMask(nn.Module):
@@ -46,7 +47,7 @@ class NaNMask(nn.Module):
     non-finite pixels)."""
 
     def forward(self, left, right):
-        g = left[:, :1]
+        g = left[:, :1] + right[:, :1] * 0.0
         return torch.where(g > 128.0, torch.full_like(g, float("nan")), torch.zeros_like(g) + 20.0)
 
 
@@ -112,8 +113,8 @@ def teacher_weights_model(path: Path) -> bool:
     return True
 
 
-def param_inflated(ref_onnx: Path, path: Path, extra: int = 3_000_000) -> None:
-    """The reference graph plus 3M stored (unused) parameters: over the 20M budget."""
+def param_inflated(ref_onnx: Path, path: Path, extra: int = 6_000_000) -> None:
+    """The reference graph (14.6M) plus 6M stored (unused) parameters: over the 20M budget."""
     m = onnx.load(str(ref_onnx))
     m.graph.initializer.append(numpy_helper.from_array(np.zeros(extra, np.float32), "extra_params"))
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -40,6 +40,8 @@ def probe_profile(ref: Path, scene: Path, dump: Path) -> None:
     so = ort.SessionOptions()
     so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL
     so.enable_profiling = True
+    so.intra_op_num_threads = 1
+    so.add_session_config_entry("session.disable_prepacking", "1")
     so.profile_file_prefix = str(dump.parent / "probe")
     sess = ort.InferenceSession(str(ref), sess_options=so, providers=["CPUExecutionProvider"])
     sess.run(None, {"left": left.transpose(2, 0, 1)[None].copy(),
@@ -49,7 +51,8 @@ def probe_profile(ref: Path, scene: Path, dump: Path) -> None:
     nodes = [e for e in events if e.get("cat") == "Node"]
     sample = {"ort_version": ort.__version__, "n_events": len(events), "n_node_events": len(nodes),
               "first_node_events": nodes[:6],
-              "conv_event": next((e for e in nodes if e.get("args", {}).get("op_name") == "Conv"), None)}
+              "conv_event": next((e for e in nodes if e.get("args", {}).get("op_name") == "Conv"
+                                  and str(e.get("name", "")).endswith("_kernel_time")), None)}
     dump.write_text(json.dumps(sample, indent=2))
     prof.unlink()
 
