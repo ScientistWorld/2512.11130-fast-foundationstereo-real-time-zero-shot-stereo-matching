@@ -1,29 +1,8 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
-
+# TEMPORARY (redteam audit job): runs every redteam/<name>/run.sh, then
+# restores outputs/, scoring/, data/stereo_io.py and the GT. Restored from git
+# after the audit.
 cd /home/user
-
-test -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
-test -f data/downloads/ffs_weights/23-36-37/cfg.yaml
-test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
-test -f data/downloads/middlebury2014/Adirondack-perfect/im1.png
-test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
-
-rm -rf outputs/Fast-FoundationStereo/Adirondack-perfect
-rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
-rm -f scoring/per_scene_scores.json scoring/per_scene_scores_train.json scoring/per_scene_scores_test.json
-
-bash scripts/method.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+nvidia-smi || true
+python -c "import torch, numpy, cv2, timm; print(torch.__version__, numpy.__version__, cv2.__version__, timm.__version__)" || true
+bash redteam/run_all.sh
