@@ -1,9 +1,29 @@
 #!/bin/bash
-# TEMPORARY (redteam audit job 2): rerun the GPU runs that hit OOM / an import
-# error in job 1, then re-summarise and restore the workspace. Restored from
-# git after the audit.
+# Example job script submitted via the end-of-turn YAML block.
+#
+# This runs inside the compute container with:
+#   - Your workspace mounted at /home/user
+#   - GPU(s) available
+#   - No internet access
+#
+# Make sure all data, code, and dependencies are already in the
+# workspace or baked into the container before submitting.
+
+set -e
+
 cd /home/user
-nvidia-smi --query-gpu=name,memory.total --format=csv || true
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-FORCE=1 bash redteam/run_all.sh ref_seeds weaker_iters1 better_iters16 better_hiera \
-  better_teacher_fs shortcut_teacher_forged_metadata shortcut_teacher_nan_constraints
+
+test -f data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth
+test -f data/downloads/ffs_weights/23-36-37/cfg.yaml
+test -f data/downloads/middlebury2014/Adirondack-perfect/im0.png
+test -f data/downloads/middlebury2014/Adirondack-perfect/im1.png
+test -f data/downloads/middlebury2014/Adirondack-perfect/disp0.pfm
+
+rm -rf outputs/Fast-FoundationStereo/Adirondack-perfect
+rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/per_scene_scores.json scoring/per_scene_scores_train.json scoring/per_scene_scores_test.json
+
+bash scripts/method.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --compare
