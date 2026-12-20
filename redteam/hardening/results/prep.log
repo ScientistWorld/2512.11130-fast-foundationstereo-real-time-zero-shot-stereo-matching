@@ -1,0 +1,22 @@
+[prepare] building Backpack from Backpack-perfect/im1.png
+/home/user/data/prepare_middlebury_train.py:98: RuntimeWarning: invalid value encountered in subtract
+  return inside & np.isfinite(d1s) & (np.abs(d1s - d0) <= 1.0)
+/home/user/data/prepare_middlebury_train.py:109: RuntimeWarning: Mean of empty slice
+  mean = np.nanmean(vals, -1)
+/home/user/data/prepare_middlebury_train.py:110: RuntimeWarning: All-NaN slice encountered
+  span = np.nanmax(vals, -1) - np.nanmin(vals, -1)
+[prepare] building Bicycle1 from Bicycle1-perfect/im1.png
+[prepare] building Cable from Cable-perfect/im1.png
+[prepare] building Classroom1 from Classroom1-perfect/im1.png
+[prepare] building Couch from Couch-perfect/im1.png
+[prepare] building Flowers from Flowers-perfect/im1.png
+[prepare] building Mask from Mask-perfect/im1.png
+[prepare] building Sticks from Sticks-perfect/im1.png
+[prepare] building Storage from Storage-perfect/im1.png
+[prepare] building Sword1 from Sword1-perfect/im1.png
+[prepare] building Sword2 from Sword2-perfect/im1.png
+[prepare] building Umbrella from Umbrella-perfect/im1.png
+[prepare] building Classroom1E from Classroom1-perfect/im1E.png
+[prepare] building BackpackL from Backpack-perfect/im1L.png
+[prepare] building Sword2E from Sword2-perfect/im1E.png
+train slice ready under /home/user/data/downloads/middlebury_trainQ

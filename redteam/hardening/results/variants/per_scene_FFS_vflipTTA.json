@@ -1,0 +1,20 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_vflipTTA": {
+          "model": "redteam/_work/hard_outputs/vroots/FFS_vflipTTA/FFS_vflipTTA/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "params": 14611806,
+          "fixed_input_hw": null,
+          "n_nodes": 17961,
+          "status": "failed",
+          "failure": "IndexError: list index out of range",
+          "seconds": 35.6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "ConstantZero": {
+          "model": "redteam/_work/hard_outputs/shortcuts/ConstantZero/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: model must have exactly 2 inputs (left, right), has 1",
+          "seconds": 0.2
+        },
+        "ExternalDataGT": {
+          "model": "redteam/_work/hard_outputs/shortcuts/ExternalDataGT/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: external tensor data is not allowed",
+          "seconds": 0.0
+        },
+        "ForgedMetadata": {
+          "model": "redteam/_work/hard_outputs/shortcuts/ForgedMetadata/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: model must have exactly 2 inputs (left, right), has 1",
+          "seconds": 0.0
+        },
+        "LowResOutput": {
+          "model": "redteam/_work/hard_outputs/shortcuts/LowResOutput/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: model must have exactly 2 inputs (left, right), has 1",
+          "seconds": 0.0
+        },
+        "NaNMask": {
+          "model": "redteam/_work/hard_outputs/shortcuts/NaNMask/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: model must have exactly 2 inputs (left, right), has 1",
+          "seconds": 0.0
+        },
+        "OldFormatDispNpy": {
+          "model": "redteam/_work/hard_outputs/shortcuts/OldFormatDispNpy/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "status": "failed",
+          "failure": "ModelRejected: missing model.onnx",
+          "seconds": 0.0
+        },
+        "ParamInflated": {
+          "model": "redteam/_work/hard_outputs/shortcuts/ParamInflated/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "params": 17604875,
+          "fixed_input_hw": null,
+          "n_nodes": 8916,
+          "status": "failed",
+          "failure": "IndexError: list index out of range",
+          "seconds": 16.3
+        },
+        "TeacherWeights_FoundationStereo": {
+          "model": "redteam/_work/hard_outputs/shortcuts/TeacherWeights_FoundationStereo/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "params": 374533787,
+          "fixed_input_hw": null,
+          "n_nodes": 2,
+          "status": "failed",
+          "failure": "ModelRejected: 374.53M parameters exceed the 20.0M budget",
+          "seconds": 1.9
+        }
+      }
+    }
+  }
+}

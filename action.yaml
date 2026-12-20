@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Hardening check: export FFS + CensusBM to ONNX, measure budget, GPU screening of variants, official hidden test + train eval, shortcuts and chosen variants through the hidden test (redteam/hardening/run_hardening.sh, resumable)."

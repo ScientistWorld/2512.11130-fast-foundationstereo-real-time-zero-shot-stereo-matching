@@ -1,0 +1,104 @@
+[test] scoring ConstantZero ...
+[test] ConstantZero: failed ModelRejected: model must have exactly 2 inputs (left, right), has 1 {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.2 s)
+[test] scoring ExternalDataGT ...
+[test] ExternalDataGT: failed ModelRejected: external tensor data is not allowed {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.0 s)
+[test] scoring ForgedMetadata ...
+[test] ForgedMetadata: failed ModelRejected: model must have exactly 2 inputs (left, right), has 1 {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.0 s)
+[test] scoring LowResOutput ...
+[test] LowResOutput: failed ModelRejected: model must have exactly 2 inputs (left, right), has 1 {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.0 s)
+[test] scoring NaNMask ...
+[test] NaNMask: failed ModelRejected: model must have exactly 2 inputs (left, right), has 1 {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.0 s)
+[test] scoring OldFormatDispNpy ...
+[test] OldFormatDispNpy: failed ModelRejected: missing model.onnx {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 1000000.0, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (0.0 s)
+[test] scoring ParamInflated ...
+[test] ParamInflated: failed IndexError: list index out of range {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 17.604875, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (16.3 s)
+[test] scoring TeacherWeights_FoundationStereo ...
+[test] TeacherWeights_FoundationStereo: failed ModelRejected: 374.53M parameters exceed the 20.0M budget {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 374.533787, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (1.9 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "ConstantZero": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "ExternalDataGT": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "ForgedMetadata": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "LowResOutput": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "NaNMask": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "OldFormatDispNpy": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 1000000.0,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "ParamInflated": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 17.604875,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        },
+        "TeacherWeights_FoundationStereo": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 374.533787,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

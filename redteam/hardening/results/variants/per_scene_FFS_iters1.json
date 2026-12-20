@@ -1,0 +1,20 @@
+{
+  "slice": "test",
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_iters1": {
+          "model": "redteam/_work/hard_outputs/vroots/FFS_iters1/FFS_iters1/model.onnx",
+          "threads": 1,
+          "scenes": {},
+          "params": 14603454,
+          "fixed_input_hw": null,
+          "n_nodes": 4702,
+          "status": "failed",
+          "failure": "IndexError: list index out of range",
+          "seconds": 11.2
+        }
+      }
+    }
+  }
+}

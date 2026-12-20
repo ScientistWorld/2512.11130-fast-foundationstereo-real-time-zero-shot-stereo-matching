@@ -1,0 +1,6 @@
+FFS_iters24
+FFS_up1.2_iters12
+FFS_20-30-48
+FFS_iters1
+FFS_vflipTTA
+FFS_up2.0

@@ -1,0 +1,20 @@
+[test] scoring FFS_20-30-48 ...
+[test] FFS_20-30-48: failed IndexError: list index out of range {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 12.36744, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (12.1 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "FFS_20-30-48": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 12.36744,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}

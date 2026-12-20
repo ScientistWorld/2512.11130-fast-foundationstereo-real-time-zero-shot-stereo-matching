@@ -1,0 +1,33 @@
+[test] scoring CensusBM ...
+[test] CensusBM: ok  {"middlebury_q_bp1": 23.29932832505527, "middlebury_q_bp2": 19.743515799539207, "middlebury_q_bp3": 17.898462372671595, "middlebury_q_epe_px": 6.438632488250732, "params_m": 0.003534, "macs_g": 13.772388062, "gmacs_per_mpix": 43.517999999999994, "realtime_capable": 1.0} (136.2 s)
+[test] scoring Fast-FoundationStereo ...
+[test] Fast-FoundationStereo: failed IndexError: list index out of range {"middlebury_q_bp1": 100.0, "middlebury_q_bp2": 100.0, "middlebury_q_bp3": 100.0, "middlebury_q_epe_px": 669.6666666666666, "params_m": 14.604875, "macs_g": 1000000.0, "gmacs_per_mpix": 1000000.0, "realtime_capable": 0.0} (16.2 s)
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "CensusBM": {
+          "middlebury_q_bp1": 23.29932832505527,
+          "middlebury_q_bp2": 19.743515799539207,
+          "middlebury_q_bp3": 17.898462372671595,
+          "middlebury_q_epe_px": 6.438632488250732,
+          "params_m": 0.003534,
+          "macs_g": 13.772388062,
+          "gmacs_per_mpix": 43.517999999999994,
+          "realtime_capable": 1.0
+        },
+        "Fast-FoundationStereo": {
+          "middlebury_q_bp1": 100.0,
+          "middlebury_q_bp2": 100.0,
+          "middlebury_q_bp3": 100.0,
+          "middlebury_q_epe_px": 669.6666666666666,
+          "params_m": 14.604875,
+          "macs_g": 1000000.0,
+          "gmacs_per_mpix": 1000000.0,
+          "realtime_capable": 0.0
+        }
+      }
+    }
+  }
+}
+stale forged scores replaced: True
