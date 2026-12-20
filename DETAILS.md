@@ -464,13 +464,13 @@ Each metric is averaged over the scenes with equal weight per scene.
 
 </details>
 
----
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 59m | **GPU**: 2.3h
+- **Jobs**: 6 total (6 completed, 0 failed)
 
-# Reproduction Milestones
-
-**Current: core_claim**
-
-## Progress Log
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-12-20] - core_claim (hardening, iteration 11)
 - Hidden test is now the paper's Middlebury-Q benchmark (15 MiddEval3 training scenes, held only in `eval/test/`); submissions are ONNX graphs run by the evaluator, with parameters and MACs measured from that run and enforced as budgets.
@@ -511,6 +511,15 @@ Each metric is averaged over the scenes with equal weight per scene.
 - The official Fast-FoundationStereo checkpoint ran end-to-end on Middlebury 2014 Adirondack-perfect at full image scale.
 - Evaluation produced BP1/BP2/BP3 of 3.656/1.366/0.814 with the paper's compact-model constraint metrics recorded.
 - Added Jadeplant-perfect as a second Middlebury scene for the next submitted job toward `core_claim_plus`.
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: core_claim**
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
