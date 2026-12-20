@@ -1,5 +1,7 @@
 # Train/Test Evaluation Design Notes
 
+> Superseded by `HARDENING.md` (iteration 11): the design described here (single-scene `disp.npy` outputs, self-reported constraints, SGBM, `data/stereo_io.py`) was replaced. Kept for history.
+
 ## Checks Performed
 
 - Reviewed `eval/train/evaluate.py`, `eval/test/evaluate.py`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `scoring/reference.json`.

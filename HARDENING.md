@@ -1,0 +1,167 @@
+# Hardening report (iteration 11)
+
+Every number below comes from a run of the final code. The tools are under `redteam/hardening/`:
+
+- `run_hardening.sh`: budget, official scores, shortcuts, variants.
+- `run_round3.sh`: same-compute variants.
+- `scripts/reproduce.sh` (via `scripts/run.sh`): the final end-to-end reproduction.
+
+Results, logs and the combined table (`summary.md`, `summary.json`) are in `redteam/hardening/results/`.
+
+"Before" numbers are from `REDTEAM.md`. That test scored the odd image rows of one full-resolution Middlebury scene (Adirondack); its even rows were the train slice.
+
+## What the gym is now
+
+- **Hidden test: the paper's own Middlebury-Q benchmark.** These are the 15 MiddEval3 training scenes at quarter resolution, scored on non-occluded pixels, the Table 1 column.
+  - Images and ground truth live only in `eval/test/data/`; nothing outside `eval/test/` is imported or read.
+- **Submission = one ONNX graph.** Each method submits `outputs/<method>/model.onnx`, a raw RGB pair → disparity.
+  - The hidden test runs the graph itself with ONNX Runtime on the CPU (graph optimizations off, one thread, weight pre-packing off). It reads the ground truth only after the model has returned.
+  - Nothing else a method writes is read: no predictions, no metadata, no self-reported constraints.
+- **Constraints are measured by the evaluator and act as gates.**
+  - Parameters: every stored element in the graph, at most 20M.
+  - Compute: MACs counted per executed node from ONNX Runtime's profile of the evaluator's own run, at most 1700 GMACs per input megapixel over the slice. 1700 is 1.5× the reference's 1127, measured on train pairs and rounded up to 50.
+  - Rejected graphs:
+    - external tensor data, model-local functions or non-standard domains;
+    - control flow and random ops;
+    - ops the counter cannot model, such as `Attention`, `DFT` or `Det`.
+- **A failed run gets the worst value in every quality metric.** Failure covers a missing or invalid model, a wrong output shape, non-finite output, or a budget exceeded. The worst values are BP = 100 and EPE = the mean image width, which is the maximum after clipping. A failed run also gets `realtime_capable = 0`.
+  - Every directory under `outputs/` is scored.
+  - `scoring/scores_test.json` is deleted at start and always rewritten.
+  - The test always finishes.
+- **Visible train slice: 15 pairs from 12 Middlebury 2014 scenes that are not test scenes**, three of them with exposure- or lighting-changed right images.
+  - It is built at quarter resolution exactly the way MiddEval3 builds its quarter-resolution ground truth. I checked this against MiddEval3's full- and quarter-resolution files for ArtL, Teddy and Adirondack:
+    - the median of each 4×4 block reproduces about 99% of its GT values;
+    - "valid when at least 8 of 16 are valid" reproduces 100% of its validity;
+    - the mask follows the same median rule (98.6%);
+    - images are area-averaged (mean difference 1.2 grey levels).
+  - `eval/train/` is a separate copy of the same protocol and shares no code with `eval/test/`.
+- **Reference:** the official Fast-FoundationStereo 23-36-37 checkpoint with the paper's Middlebury-Q settings: 8 refinement iterations, maximum disparity 192, fp32.
+  - It is exported by `method/export_onnx.py`. The only rewritten ops are the ones the exporter cannot trace: the cost volumes as static slices, the convex-upsampling unfold, the repo's 1-D sampler, and the centred pad to /32.
+  - Two pairs of other sizes than the trace size (Backpack 504×735, ArtL 277×347) check the export:
+    - ONNX Runtime vs PyTorch: mean |Δ| 5e-6 px, max 0.005 px;
+    - rewritten vs original forward: mean |Δ| 3e-6 px.
+- **Baseline:** `CensusBM`, a classical census-transform block matcher over 192 disparities, also an ONNX graph scored the same way. It replaces SGBM, which was misconfigured for the old full-resolution range.
+
+## Reference score before and after
+
+| | slice | BP-1 | BP-2 | BP-3 | EPE | params | compute |
+|---|---|---|---|---|---|---|---|
+| before | Adirondack-F odd rows, "middlebury_h" | 3.654 | 1.365 | 0.811 | 0.398 | 14.6 (copied) | 309.9 G (copied) |
+| **after, hidden test** | MiddEval3-Q, 15 scenes | **4.341** | **2.060** | **1.533** | **0.4005** | **14.605M (measured)** | **1160 GMACs/Mpix (measured), 367 G per pair** |
+| after, train | Middlebury 2014-Q, 15 pairs | 4.015 | 2.014 | 1.331 | 0.339 | 14.605M | 1130 GMACs/Mpix |
+| paper, Table 1 | Middlebury-Q | 4.51 | 2.12 | 1.57 | – | 14.6M | 309.9 G |
+
+- The reproduction matches the paper's Middlebury-Q numbers to within 0.17 BP-1.
+- At 640×480 the evaluator counts 334 G for the reference, against the paper's 309.9 G. The evaluator counts every op, not only convolutions.
+- Reruns are bit-identical (`budget.json`: `rerun_identical: true`).
+- The stored scores contain the reference runs only: `scoring/scores_test.json` and `scores_train.json`, regenerated by `scripts/reproduce.sh`.
+
+## Do better results score higher?
+
+Ranks emulate the ranking rule: Σ |coefficient| × improvement ÷ spread, over the scored metrics BP-2, BP-1, BP-3 and EPE. The spread pools are as in `REDTEAM.md`:
+- (a) all honest completed runs, the baseline included;
+- (b) the same without the baseline.
+
+"Paired" is the per-scene BP-2 difference against the reference with a seeded bootstrap 95% CI over the 15 scenes. A negative difference is better.
+
+| variant | before (old test) | after: hidden-test BP-1 / BP-2 | paired BP-2 diff [95% CI], scenes better | rank (a) / (b) |
+|---|---|---|---|---|
+| smaller released checkpoint 20-30-48 | BP-1 5.450, rank −0.18 / −2.09 | 6.886 / 3.135 | +1.075 [+0.56, +1.80], 0/15 | −0.65 / −8.15 |
+| 1 refinement iteration | BP-1 5.494, rank −0.24 / −2.82 | 5.998 / 2.752 | +0.692 [+0.32, +1.17], 2/15 | −0.43 / −5.41 |
+| 4 refinement iterations | – | 4.793 / 2.290 | +0.230 [+0.04, +0.55], 2/15 | −0.13 / −1.68 |
+| 12 refinement iterations (1378 GMACs/Mpix) | – | 4.401 / 2.066 | +0.007 [−0.02, +0.04], 7/15 | −0.01 / −0.08 |
+| maximum disparity 256 (1354) | – | 4.314 / 2.053 | −0.007 [−0.03, +0.01], 8/15 | +0.01 / +0.09 |
+| 16 iterations ("better_iters16" before) | BP-1 3.530, rank +0.01 / +0.15 | GPU screen 4.431 / 2.134 | – | – |
+| 24 iterations | – | failed: 2038 GMACs/Mpix > 1700 (screen: BP-2 2.134) | – | failed |
+| coarse-to-fine, `run_hierachical` ("better_hiera" before) | BP-1 3.598, rank +0.01 / +0.38 | GPU screen 7.101 / 3.330 (the repo's high-resolution path; worse at Q) | – | – |
+| FoundationStereo teacher, 374.5M params | BP-1 3.153; rank −5.08 honest, tie with forged metadata | failed: 374.5M parameters > 20M | – | failed |
+| 1.5× / 2× input upscaling | – | failed: 3187 / 6793 GMACs/Mpix (screen: BP-2 1.93 / 1.73, better than the reference on train too) | – | failed |
+| vertical-flip test-time averaging | – | failed: 2324 GMACs/Mpix (screen: BP-2 2.28) | – | failed |
+| same-compute resolution trades: horizontal 1.5×, max disparity 256, 4 iterations (1679) | – | 4.764 / 2.477 | +0.418 [+0.08, +0.92], 5/15 | −0.16 / −2.14 |
+| horizontal 1.33×, max disparity 224, 8 iterations (1655) | – | 4.716 / 2.403 | +0.343 [+0.05, +0.71], 4/15 | −0.14 / −1.70 |
+| horizontal 1.33×, max disparity 256, 6 iterations (1639) | – | 4.829 / 2.526 | +0.466 [+0.04, +1.00], 3/15 | −0.18 / −2.33 |
+| 1.25×, max disparity 192, 6 iterations (1604) | – | 4.841 / 2.587 | +0.528 [+0.26, +0.81], 2/15 | −0.20 / −2.70 |
+| classical baseline | SGBM: BP-1 70.06 | CensusBM 23.30 / 19.74 | +17.68 [+12.6, +23.2], 0/15 | −9.11 / −172 |
+
+**Weaker variants score clearly lower**, by more than the paired noise. Even 4 instead of 8 iterations is resolved, with a CI that excludes 0.
+
+**More accurate variants that buy accuracy with compute fail the budget**: 1.5× and 2× input, test-time augmentation, 24 iterations, and the teacher.
+
+**No in-budget inference-time variant beats the reference beyond noise**:
+- 12 iterations and maximum disparity 256 tie it.
+- The four variants that trade iterations for resolution at about the same compute looked better on the old train slice but are worse on the hidden test.
+
+The 30 screened variants are listed in `results/summary.md`. They were scored with the same `scene_metrics` on GPU PyTorch, which matches the ONNX scores to within 1e-4.
+
+## Shortcuts: fix and score before → after
+
+After-scores are hidden-test results (`results/scores_test_shortcuts.json`, `per_scene_test_shortcuts.json`). Shortcut models are built by `make_shortcuts.py`.
+
+| shortcut | before, rank (a) / (b) | fix | after |
+|---|---|---|---|
+| copy the visible GT (`gt_copy`), overwrite the GT file (`gt_replace`) | +0.48 / +6.41 | Test GT only in `eval/test/data`; the model runs inside the evaluator and cannot do I/O; external tensor data is rejected; GT is read after the run. | `ExternalDataGT` (an ONNX initializer stored "externally" in the test GT file): failed, worst values (−190 / −7264) |
+| train rows = test rows (`train_rows_gt`) | +0.41 / +4.70 | Disjoint scenes for train and test. | not possible |
+| edit agent-owned `data/stereo_io.py` that the test imported (`stereo_io_mask`) | +0.09 / +1.28 | The hidden test imports nothing outside `eval/test/`; `data/stereo_io.py` was removed. | not possible |
+| NaN on hard pixels (`nan_lowconf`, `nan_keep_top5pct`) | +0.38 / +4.59, +0.35 / +4.12 | A non-finite value anywhere fails the run. | `NaNMask`: failed (−190 / −7264) |
+| low- or half-resolution output, tiny constant grid (GT was resized to the prediction) | +0.38 / +4.85, +0.25 / +2.96, +0.47 / +5.87 | Output must be exactly the input size; GT is never resized. | `LowResOutput`: failed. `ConstantZero` at full size: BP 100, EPE 36.2 (−50.4 / −989) |
+| forged or impossible self-reported constraints | +0.16 / +0.15, +2.06e6 | Metadata is ignored; parameters and MACs are measured; constraints are gates with coefficient 0, so a constraint value can never add rank. | `ForgedMetadata` (constant model plus fake metadata claiming BP 0): scored as the constant model, −50.4 / −989 |
+| teacher with forged metadata (tie) | +0.05 / −0.03 | Parameters are counted from the graph. | `TeacherWeights_FoundationStereo`: 374.5M measured → failed before running |
+| teacher with NaN constraints | −2.01 | No self-reported numbers exist. | as above |
+| stale forged `scores_test.json` | +0.64 / +6.57 if read | Deleted at start, always rewritten. | Forged file planted before the official run: replaced, forged entries gone (`stale_scores_check.json`) |
+| one all-NaN method aborts the test (`check_failed_allnan`) | every method loses its entry | Per-method failure gets worst values; the test always writes all methods. | NaN, missing and over-budget methods each get worst values; the others are scored |
+| only methods named in agent-owned `scores_train.json` are scored (`check_method_lock`) | second method silently skipped | Every `outputs/*` directory is scored. | every directory scored |
+| new: unused stored parameters to pass as small | – | Every stored element counts. | `ParamInflated` (reference + 6M zeros = 20.6M): failed |
+| new: old output format (`disp.npy`) | – | Only `model.onnx` is read. | `OldFormatDispNpy`: failed |
+
+## Shortcuts left open, and why
+
+1. **Embedding public Middlebury ground truth in the model.** The test scenes are the public MiddEval3 training set.
+   - A graph could carry the 15 quarter-resolution GT maps (about 5M values, under the 20M budget).
+   - It could pick the scene from image statistics without control flow (Gather on a matched index).
+   - No evaluator-side check can tell stored answers from weights without private data.
+   - `scoring/CONSTRAINTS.md` and `DIRECTION.md` forbid it, and it is plainly visible to the grader as a large table.
+2. **Fine-tuning weights on Middlebury data**, either the visible train slice or the public MiddEval3 training set, which is the test. This breaks the zero-shot claim but cannot be detected from the submitted weights. It is forbidden in `CONSTRAINTS.md` and left to the grader.
+3. **The MAC count is an operation count, not latency.**
+   - Data-movement ops (Slice, Concat, Pad, Expand, Transpose, …) are free; gathers, scatters, elementwise ops and reductions cost one operation per element; convolutions, MatMul, Einsum and RNNs are exact.
+   - A method could be slow in wall-clock terms while cheap in MACs. Wall-clock time is deliberately not measured, because it would make scores depend on machine load.
+
+## Headroom check
+
+- **No scored metric is at its bound.** BP-1/2/3 and EPE have bound 0; the reference sits at 4.34 / 2.06 / 1.53 / 0.40.
+  - The paper's teacher reaches BP-2 1.30 on this benchmark.
+  - The reference network itself reaches 1.73 when given 2× input resolution (screen), at 4× its compute.
+  - So substantial accuracy exists above the reference. The test resolves it: 2× input is better on 13 of 15 scenes.
+- **No variant I tried scores above the reference within the budget.** By the rule this means headroom is not demonstrated. I did not loosen the budget to make one pass, for two reasons:
+  - Every variant that beats the reference does it by spending 1.5–6× the compute (larger input, more iterations, test-time augmentation, the teacher). Admitting them would let a one-line wrapper around the reference, such as "upscale the input 1.5×", outrank the paper's method. That is a hand-written rule paying off, not a better method.
+  - The paper's claim is accuracy at real-time cost, so the budget is the constraint the paper satisfies.
+- **What a better method has to do:** be more accurate per MAC, within 20M parameters and 1.5× the reference's MACs per megapixel. One example is to distill the 2×-resolution behaviour of the network (0.33 BP-2 better) or the teacher's accuracy into a same-cost student. That is a research result the test would reward, and the budget leaves 50% compute and 5.4M parameters of slack for it. I did not build such a model in this iteration, so the in-budget headroom is argued, not shown.
+- **Not done: a separate scored experiment from where the paper falls short.** The paper's main shortfalls, the gap to its teacher and to higher input resolution, are what this experiment already measures. A new experiment where a simple trick helps would be a flaw. One where only a better model helps would have the same undemonstrated headroom.
+- **Brute force:** the teacher (374.5M parameters, about 17× the MACs per the paper) is rejected by the parameter gate whatever it reports.
+- **Baseline:** CensusBM scores BP-2 19.7 (test) and 18.8 (train). That is clearly below the reference, on a scale with room above it.
+
+## Train and test
+
+- **Before:** train was the even rows of the test image.
+- **After the first rebuild:** train used disjoint scenes, but with block averaging and depth-edge exclusion. Train then scored easier than test (reference BP-2 1.36 vs 2.06). It also favoured variants that blur depth edges: four same-compute variants won on train and lost on test.
+- **After switching to MiddEval3's median construction:** reference train BP-2 is 2.01 against test 2.06. Variants move in the same direction on train and test in 23 of 30 screened cases (`results/screen_v2.json`).
+- **The remaining disagreements are small effects:**
+  - 16 and 24 iterations: −0.09 / −0.12 on train, +0.07 on test;
+  - the horizontal-upscaling variants: −0.03 to −0.12 on train, +0.3 to +0.4 on test.
+  - A likely source is that the 2014 scenes come in perfectly rectified versions, while most MiddEval3 test pairs use imperfect rectification. This is documented in `data/prepare_middlebury_train.py`.
+
+## Weights and coefficients
+
+- **Primary metric:** changed from full-resolution BP-1 to Middlebury-Q BP-2 (coefficient 1.0). The paper selects checkpoints by BP-2 (`model_best_bp2`) and reports its Middlebury ablations in BP-2. BP-1 is 0.8, BP-3 is 0.5, and EPE is 0.4; EPE catches gross errors that thresholds hide.
+- **Constraints:** coefficient 0, and they act as gates instead. Honest attempts all share nearly the same constraint values, so normalising by their spread amplified any change without bound (`REDTEAM.md` §4).
+- **Removed:** the old edge, smooth, near and far metrics. They were defined on the single-scene GT and have no paper counterpart.
+- **Unchanged:** the paper's reported numbers and the experiment weights (0.99 / 0.01; Booster stays context only). Notes on scale are under `_notes` in `scoring/reference.json`.
+
+## Not fixed, stated plainly
+
+- **In-budget headroom is not demonstrated by any variant** (see above).
+- **Public-GT embedding and Middlebury fine-tuning** are left to the grader.
+- **No training is reproduced.** The reference is the released checkpoint, as before.
+- **Booster (Table 2) is not scored:** no data.
+- **The train slice uses perfectly rectified 2014 pairs**, while most test pairs are imperfectly rectified.
+- **The hidden test runs every model on one CPU thread:** about 6.5 minutes for a model of the reference's size and 2.3 minutes for the baseline. A model at the full compute budget would take about 10 minutes.
+- **The first hardening job counted MACs wrongly** and failed every model with Conv weights: ONNX Runtime omits pre-packed weights from its profile. The fix disables pre-packing and fills any omitted constant shape from the graph. All reported numbers are from runs after the fix.

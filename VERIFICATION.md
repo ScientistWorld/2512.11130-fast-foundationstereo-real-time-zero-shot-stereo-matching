@@ -1,5 +1,7 @@
 # Verification Report
 
+> Superseded by `HARDENING.md` (iteration 11): the design described here (single-scene `disp.npy` outputs, self-reported constraints, SGBM, `data/stereo_io.py`) was replaced. Kept for history.
+
 ## Initial Assessment
 
 The workspace started at `core_claim` with a working Fast-FoundationStereo reproduction on the public Middlebury 2014 Adirondack-perfect scene. The claimed milestone is justified: the method wrapper loads the official checkpoint and runs the paper method's forward path, while evaluation reads saved disparity artifacts rather than regenerating predictions.

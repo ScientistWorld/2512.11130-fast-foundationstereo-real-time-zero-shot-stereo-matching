@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-20] - core_claim (hardening, iteration 11)
+- Hidden test is now the paper's Middlebury-Q benchmark (15 MiddEval3 training scenes, held only in `eval/test/`); submissions are ONNX graphs run by the evaluator, with parameters and MACs measured from that run and enforced as budgets.
+- Reproduced Fast-FoundationStereo (released 23-36-37, 8 iterations, max disparity 192): hidden-test BP-1/2/3 4.34 / 2.06 / 1.53 vs paper 4.51 / 2.12 / 1.57; 14.6M parameters measured.
+- All REDTEAM shortcuts closed or made to fail; details, variants and the headroom check in `HARDENING.md`.
+
 ### [2026-05-28 23:07] - core_claim
 - Final verification kept the milestone at `core_claim`.
 - Fixed standalone evaluator method discovery and the SGBM baseline wrapper so future method outputs are scored through the public interface.

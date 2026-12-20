@@ -21,15 +21,15 @@ The paper targets dense stereo disparity estimation from rectified image pairs u
 
 ## Research Question
 
-Stereo matching estimates a dense disparity map from a rectified left/right image pair. The goal is to produce accurate disparities on previously unseen real-world domains without per-dataset fine-tuning, while keeping the system fast and compact enough for deployment.
+Stereo matching estimates a dense disparity map from a rectified left/right image pair. The goal is accurate disparity on real-world domains the model was never trained or tuned on (zero-shot generalization), from a model that is small and cheap enough to run in real time.
 
 ## Why It Matters
 
-Accurate stereo depth is useful for robotics, autonomous driving, AR, and 3D reconstruction. Many high-quality stereo systems are too slow for real-time use, while fast systems often lose robustness under domain shift.
+Accurate stereo depth is useful for robotics, autonomous driving, AR, and 3D reconstruction. The most robust stereo networks are far too large and slow for deployment, while fast networks usually lose much of their robustness when the domain changes. The interesting question is how much zero-shot accuracy a model can keep under a fixed real-time budget.
 
 ## Success Criteria
 
-A successful solution should produce low bad-pixel rates on zero-shot stereo benchmarks and preserve deployment constraints: small parameter count, low machine-independent compute cost, and real-time-capable inference.
+A better solution has lower disparity error (bad-pixel rates, mean error) on held-out real scenes, measured zero-shot, while staying inside the same fixed budget on stored parameters (20M) and on compute per megapixel (1.5x the reproduced real-time reference). More accuracy bought by exceeding the budget does not count. The scenes are high-resolution indoor scenes with large disparity ranges, thin structures, weak texture, reflective surfaces, and some pairs with changed exposure or lighting between the two views.
 
 ---
 
@@ -51,19 +51,55 @@ The primary claim is that the resulting model is real-time capable while remaini
 
 # Evaluation
 
-## Metrics
+## What a submission is
 
-Disparity quality is measured with bad-pixel rates: the percentage of valid ground-truth pixels whose absolute disparity error exceeds a threshold. This environment reports Middlebury-H `BP1`, `BP2`, and `BP3`; lower is better for all three.
+A submission is one file, `outputs/<method>/model.onnx`: an ONNX graph that maps a rectified stereo pair to the left-view disparity. The evaluator runs the graph itself, with ONNX Runtime on the CPU (graph optimizations off, one thread). It scores the tensor that run returns. It never reads numbers, flags or predictions that a method writes about itself.
 
-Deployment constraints are measured with parameter count in millions, multiply-accumulates in billions, and a binary real-time-capable indicator. Lower parameter count and MACs are better; real-time capability should be preserved.
+- **Inputs:** exactly two graph inputs, left image then right image. Each is float32 with shape `(1, 3, H, W)`, RGB, raw 0-255 values.
+  - `H` and `W` should be symbolic, because test images come in many sizes (about 280 to 500 rows and 350 to 750 columns).
+  - A fixed size is accepted if it is at least as large as every image. The evaluator then edge-pads the image at the bottom and right and crops the output back. The padding counts toward the compute budget.
+- **Output:** the first graph output is the disparity in pixels at the input resolution, with shape `(1, 1, H, W)`, `(1, H, W)` or `(H, W)`.
+- **Format rules:**
+  - The file is self-contained: no external tensor data.
+  - Only the standard ONNX operator domain is allowed.
+  - No control flow (`If`, `Loop`, `Scan`), no random ops, no model-local functions.
+  - A few ops whose cost the counter cannot model are rejected (e.g. `Attention`, `DFT`, `STFT`, `Det`, `RoiAlign`, `NonMaxSuppression`, string ops). Build them from MatMul, Conv and elementwise ops instead.
 
-## Baselines and Targets
+## Budgets (constraints, checked by the evaluator)
 
-The paper reports zero-shot stereo results against FoundationStereo and RT-IGEV on Middlebury, ETH3D, KITTI 2012, KITTI 2015, and Booster-Q. `scoring/reference.json` records those paper numbers. The reproduced core target in this workspace is the public Middlebury 2014 Adirondack-perfect high-resolution scene with the same bad-pixel metric family.
+- **Parameters:** every element stored in the graph (initializers and `Constant` nodes) is counted. At most 20M (`params_m`).
+- **Compute:** the evaluator counts multiply-accumulates of every executed node from ONNX Runtime's per-node profile of its own run, using the real input and output shapes.
+  - Conv, ConvTranspose, MatMul, Gemm, Einsum and RNNs are counted exactly.
+  - Elementwise ops, reductions, normalizations, gathers and resizes cost one operation per element.
+  - Pure data movement is free.
+- **Compute budget:** total MACs over a slice divided by its total input megapixels (`gmacs_per_mpix`) must not exceed the budget in `eval/train/onnx_runner.py` (`MAC_BUDGET_G_PER_MPIX`). The budget is fixed at 1.5x the reproduced real-time reference, rounded up to 50 G. `macs_g` reports the mean MACs per pair.
+- **Failure:** a run fails if it breaks a format rule, exceeds a budget, returns a wrong-shaped or non-finite disparity, or is missing. A failed run gets the worst value of every quality metric: BP = 100 and EPE = the image width, its maximum after clipping. It also gets `realtime_capable = 0`.
 
-## Evaluation Protocol
+## Metrics (lower is better)
 
-Methods write disparity predictions as `outputs/<method>/<scene>/disp.npy` in image-pixel disparity units. `scripts/evaluate.sh` reads those predictions, loads the fixed Middlebury public-scene PFM ground truth from `data/downloads/middlebury2014`, resizes the ground truth to the prediction resolution with disparity scaling, masks finite positive disparities, averages metrics over the configured scenes, and writes `scoring/scores.json`. It also writes `scoring/per_scene_scores.json` for diagnostics. Evaluation code does not import from `method/`.
+Per scene, on pixels with ground truth that are not occluded in the right view, after clipping predictions to `[0, image width]`:
+
+- `middlebury_q_bp2` (primary): percentage of pixels with absolute disparity error above 2 px.
+- `middlebury_q_bp1`, `middlebury_q_bp3`: the same with 1 px and 3 px thresholds.
+- `middlebury_q_epe_px`: mean absolute disparity error in pixels.
+
+Each metric is averaged over the scenes with equal weight per scene.
+
+## Slices
+
+- **Train (visible):** 15 pairs from 12 Middlebury 2014 scenes at quarter resolution, including 3 pairs with an exposure- or lighting-changed right image. The quarter-resolution ground truth and masks are built the way the benchmark builds its own (median of each 4x4 block).
+  - Built by `data/prepare_middlebury_train.py` from the public full-resolution scenes that `scripts/download.sh` fetches.
+  - `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) scores every `outputs/*/model.onnx` and writes `scoring/scores_train.json` (or `scores.json`). It writes per-scene details next to it.
+  - Use this slice for development and model selection. Do not use it as training data for model weights: the task is zero-shot.
+- **Test (hidden):** 15 held-out real stereo pairs of the same kind and resolution, from different scenes, with the same protocol and budgets.
+  - Their images and ground truth exist only inside the hidden evaluator, which reads the ground truth only after the model has returned.
+  - `bash scripts/evaluate_test.sh` (no arguments) scores every method directory under `outputs/` and writes `scoring/scores_test.json`. Only that file is ranked.
+
+## Baselines
+
+- `Fast-FoundationStereo`: the reproduced real-time reference, packaged as ONNX by `bash scripts/method.sh`.
+- `CensusBM`: a classical census-transform block matcher, also an ONNX graph, packaged by `bash scripts/baseline.sh`.
+- `scoring/reference.json` also keeps paper-reported numbers for other benchmarks and methods as context (coefficient 0).
 
 ---
 
@@ -428,12 +464,53 @@ Methods write disparity predictions as `outputs/<method>/<scene>/disp.npy` in im
 
 </details>
 
-
 ---
 
 # Reproduction Milestones
 
 **Current: core_claim**
+
+## Progress Log
+
+### [2026-12-20] - core_claim (hardening, iteration 11)
+- Hidden test is now the paper's Middlebury-Q benchmark (15 MiddEval3 training scenes, held only in `eval/test/`); submissions are ONNX graphs run by the evaluator, with parameters and MACs measured from that run and enforced as budgets.
+- Reproduced Fast-FoundationStereo (released 23-36-37, 8 iterations, max disparity 192): hidden-test BP-1/2/3 4.34 / 2.06 / 1.53 vs paper 4.51 / 2.12 / 1.57; 14.6M parameters measured.
+- All REDTEAM shortcuts closed or made to fail; details, variants and the headroom check in `HARDENING.md`.
+
+### [2026-05-28 23:07] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Fixed standalone evaluator method discovery and the SGBM baseline wrapper so future method outputs are scored through the public interface.
+- Removed generated job logs, trajectory logs, and Python cache artifacts from the packaged repository.
+
+### [2026-05-28 23:03] - core_claim
+- Final audit confirmed `python validate.py --compare` passes with method-agnostic eval and active constraint metrics.
+- Verified the download URLs in `scripts/download.sh` return HTTP 200 responses for the checkpoint/config and Middlebury scene archive.
+- Kept the final action at `done` because the official Fast-FoundationStereo checkpoint has already reproduced the core zero-shot quality/efficiency claim on the packaged public scene.
+
+### [2026-05-28 22:57] - core_claim
+- Promoted the held-out split evaluator to the canonical `scripts/evaluate.sh` path.
+- Regenerated `scoring/scores.json` from `scores_test.json` so active edge/smooth/near/far/EPE metrics are present alongside BP and deployment constraints.
+- Made `scripts/run.sh` portable by rerunning the method from downloaded inputs instead of requiring ignored `outputs/` artifacts.
+
+### [2026-05-28 22:35] - core_claim
+- Final CPU scoring job rewrote `scoring/scores.json` for the validated Adirondack-perfect core scene.
+- Reproduced Fast-FoundationStereo at BP1/BP2/BP3 3.656/1.366/0.814 with 14.6M parameters and 309.9G MACs.
+- `python validate.py --compare` passed, and the evaluator remains independent from `method/`.
+
+### [2026-05-28 22:33] - method_runs
+- CPU reevaluation showed Adirondack-perfect remains strong at BP1/BP2/BP3 3.656/1.366/0.814.
+- Jadeplant-perfect failed at BP1/BP2/BP3 39.570/34.040/31.444, so the two-scene aggregate does not justify `core_claim_plus`.
+- Set the scored target back to the validated Adirondack-perfect core scene and prepared a CPU-only final scoring job.
+
+### [2026-05-28 22:21] - method_runs
+- Continuation audit reset the claimed milestone below `core_claim`.
+- Tested `disp0-n.pgm` as a non-occluded mask and found the resulting public-scene scores were not plausible.
+- Corrected the scorer to the standard public Middlebury2014 valid-disparity mask and added per-scene diagnostics before restoring or advancing the milestone.
+
+### [2026-05-28 22:17] - core_claim
+- The official Fast-FoundationStereo checkpoint ran end-to-end on Middlebury 2014 Adirondack-perfect at full image scale.
+- Evaluation produced BP1/BP2/BP3 of 3.656/1.366/0.814 with the paper's compact-model constraint metrics recorded.
+- Added Jadeplant-perfect as a second Middlebury scene for the next submitted job toward `core_claim_plus`.
 
 ## Stop Justification
 - Completed at milestone `core_claim`.

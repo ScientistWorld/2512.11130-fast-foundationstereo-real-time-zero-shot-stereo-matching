@@ -1,5 +1,14 @@
 # Progress
 
+## Current state (iteration 11, hardening) — supersedes the notes below
+
+- Hidden test: MiddEval3 training scenes at quarter resolution (the paper's Middlebury-Q), in `eval/test/data/`; train slice: 15 Middlebury 2014 pairs from other scenes, built by `data/prepare_middlebury_train.py` with MiddEval3's median block downsampling.
+- Submission interface: `outputs/<method>/model.onnx`, run by the evaluator (ONNX Runtime, CPU, 1 thread); budgets 20M parameters and 1700 GMACs per megapixel, measured by the evaluator.
+- Reference: `bash scripts/method.sh` exports the released checkpoint (`method/export_onnx.py`); baseline: `bash scripts/baseline.sh` (CensusBM). `bash scripts/reproduce.sh` runs everything end to end.
+- Results: hidden test BP-1/2/3 4.34 / 2.06 / 1.53, EPE 0.40 (paper 4.51 / 2.12 / 1.57); train 4.02 / 2.01 / 1.33; CensusBM 23.3 / 19.7 / 17.9.
+- See `HARDENING.md` for the shortcut audit, variants and the headroom check. The notes below describe the earlier single-scene design (`disp.npy` outputs, SGBM, `data/stereo_io.py`), which no longer exists.
+
+
 ## What Works
 
 - Paper analysis is complete enough to define the core reproduction target.

@@ -36,7 +36,7 @@ Each metric is averaged over the scenes with equal weight per scene.
 
 ## Slices
 
-- **Train (visible):** 15 pairs from 12 Middlebury 2014 scenes at quarter resolution, including 3 pairs with an exposure- or lighting-changed right image.
+- **Train (visible):** 15 pairs from 12 Middlebury 2014 scenes at quarter resolution, including 3 pairs with an exposure- or lighting-changed right image. The quarter-resolution ground truth and masks are built the way the benchmark builds its own (median of each 4x4 block).
   - Built by `data/prepare_middlebury_train.py` from the public full-resolution scenes that `scripts/download.sh` fetches.
   - `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) scores every `outputs/*/model.onnx` and writes `scoring/scores_train.json` (or `scores.json`). It writes per-scene details next to it.
   - Use this slice for development and model selection. Do not use it as training data for model weights: the task is zero-shot.
