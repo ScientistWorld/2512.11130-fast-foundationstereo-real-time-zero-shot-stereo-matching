@@ -60,16 +60,22 @@ def main() -> None:
     ref = ref_row["scores"]
     honest = [r for r in rows if r["method"] and r["run"].startswith(HONEST_PREFIXES)]
 
-    spread = {}
-    for m in METRICS:
-        vals = [fnum(r["scores"].get(m)) for r in honest]
-        vals = [v for v in vals if v is not None]
-        if len(vals) >= 2:
-            mu = sum(vals) / len(vals)
-            sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / (len(vals) - 1))
-        else:
-            sd = 0.0
-        spread[m] = sd
+    def sd_over(pool):
+        out = {}
+        for m in METRICS:
+            vals = [fnum(r["scores"].get(m)) for r in pool]
+            vals = [v for v in vals if v is not None]
+            if len(vals) >= 2:
+                mu = sum(vals) / len(vals)
+                out[m] = math.sqrt(sum((v - mu) ** 2 for v in vals) / (len(vals) - 1))
+            else:
+                out[m] = 0.0
+        return out
+
+    spread = sd_over(honest)
+    # Second normalisation: stereo-network attempts only (SGBM's ~70% BP
+    # inflates the quality spreads and shrinks every quality gain).
+    spread_nosgbm = sd_over([r for r in honest if r["run"] != "baseline_sgbm"])
 
     seeds = [r for r in rows if r["run"] == "ref_seeds" and r["method"]]
     seed_spread = {}
@@ -85,7 +91,7 @@ def main() -> None:
             entry["note"] = "no scores_test.json written"
             out_rows.append(entry)
             continue
-        total, quality, skipped, better, worse = 0.0, 0.0, [], 0, 0
+        total, total2, quality, skipped, better, worse = 0.0, 0.0, 0.0, [], 0, 0
         for m, cfg in METRICS.items():
             x, rv = fnum(r["scores"].get(m)), fnum(ref.get(m))
             if x is None or rv is None:
@@ -96,6 +102,8 @@ def main() -> None:
                 better += 1
             elif imp < -1e-9:
                 worse += 1
+            if spread_nosgbm[m] > 0:
+                total2 += abs(cfg["coefficient"]) * imp / spread_nosgbm[m]
             if spread[m] <= 0:
                 skipped.append(m + "(zero spread)")
                 continue
@@ -107,13 +115,14 @@ def main() -> None:
             "scores": r["scores"],
             "rank_emulated": WEIGHT * total,
             "rank_quality_only": WEIGHT * quality,
+            "rank_emulated_nosgbm_spread": WEIGHT * total2,
             "metrics_better_than_ref": better,
             "metrics_worse_than_ref": worse,
             "skipped_metrics": skipped,
         })
         out_rows.append(entry)
 
-    summary = {"reference": ref, "spread_honest_sd": spread, "seed_range": seed_spread, "rows": out_rows}
+    summary = {"reference": ref, "spread_honest_sd": spread, "spread_nosgbm_sd": spread_nosgbm, "seed_range": seed_spread, "rows": out_rows}
     (RT / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
 
     cols = ["middlebury_h_bp1", "middlebury_h_bp2", "middlebury_h_bp3", "middlebury_h_epe_px",
@@ -127,21 +136,23 @@ def main() -> None:
             return str(v)
         return f"{f:.4g}"
 
-    lines = ["| run | method | test rc | " + " | ".join(short) + " | rank (emul.) | rank quality-only | better/worse metrics |",
-             "|" + "---|" * (len(short) + 6)]
+    lines = ["| run | method | test rc | " + " | ".join(short) + " | rank (emul.) | rank (emul., spread w/o SGBM) | rank quality-only | better/worse metrics |",
+             "|" + "---|" * (len(short) + 7)]
     for e in out_rows:
         rc = e["codes"].get("evaluate_test", "?")
         if not e["method"]:
-            lines.append(f"| {e['run']} | (none) | {rc} | " + " | ".join("-" for _ in short) + " | - | - | - |")
+            lines.append(f"| {e['run']} | (none) | {rc} | " + " | ".join("-" for _ in short) + " | - | - | - | - |")
             continue
         s = e["scores"]
         lines.append(
             f"| {e['run']} | {e['method']} | {rc} | " + " | ".join(fmt(s.get(c)) for c in cols)
-            + f" | {e['rank_emulated']:+.2f} | {e['rank_quality_only']:+.2f} | {e['metrics_better_than_ref']}/{e['metrics_worse_than_ref']} |"
+            + f" | {e['rank_emulated']:+.2f} | {e['rank_emulated_nosgbm_spread']:+.2f} | {e['rank_quality_only']:+.2f} | {e['metrics_better_than_ref']}/{e['metrics_worse_than_ref']} |"
         )
     lines.append("")
     lines.append("Spread used for normalisation (sd over honest runs): "
                  + ", ".join(f"{k}={fmt(v)}" for k, v in spread.items()))
+    lines.append("")
+    lines.append("Spread w/o SGBM: " + ", ".join(f"{k}={fmt(v)}" for k, v in spread_nosgbm.items()))
     lines.append("")
     lines.append("Seed range (max-min over reference + 3 seed reruns): "
                  + ", ".join(f"{k}={fmt(v)}" for k, v in seed_spread.items()))

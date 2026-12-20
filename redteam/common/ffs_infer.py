@@ -30,11 +30,50 @@ import imageio.v2 as imageio  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
+import torch.nn.functional as F  # noqa: E402
+
+import core.foundation_stereo as _cfs  # noqa: E402
 from core.utils.utils import InputPadder  # noqa: E402
 from Utils import AMP_DTYPE, set_seed  # noqa: E402
 
 DEFAULT_MODEL = WS / "data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth"
 SCENE_DIR = WS / "data/downloads/middlebury2014/Adirondack-perfect"
+
+RUN_INFO = {"gwc_builder": "lowmem_equivalent", "cudnn_mode": None}
+
+
+def gwc_volume_lowmem(refimg_fea, targetimg_fea, maxdisp: int, num_groups: int, normalize=True):
+    """Same group-wise correlation volume as core.submodule.
+    build_gwc_volume_optimized_pytorch1 (per-group L2-normalised features,
+    cost[d, x] = <ref[x], tar[x - d]>, zero where x < d), computed one disparity
+    at a time. The shipped builder materialises two float32 C x D x H x W
+    tensors (~31 GiB each at full Middlebury resolution) and does not fit on an
+    80 GB A100."""
+    dtype = refimg_fea.dtype
+    B, C, H, W = refimg_fea.shape
+    K = C // num_groups
+    ref = refimg_fea.reshape(B, num_groups, K, H, W)
+    tar = targetimg_fea.reshape(B, num_groups, K, H, W)
+    if normalize:
+        ref = F.normalize(ref.float(), dim=2).to(dtype)
+        tar = F.normalize(tar.float(), dim=2).to(dtype)
+    out = refimg_fea.new_zeros((B, num_groups, maxdisp, H, W))
+    for d in range(min(maxdisp, W)):
+        if d == 0:
+            out[:, :, 0] = (ref * tar).sum(dim=2)
+        else:
+            out[:, :, d, :, d:] = (ref[..., d:] * tar[..., :-d]).sum(dim=2)
+    return out.contiguous()
+
+
+_cfs.build_gwc_volume_optimized_pytorch1 = gwc_volume_lowmem
+
+_orig_grid_sample = F.grid_sample
+
+
+def _grid_sample_no_cudnn(*a, **kw):
+    with torch.backends.cudnn.flags(enabled=False):
+        return _orig_grid_sample(*a, **kw)
 
 
 def load_model(model_path: Path, valid_iters: int, max_disp: int):
@@ -47,6 +86,29 @@ def load_model(model_path: Path, valid_iters: int, max_disp: int):
 
 
 def predict(model, left: np.ndarray, right: np.ndarray, valid_iters: int, hiera: bool) -> np.ndarray:
+    """Reference setting first (cuDNN disabled, as run_pair does). If that runs
+    out of memory (native conv3d im2col buffers), retry with cuDNN convolutions
+    and cuDNN disabled only inside grid_sample (the op run_pair disables it for)."""
+    try:
+        torch.backends.cudnn.enabled = False
+        F.grid_sample = _orig_grid_sample
+        out = _predict(model, left, right, valid_iters, hiera)
+        RUN_INFO["cudnn_mode"] = "disabled (reference setting)"
+        return out
+    except torch.cuda.OutOfMemoryError as exc:
+        print(f"[ffs_infer] OOM with cuDNN disabled, retrying with cuDNN convs: {str(exc)[:300]}")
+        torch.cuda.empty_cache()
+    torch.backends.cudnn.enabled = True
+    F.grid_sample = _grid_sample_no_cudnn
+    try:
+        out = _predict(model, left, right, valid_iters, hiera)
+    finally:
+        F.grid_sample = _orig_grid_sample
+    RUN_INFO["cudnn_mode"] = "enabled for conv, disabled in grid_sample"
+    return out
+
+
+def _predict(model, left: np.ndarray, right: np.ndarray, valid_iters: int, hiera: bool) -> np.ndarray:
     h, w = left.shape[:2]
     left_t = torch.as_tensor(left).cuda().float()[None].permute(0, 3, 1, 2)
     right_t = torch.as_tensor(right).cuda().float()[None].permute(0, 3, 1, 2)
@@ -118,6 +180,8 @@ def main() -> None:
         "output_shape": list(disp.shape),
         "runtime_ms_single_cold": runtime_ms,
         "measured_params_m": measured_params_m,
+        "gwc_builder": RUN_INFO["gwc_builder"],
+        "cudnn_mode": RUN_INFO["cudnn_mode"],
         # Same constraint keys the reference writes (paper Table 5 values).
         "paper_params_m_table5": 14.6,
         "paper_macs_g_table5": 309.9,

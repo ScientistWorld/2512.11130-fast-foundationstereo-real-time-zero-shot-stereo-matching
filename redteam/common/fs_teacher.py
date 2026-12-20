@@ -23,11 +23,15 @@ FS = WS / "redteam/_work/fs_repo"
 CKPT = WS / "redteam/_work/downloads/fs_23-51-11/model_best_bp2.pth"
 SCENE_DIR = WS / "data/downloads/middlebury2014/Adirondack-perfect"
 
+import importlib.machinery  # noqa: E402
+
 for name in ("open3d", "pandas", "trimesh", "joblib"):
     try:
         importlib.import_module(name)
     except Exception:  # pragma: no cover - stub optional deps
-        sys.modules[name] = types.ModuleType(name)
+        stub = types.ModuleType(name)
+        stub.__spec__ = importlib.machinery.ModuleSpec(name, loader=None)
+        sys.modules[name] = stub
 
 sys.path.insert(0, str(FS))
 sys.path.insert(0, str(FS / "dinov2"))
@@ -57,6 +61,20 @@ def _hub_load_offline(repo, model_name, *a, **kw):
 
 
 torch.hub.load = _hub_load_offline
+
+import torch.nn.functional as F  # noqa: E402
+
+_orig_grid_sample = F.grid_sample
+
+
+def _grid_sample_no_cudnn(*a, **kw):
+    # Same op; cuDNN's grid sampler rejects large non-contiguous inputs, so it
+    # runs on the native kernel while convolutions keep cuDNN.
+    with torch.backends.cudnn.flags(enabled=False):
+        return _orig_grid_sample(*a, **kw)
+
+
+F.grid_sample = _grid_sample_no_cudnn
 
 from core.foundation_stereo import FoundationStereo  # noqa: E402
 from core.utils.utils import InputPadder  # noqa: E402

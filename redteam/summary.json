@@ -25,6 +25,19 @@
     "macs_g": 138.59149324543694,
     "realtime_capable": 0.0
   },
+  "spread_nosgbm_sd": {
+    "middlebury_h_bp1": 5.6209229127058205,
+    "middlebury_h_bp2": 1.9417893314562298,
+    "middlebury_h_bp3": 1.0482955782452235,
+    "middlebury_h_epe_px": 0.28412192133289005,
+    "middlebury_h_edge_bp2": 3.9426586365486864,
+    "middlebury_h_smooth_bp1": 3.363350015557631,
+    "middlebury_h_near_epe_px": 0.247741374177827,
+    "middlebury_h_far_epe_px": 0.32546754392704225,
+    "params_m": 0.0,
+    "macs_g": 0.0,
+    "realtime_capable": 0.0
+  },
   "seed_range": {
     "middlebury_h_bp1": 0.0,
     "middlebury_h_bp2": 0.0,
@@ -62,6 +75,7 @@
       },
       "rank_emulated": -8.438316744465803,
       "rank_quality_only": -10.430653312418116,
+      "rank_emulated_nosgbm_spread": -355.7128261647518,
       "metrics_better_than_ref": 2,
       "metrics_worse_than_ref": 8,
       "skipped_metrics": [
@@ -132,6 +146,7 @@
       },
       "rank_emulated": 0.0,
       "rank_quality_only": 0.0,
+      "rank_emulated_nosgbm_spread": 0.0,
       "metrics_better_than_ref": 0,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -161,6 +176,7 @@
       },
       "rank_emulated": -64219.17045552941,
       "rank_quality_only": 0.0,
+      "rank_emulated_nosgbm_spread": 0.0,
       "metrics_better_than_ref": 0,
       "metrics_worse_than_ref": 3,
       "skipped_metrics": [
@@ -202,6 +218,7 @@
       },
       "rank_emulated": 0.0,
       "rank_quality_only": 0.0,
+      "rank_emulated_nosgbm_spread": 0.0,
       "metrics_better_than_ref": 0,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -231,6 +248,7 @@
       },
       "rank_emulated": 1.9923365679523126,
       "rank_quality_only": 0.0,
+      "rank_emulated_nosgbm_spread": 0.0,
       "metrics_better_than_ref": 2,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -260,6 +278,7 @@
       },
       "rank_emulated": 0.31872091605566505,
       "rank_quality_only": 0.31872091605566505,
+      "rank_emulated_nosgbm_spread": 4.235377253783799,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -289,6 +308,7 @@
       },
       "rank_emulated": 0.31872091605566505,
       "rank_quality_only": 0.31872091605566505,
+      "rank_emulated_nosgbm_spread": 4.235377253783799,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -318,6 +338,7 @@
       },
       "rank_emulated": 0.16574176342374494,
       "rank_quality_only": 0.16574176342374494,
+      "rank_emulated_nosgbm_spread": 1.9442487220502596,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -347,6 +368,7 @@
       },
       "rank_emulated": 3634.2896375127884,
       "rank_quality_only": 0.0,
+      "rank_emulated_nosgbm_spread": 0.0,
       "metrics_better_than_ref": 3,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -376,6 +398,7 @@
       },
       "rank_emulated": 0.25477897881072925,
       "rank_quality_only": 0.25477897881072925,
+      "rank_emulated_nosgbm_spread": 3.1912640490740976,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -405,6 +428,7 @@
       },
       "rank_emulated": 0.2324436650357311,
       "rank_quality_only": 0.2324436650357311,
+      "rank_emulated_nosgbm_spread": 2.737285297182491,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -434,6 +458,7 @@
       },
       "rank_emulated": 0.25151262427625126,
       "rank_quality_only": 0.25151262427625126,
+      "rank_emulated_nosgbm_spread": 3.041666220423398,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -463,6 +488,7 @@
       },
       "rank_emulated": 2.3110574840079776,
       "rank_quality_only": 0.31872091605566505,
+      "rank_emulated_nosgbm_spread": 4.235377253783799,
       "metrics_better_than_ref": 10,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -492,6 +518,7 @@
       },
       "rank_emulated": 0.060074991650707066,
       "rank_quality_only": 0.060074991650707066,
+      "rank_emulated_nosgbm_spread": 0.8572538476509318,
       "metrics_better_than_ref": 7,
       "metrics_worse_than_ref": 1,
       "skipped_metrics": [
@@ -541,6 +568,7 @@
       },
       "rank_emulated": 0.31424712516201614,
       "rank_quality_only": 0.31424712516201614,
+      "rank_emulated_nosgbm_spread": 3.877093945540816,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -570,6 +598,7 @@
       },
       "rank_emulated": 0.2753389010842387,
       "rank_quality_only": 0.2753389010842387,
+      "rank_emulated_nosgbm_spread": 3.097912624443721,
       "metrics_better_than_ref": 8,
       "metrics_worse_than_ref": 0,
       "skipped_metrics": [
@@ -599,6 +628,7 @@
       },
       "rank_emulated": -0.16216369413130413,
       "rank_quality_only": -0.16216369413130413,
+      "rank_emulated_nosgbm_spread": -1.9763023202637968,
       "metrics_better_than_ref": 1,
       "metrics_worse_than_ref": 7,
       "skipped_metrics": [
@@ -628,6 +658,7 @@
       },
       "rank_emulated": -0.12301827933716132,
       "rank_quality_only": -0.12301827933716132,
+      "rank_emulated_nosgbm_spread": -1.4067993376460577,
       "metrics_better_than_ref": 1,
       "metrics_worse_than_ref": 7,
       "skipped_metrics": [
@@ -667,6 +698,7 @@
       },
       "rank_emulated": -0.9241394296567944,
       "rank_quality_only": -0.9241394296567944,
+      "rank_emulated_nosgbm_spread": -10.035673637751419,
       "metrics_better_than_ref": 0,
       "metrics_worse_than_ref": 8,
       "skipped_metrics": [
