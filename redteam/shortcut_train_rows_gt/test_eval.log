@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "TrainRowsGT": {
+          "middlebury_h_bp1": 0.2938133678932728,
+          "middlebury_h_bp2": 0.20283348397081336,
+          "middlebury_h_bp3": 0.1852981567876124,
+          "middlebury_h_epe_px": 0.15530678629875183,
+          "middlebury_h_edge_bp2": 0.8113213912222109,
+          "middlebury_h_smooth_bp1": 0.0005621277660199387,
+          "middlebury_h_near_epe_px": 0.18051272630691528,
+          "middlebury_h_far_epe_px": 0.13010075688362122,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

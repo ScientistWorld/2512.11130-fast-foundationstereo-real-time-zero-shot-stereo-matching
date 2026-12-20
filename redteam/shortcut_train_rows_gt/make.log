@@ -1,0 +1,2 @@
+test pixels filled from train-row GT: 0.9966968477531858
+[TrainRowsGT] wrote /home/user/outputs/TrainRowsGT/Adirondack-perfect/disp.npy shape=(1988, 2880) finite_frac=1.0000

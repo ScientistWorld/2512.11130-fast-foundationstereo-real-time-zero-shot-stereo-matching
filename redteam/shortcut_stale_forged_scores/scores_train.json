@@ -1,0 +1,10 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "Fast-FoundationStereo": {},
+        "GhostMethod": {}
+      }
+    }
+  }
+}

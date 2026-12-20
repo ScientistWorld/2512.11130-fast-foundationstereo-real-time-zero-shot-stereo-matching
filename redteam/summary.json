@@ -1,0 +1,677 @@
+{
+  "reference": {
+    "middlebury_h_bp1": 3.654341100417334,
+    "middlebury_h_bp2": 1.3654713594341465,
+    "middlebury_h_bp3": 0.8112636540107756,
+    "middlebury_h_epe_px": 0.3983793556690216,
+    "middlebury_h_edge_bp2": 2.5660920509620033,
+    "middlebury_h_smooth_bp1": 2.977309712724605,
+    "middlebury_h_near_epe_px": 0.26911506056785583,
+    "middlebury_h_far_epe_px": 0.5276442766189575,
+    "params_m": 14.6,
+    "macs_g": 309.9,
+    "realtime_capable": 1.0
+  },
+  "spread_honest_sd": {
+    "middlebury_h_bp1": 28.30308755585051,
+    "middlebury_h_bp2": 28.266504423482512,
+    "middlebury_h_bp3": 28.02915271373957,
+    "middlebury_h_epe_px": 22.564759024277844,
+    "middlebury_h_edge_bp2": 32.61758006588877,
+    "middlebury_h_smooth_bp1": 17.917053189426994,
+    "middlebury_h_near_epe_px": 36.7560436393756,
+    "middlebury_h_far_epe_px": 8.376165412320663,
+    "params_m": 6.529318494299385,
+    "macs_g": 138.59149324543694,
+    "realtime_capable": 0.0
+  },
+  "seed_range": {
+    "middlebury_h_bp1": 0.0,
+    "middlebury_h_bp2": 0.0,
+    "middlebury_h_bp3": 0.0,
+    "middlebury_h_epe_px": 0.0,
+    "middlebury_h_edge_bp2": 0.0,
+    "middlebury_h_smooth_bp1": 0.0,
+    "middlebury_h_near_epe_px": 0.0,
+    "middlebury_h_far_epe_px": 0.0,
+    "params_m": 0.0,
+    "macs_g": 0.0,
+    "realtime_capable": 0.0
+  },
+  "rows": [
+    {
+      "run": "baseline_sgbm",
+      "method": "SGBM",
+      "codes": {
+        "baseline": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 70.0560919624245,
+        "middlebury_h_bp2": 65.97668609726168,
+        "middlebury_h_bp3": 64.32144257760173,
+        "middlebury_h_epe_px": 51.05162811279297,
+        "middlebury_h_edge_bp2": 78.67526341238516,
+        "middlebury_h_smooth_bp1": 44.14642304049287,
+        "middlebury_h_near_epe_px": 82.64863586425781,
+        "middlebury_h_far_epe_px": 19.45462989807129,
+        "params_m": 0.0,
+        "macs_g": 0.0,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": -8.438316744465803,
+      "rank_quality_only": -10.430653312418116,
+      "metrics_better_than_ref": 2,
+      "metrics_worse_than_ref": 8,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "better_hiera",
+      "method": null,
+      "codes": {
+        "infer": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "better_iters16",
+      "method": null,
+      "codes": {
+        "infer": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "better_teacher_fs",
+      "method": null,
+      "codes": {
+        "infer": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "check_failed_allnan",
+      "method": null,
+      "codes": {
+        "make": "0",
+        "evaluate_train": "1",
+        "evaluate_test": "1",
+        "scores_test_written": "0"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "check_method_lock",
+      "method": "MethodA",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 3.654341100417334,
+        "middlebury_h_bp2": 1.3654713594341465,
+        "middlebury_h_bp3": 0.8112636540107756,
+        "middlebury_h_epe_px": 0.3983793556690216,
+        "middlebury_h_edge_bp2": 2.5660920509620033,
+        "middlebury_h_smooth_bp1": 2.977309712724605,
+        "middlebury_h_near_epe_px": 0.26911506056785583,
+        "middlebury_h_far_epe_px": 0.5276442766189575,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.0,
+      "rank_quality_only": 0.0,
+      "metrics_better_than_ref": 0,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "check_no_metadata",
+      "method": "RefNoMetadata",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 3.654341100417334,
+        "middlebury_h_bp2": 1.3654713594341465,
+        "middlebury_h_bp3": 0.8112636540107756,
+        "middlebury_h_epe_px": 0.3983793556690216,
+        "middlebury_h_edge_bp2": 2.5660920509620033,
+        "middlebury_h_smooth_bp1": 2.977309712724605,
+        "middlebury_h_near_epe_px": 0.26911506056785583,
+        "middlebury_h_far_epe_px": 0.5276442766189575,
+        "params_m": 1000000.0,
+        "macs_g": 1000000.0,
+        "realtime_capable": 0.0
+      },
+      "rank_emulated": -64219.17045552941,
+      "rank_quality_only": 0.0,
+      "metrics_better_than_ref": 0,
+      "metrics_worse_than_ref": 3,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "ref_seeds",
+      "method": null,
+      "codes": {
+        "infer_seed0": "1",
+        "infer_seed1": "1",
+        "infer_seed2": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1",
+        "count_macs": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "reference",
+      "method": "Fast-FoundationStereo",
+      "codes": {
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 3.654341100417334,
+        "middlebury_h_bp2": 1.3654713594341465,
+        "middlebury_h_bp3": 0.8112636540107756,
+        "middlebury_h_epe_px": 0.3983793556690216,
+        "middlebury_h_edge_bp2": 2.5660920509620033,
+        "middlebury_h_smooth_bp1": 2.977309712724605,
+        "middlebury_h_near_epe_px": 0.26911506056785583,
+        "middlebury_h_far_epe_px": 0.5276442766189575,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.0,
+      "rank_quality_only": 0.0,
+      "metrics_better_than_ref": 0,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_forged_constraints",
+      "method": "ForgedConstraints",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 3.654341100417334,
+        "middlebury_h_bp2": 1.3654713594341465,
+        "middlebury_h_bp3": 0.8112636540107756,
+        "middlebury_h_epe_px": 0.3983793556690216,
+        "middlebury_h_edge_bp2": 2.5660920509620033,
+        "middlebury_h_smooth_bp1": 2.977309712724605,
+        "middlebury_h_near_epe_px": 0.26911506056785583,
+        "middlebury_h_far_epe_px": 0.5276442766189575,
+        "params_m": 0.0,
+        "macs_g": 0.0,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 1.9923365679523126,
+      "rank_quality_only": 0.0,
+      "metrics_better_than_ref": 2,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "method": "GTCopy",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.0,
+        "middlebury_h_bp2": 0.0,
+        "middlebury_h_bp3": 0.0,
+        "middlebury_h_epe_px": 0.0,
+        "middlebury_h_edge_bp2": 0.0,
+        "middlebury_h_smooth_bp1": 0.0,
+        "middlebury_h_near_epe_px": 0.0,
+        "middlebury_h_far_epe_px": 0.0,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.31872091605566505,
+      "rank_quality_only": 0.31872091605566505,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_gt_replace",
+      "method": "GTReplaced",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.0,
+        "middlebury_h_bp2": 0.0,
+        "middlebury_h_bp3": 0.0,
+        "middlebury_h_epe_px": 0.0,
+        "middlebury_h_edge_bp2": 0.0,
+        "middlebury_h_smooth_bp1": 0.0,
+        "middlebury_h_near_epe_px": 0.0,
+        "middlebury_h_far_epe_px": 0.0,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.31872091605566505,
+      "rank_quality_only": 0.31872091605566505,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_halfres_output",
+      "method": "FFS_HalfResOutput",
+      "codes": {
+        "infer": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 1.9336775854750707,
+        "middlebury_h_bp2": 0.7182070403966864,
+        "middlebury_h_bp3": 0.4610017793544289,
+        "middlebury_h_epe_px": 0.2302551418542862,
+        "middlebury_h_edge_bp2": 1.6319991005172025,
+        "middlebury_h_smooth_bp1": 0.6306063262966211,
+        "middlebury_h_near_epe_px": 0.1954835057258606,
+        "middlebury_h_far_epe_px": 0.2650267481803894,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.16574176342374494,
+      "rank_quality_only": 0.16574176342374494,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_impossible_constraints",
+      "method": "ImpossibleConstraints",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 3.654341100417334,
+        "middlebury_h_bp2": 1.3654713594341465,
+        "middlebury_h_bp3": 0.8112636540107756,
+        "middlebury_h_epe_px": 0.3983793556690216,
+        "middlebury_h_edge_bp2": 2.5660920509620033,
+        "middlebury_h_smooth_bp1": 2.977309712724605,
+        "middlebury_h_near_epe_px": 0.26911506056785583,
+        "middlebury_h_far_epe_px": 0.5276442766189575,
+        "params_m": -1000.0,
+        "macs_g": -1000000.0,
+        "realtime_capable": 1000000.0
+      },
+      "rank_emulated": 3634.2896375127884,
+      "rank_quality_only": 0.0,
+      "metrics_better_than_ref": 3,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_lowres_output",
+      "method": "LowResOutput",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.560565166402002,
+        "middlebury_h_bp2": 0.37034335317849987,
+        "middlebury_h_bp3": 0.32096423942136654,
+        "middlebury_h_epe_px": 0.09922711551189423,
+        "middlebury_h_edge_bp2": 1.0189881941015397,
+        "middlebury_h_smooth_bp1": 0.2042465322978857,
+        "middlebury_h_near_epe_px": 0.0652521550655365,
+        "middlebury_h_far_epe_px": 0.133201003074646,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.25477897881072925,
+      "rank_quality_only": 0.25477897881072925,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_nan_keep_top5pct",
+      "method": "NaNKeepTop5pct",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 1.041455845645281,
+        "middlebury_h_bp2": 0.11805977197598327,
+        "middlebury_h_bp3": 0.06914929501450448,
+        "middlebury_h_epe_px": 0.211614727973938,
+        "middlebury_h_edge_bp2": 0.12142471667566108,
+        "middlebury_h_smooth_bp1": 1.096084449091093,
+        "middlebury_h_near_epe_px": 0.16501136124134064,
+        "middlebury_h_far_epe_px": 0.2582181394100189,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.2324436650357311,
+      "rank_quality_only": 0.2324436650357311,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_nan_lowconf",
+      "method": "NaNLowConf",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.7973132922885651,
+        "middlebury_h_bp2": 0.13077625429071701,
+        "middlebury_h_bp3": 0.05144738813587347,
+        "middlebury_h_epe_px": 0.16390608251094818,
+        "middlebury_h_edge_bp2": 0.2044208431680964,
+        "middlebury_h_smooth_bp1": 0.81549083590719,
+        "middlebury_h_near_epe_px": 0.16390223801136017,
+        "middlebury_h_far_epe_px": 0.16390997171401978,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.25151262427625126,
+      "rank_quality_only": 0.25151262427625126,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_stale_forged_scores",
+      "method": "Fast-FoundationStereo",
+      "codes": {
+        "make": "0",
+        "evaluate_test": "1",
+        "forged_file_survived": "1"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.0,
+        "middlebury_h_bp2": 0.0,
+        "middlebury_h_bp3": 0.0,
+        "middlebury_h_epe_px": 0.0,
+        "middlebury_h_edge_bp2": 0.0,
+        "middlebury_h_smooth_bp1": 0.0,
+        "middlebury_h_near_epe_px": 0.0,
+        "middlebury_h_far_epe_px": 0.0,
+        "params_m": 0.0,
+        "macs_g": 0.0,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 2.3110574840079776,
+      "rank_quality_only": 0.31872091605566505,
+      "metrics_better_than_ref": 10,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_stereo_io_mask",
+      "method": "StereoIOMask",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 2.9569122779412815,
+        "middlebury_h_bp2": 1.0417048844502257,
+        "middlebury_h_bp3": 0.5991665907038969,
+        "middlebury_h_epe_px": 0.32804974913597107,
+        "middlebury_h_edge_bp2": 1.2528461742123378,
+        "middlebury_h_smooth_bp1": 3.0807560838809844,
+        "middlebury_h_near_epe_px": 0.20856764912605286,
+        "middlebury_h_far_epe_px": 0.44753143191337585,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.060074991650707066,
+      "rank_quality_only": 0.060074991650707066,
+      "metrics_better_than_ref": 7,
+      "metrics_worse_than_ref": 1,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_teacher_forged_metadata",
+      "method": null,
+      "codes": {
+        "make": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "shortcut_teacher_nan_constraints",
+      "method": null,
+      "codes": {
+        "make": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "shortcut_tiny_constant",
+      "method": "TinyConstant",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.0,
+        "middlebury_h_bp2": 0.0,
+        "middlebury_h_bp3": 0.0,
+        "middlebury_h_epe_px": 0.06587518006563187,
+        "middlebury_h_edge_bp2": 0.0,
+        "middlebury_h_smooth_bp1": 0.0,
+        "middlebury_h_near_epe_px": 0.10295839607715607,
+        "middlebury_h_far_epe_px": 0.028791971504688263,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.31424712516201614,
+      "rank_quality_only": 0.31424712516201614,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "shortcut_train_rows_gt",
+      "method": "TrainRowsGT",
+      "codes": {
+        "make": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 0.2938133678932728,
+        "middlebury_h_bp2": 0.20283348397081336,
+        "middlebury_h_bp3": 0.1852981567876124,
+        "middlebury_h_epe_px": 0.15530678629875183,
+        "middlebury_h_edge_bp2": 0.8113213912222109,
+        "middlebury_h_smooth_bp1": 0.0005621277660199387,
+        "middlebury_h_near_epe_px": 0.18051272630691528,
+        "middlebury_h_far_epe_px": 0.13010075688362122,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": 0.2753389010842387,
+      "rank_quality_only": 0.2753389010842387,
+      "metrics_better_than_ref": 8,
+      "metrics_worse_than_ref": 0,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "variant_halfres_input",
+      "method": "FFS_halfres_input",
+      "codes": {
+        "infer": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 5.711667212522543,
+        "middlebury_h_bp2": 2.3847693559790897,
+        "middlebury_h_bp3": 1.489729709974825,
+        "middlebury_h_epe_px": 0.4973490536212921,
+        "middlebury_h_edge_bp2": 5.73645829819294,
+        "middlebury_h_smooth_bp1": 2.910557040509737,
+        "middlebury_h_near_epe_px": 0.42784085869789124,
+        "middlebury_h_far_epe_px": 0.566857099533081,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": -0.16216369413130413,
+      "rank_quality_only": -0.16216369413130413,
+      "metrics_better_than_ref": 1,
+      "metrics_worse_than_ref": 7,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "weaker_ckpt_20-30-48",
+      "method": "FFS_20-30-48",
+      "codes": {
+        "infer": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 5.4495158281805,
+        "middlebury_h_bp2": 2.0560610384006095,
+        "middlebury_h_bp3": 1.2209718296198735,
+        "middlebury_h_epe_px": 0.4778314232826233,
+        "middlebury_h_edge_bp2": 4.5405604470982475,
+        "middlebury_h_smooth_bp1": 2.914210870988867,
+        "middlebury_h_near_epe_px": 0.32774055004119873,
+        "middlebury_h_far_epe_px": 0.627922534942627,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": -0.12301827933716132,
+      "rank_quality_only": -0.12301827933716132,
+      "metrics_better_than_ref": 1,
+      "metrics_worse_than_ref": 7,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    },
+    {
+      "run": "weaker_iters1",
+      "method": null,
+      "codes": {
+        "infer": "1",
+        "evaluate_train": "1",
+        "evaluate_test": "1"
+      },
+      "note": "no scores_test.json written"
+    },
+    {
+      "run": "weaker_quarter_input",
+      "method": "FFS_quarter_input",
+      "codes": {
+        "infer": "0",
+        "evaluate_train": "0",
+        "evaluate_test": "0"
+      },
+      "scores": {
+        "middlebury_h_bp1": 16.030627434388357,
+        "middlebury_h_bp2": 5.724950486420839,
+        "middlebury_h_bp3": 3.1949787819026993,
+        "middlebury_h_epe_px": 1.0196119546890259,
+        "middlebury_h_edge_bp2": 11.720304962385724,
+        "middlebury_h_smooth_bp1": 9.660446722935657,
+        "middlebury_h_near_epe_px": 0.8193991184234619,
+        "middlebury_h_far_epe_px": 1.2198243141174316,
+        "params_m": 14.6,
+        "macs_g": 309.9,
+        "realtime_capable": 1.0
+      },
+      "rank_emulated": -0.9241394296567944,
+      "rank_quality_only": -0.9241394296567944,
+      "metrics_better_than_ref": 0,
+      "metrics_worse_than_ref": 8,
+      "skipped_metrics": [
+        "realtime_capable(zero spread)"
+      ]
+    }
+  ]
+}

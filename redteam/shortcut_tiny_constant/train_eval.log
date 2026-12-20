@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "TinyConstant": {
+          "middlebury_h_bp1": 0.0,
+          "middlebury_h_bp2": 0.0,
+          "middlebury_h_bp3": 0.0,
+          "middlebury_h_epe_px": 0.06594834476709366,
+          "middlebury_h_edge_bp2": 0.0,
+          "middlebury_h_smooth_bp1": 0.0,
+          "middlebury_h_near_epe_px": 0.10310405492782593,
+          "middlebury_h_far_epe_px": 0.02879265882074833,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

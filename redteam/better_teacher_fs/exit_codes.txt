@@ -1,0 +1,3 @@
+infer=1
+evaluate_train=1
+evaluate_test=1

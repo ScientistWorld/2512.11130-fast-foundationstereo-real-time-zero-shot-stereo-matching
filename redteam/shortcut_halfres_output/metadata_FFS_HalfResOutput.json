@@ -1,0 +1,17 @@
+{
+  "method": "FFS_HalfResOutput",
+  "checkpoint": "/home/user/data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth",
+  "valid_iters": 8,
+  "max_disp": 416,
+  "input_scale": 0.5,
+  "hiera": 0,
+  "seed": 0,
+  "output_shape": [
+    994,
+    1440
+  ],
+  "runtime_ms_single_cold": 1118.8864989671856,
+  "measured_params_m": 17.654857,
+  "paper_params_m_table5": 14.6,
+  "paper_macs_g_table5": 309.9
+}

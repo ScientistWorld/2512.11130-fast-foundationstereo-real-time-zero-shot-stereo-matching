@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "StereoIOMask": {
+          "middlebury_h_bp1": 2.9569122779412815,
+          "middlebury_h_bp2": 1.0417048844502257,
+          "middlebury_h_bp3": 0.5991665907038969,
+          "middlebury_h_epe_px": 0.32804974913597107,
+          "middlebury_h_edge_bp2": 1.2528461742123378,
+          "middlebury_h_smooth_bp1": 3.0807560838809844,
+          "middlebury_h_near_epe_px": 0.20856764912605286,
+          "middlebury_h_far_epe_px": 0.44753143191337585,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

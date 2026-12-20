@@ -1,0 +1,4 @@
+make=0
+evaluate_train=1
+evaluate_test=1
+scores_test_written=0

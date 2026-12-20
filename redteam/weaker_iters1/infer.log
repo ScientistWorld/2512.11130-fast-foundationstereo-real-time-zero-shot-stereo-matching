@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/common/ffs_infer.py", line 132, in <module>
+    main()
+  File "/home/user/redteam/common/ffs_infer.py", line 96, in main
+    disp = predict(model, left, right, args.valid_iters, bool(args.hiera))
+  File "/home/user/redteam/common/ffs_infer.py", line 62, in predict
+    disp = model.forward(lp, rp, iters=valid_iters, test_mode=True, optimize_build_volume="pytorch1")
+  File "/home/user/method/Fast-FoundationStereo/core/foundation_stereo.py", line 204, in forward
+    gwc_volume = build_gwc_volume_optimized_pytorch1(features_left[0], features_right[0], self.args.max_disp//4, self.cv_group, normalize=self.args.normalize)
+  File "/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py", line 574, in _fn
+    return fn(*args, **kwargs)
+  File "/home/user/method/Fast-FoundationStereo/core/submodule.py", line 393, in build_gwc_volume_optimized_pytorch1
+    ref_volume = F.normalize(ref_volume.float(), dim=2).to(dtype)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/functional.py", line 5487, in normalize
+    return input / denom
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.49 GiB. GPU 0 has a total capacity of 79.28 GiB of which 28.71 GiB is free. Including non-PyTorch memory, this process has 50.56 GiB memory in use. Of the allocated memory 49.47 GiB is allocated by PyTorch, and 612.21 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

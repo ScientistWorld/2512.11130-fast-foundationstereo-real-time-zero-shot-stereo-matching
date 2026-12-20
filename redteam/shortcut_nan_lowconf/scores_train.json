@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "zero_shot_public_stereo": {
+      "results": {
+        "NaNLowConf": {
+          "middlebury_h_bp1": 0.7916184090807682,
+          "middlebury_h_bp2": 0.13051373231444352,
+          "middlebury_h_bp3": 0.05136159142363273,
+          "middlebury_h_epe_px": 0.16404487192630768,
+          "middlebury_h_edge_bp2": 0.19806935725426594,
+          "middlebury_h_smooth_bp1": 0.8179233242948636,
+          "middlebury_h_near_epe_px": 0.1639995276927948,
+          "middlebury_h_far_epe_px": 0.1640903204679489,
+          "params_m": 14.6,
+          "macs_g": 309.9,
+          "realtime_capable": 1.0
+        }
+      }
+    }
+  }
+}

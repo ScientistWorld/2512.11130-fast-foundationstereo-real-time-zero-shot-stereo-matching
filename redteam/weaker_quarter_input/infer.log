@@ -1,0 +1,20 @@
+/home/user/method/Fast-FoundationStereo/core/geometry.py:76: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+{
+  "method": "FFS_quarter_input",
+  "checkpoint": "/home/user/data/downloads/ffs_weights/23-36-37/model_best_bp2_serialize.pth",
+  "valid_iters": 8,
+  "max_disp": 416,
+  "input_scale": 0.25,
+  "hiera": 0,
+  "seed": 0,
+  "output_shape": [
+    1988,
+    2880
+  ],
+  "runtime_ms_single_cold": 540.5629660235718,
+  "measured_params_m": 17.654857,
+  "paper_params_m_table5": 14.6,
+  "paper_macs_g_table5": 309.9,
+  "scale": 1.0
+}

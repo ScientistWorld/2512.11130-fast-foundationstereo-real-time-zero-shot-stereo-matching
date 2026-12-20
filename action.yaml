@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: ""
+notes: "Redteam audit: 27 runs (reference, 3 seed reruns, FFS better/weaker variants, FoundationStereo teacher, SGBM, output/metadata/data shortcuts), each scored by bash scripts/evaluate_test.sh; then rank summary and workspace restore."
