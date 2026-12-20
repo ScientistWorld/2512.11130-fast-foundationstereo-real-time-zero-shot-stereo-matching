@@ -1,8 +1,3 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Rebuild train slice with MiddEval3 median downsampling, GPU re-screen of all variants on both slices, then scripts/reproduce.sh end to end (export reference + baseline, train + hidden test, validate)."
+notes: "Hardened gym: ONNX submissions run by the evaluator on the hidden MiddEval3-Q test with measured parameter/MAC budgets, train slice built with MiddEval3's median-block rule; reference BP-2 2.06 (paper 2.12), CensusBM 19.7; all REDTEAM shortcuts fail or score worst; no in-budget variant beat the reference, so headroom is not demonstrated (see HARDENING.md)."
