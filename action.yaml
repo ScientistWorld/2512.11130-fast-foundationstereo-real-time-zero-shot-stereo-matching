@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam: honest FFS variants rank in the right order but only by 0.06-0.12 BP1; 12 of 14 shortcuts score at or above the reference (visible/overwritable GT, train rows = test rows, NaN masking, low-res outputs, edited stereo_io mask, self-reported constraints, teacher with forged metadata), 1 more works only if a stale scores_test.json is read. See REDTEAM.md."
+notes: ""
